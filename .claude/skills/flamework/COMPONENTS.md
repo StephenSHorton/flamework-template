@@ -5,6 +5,7 @@ Complete guide to Flamework's entity-component system for attaching behavior to 
 ## Overview
 
 Flamework components allow you to attach TypeScript classes to Roblox instances using CollectionService tags. Components support:
+
 - **Attribute binding** with type safety
 - **Lifecycle events** (OnStart, OnTick, etc.)
 - **Dependency injection**
@@ -26,23 +27,24 @@ import { OnStart } from "@flamework/core";
 
 @Component({ tag: "Coin" })
 export class CoinComponent extends BaseComponent implements OnStart {
-    onStart() {
-        print("Coin component started on:", this.instance);
-        
-        // Access the instance
-        this.instance.Touched.Connect((hit) => {
-            this.collect(hit);
-        });
-    }
-    
-    private collect(hit: BasePart) {
-        print("Coin collected!");
-        this.destroy(); // Clean up component
-    }
+	onStart() {
+		print("Coin component started on:", this.instance);
+
+		// Access the instance
+		this.instance.Touched.Connect((hit) => {
+			this.collect(hit);
+		});
+	}
+
+	private collect(hit: BasePart) {
+		print("Coin collected!");
+		this.destroy(); // Clean up component
+	}
 }
 ```
 
 **Usage in Roblox Studio:**
+
 1. Select a Part/Model in workspace
 2. Add CollectionService tag "Coin"
 3. Component automatically created when instance loads
@@ -55,33 +57,37 @@ import { OnStart } from "@flamework/core";
 
 // Define attributes interface
 interface Attributes {
-    health: number;
-    maxHealth: number;
-    damageMultiplier: number;
+	health: number;
+	maxHealth: number;
+	damageMultiplier: number;
 }
 
 @Component({ tag: "Health" })
-export class HealthComponent extends BaseComponent<Attributes> implements OnStart {
-    onStart() {
-        print(`Health: ${this.attributes.health}/${this.attributes.maxHealth}`);
-        print(`Damage multiplier: ${this.attributes.damageMultiplier}`);
-    }
-    
-    takeDamage(amount: number) {
-        this.attributes.health -= amount * this.attributes.damageMultiplier;
-        if (this.attributes.health <= 0) {
-            this.die();
-        }
-    }
-    
-    private die() {
-        print("Died!");
-        this.destroy();
-    }
+export class HealthComponent
+	extends BaseComponent<Attributes>
+	implements OnStart
+{
+	onStart() {
+		print(`Health: ${this.attributes.health}/${this.attributes.maxHealth}`);
+		print(`Damage multiplier: ${this.attributes.damageMultiplier}`);
+	}
+
+	takeDamage(amount: number) {
+		this.attributes.health -= amount * this.attributes.damageMultiplier;
+		if (this.attributes.health <= 0) {
+			this.die();
+		}
+	}
+
+	private die() {
+		print("Died!");
+		this.destroy();
+	}
 }
 ```
 
 **Set attributes in Roblox Studio:**
+
 - Add tag "Health" to instance
 - Set attributes: health, maxHealth, damageMultiplier
 
@@ -90,24 +96,24 @@ export class HealthComponent extends BaseComponent<Attributes> implements OnStar
 ```typescript
 @Component({ tag: "Door" })
 export class DoorComponent extends BaseComponent<{}, Model> implements OnStart {
-    // this.instance is now typed as Model
-    onStart() {
-        const doorPart = this.instance.FindFirstChild("Door") as Part;
-        if (doorPart) {
-            this.setupDoor(doorPart);
-        }
-    }
+	// this.instance is now typed as Model
+	onStart() {
+		const doorPart = this.instance.FindFirstChild("Door") as Part;
+		if (doorPart) {
+			this.setupDoor(doorPart);
+		}
+	}
 }
 
 // With attributes and instance type
 interface ButtonAttributes {
-    cooldown: number;
+	cooldown: number;
 }
 
 @Component({ tag: "Button" })
 export class ButtonComponent extends BaseComponent<ButtonAttributes, Part> {
-    // this.instance is Part
-    // this.attributes has ButtonAttributes
+	// this.instance is Part
+	// this.attributes has ButtonAttributes
 }
 ```
 
@@ -117,19 +123,19 @@ export class ButtonComponent extends BaseComponent<ButtonAttributes, Part> {
 
 ```typescript
 interface Attributes {
-    speed: number;
-    enabled: boolean;
+	speed: number;
+	enabled: boolean;
 }
 
 @Component({
-    tag: "Mover",
-    defaults: {
-        speed: 10,
-        enabled: true
-    }
+	tag: "Mover",
+	defaults: {
+		speed: 10,
+		enabled: true,
+	},
 })
 export class MoverComponent extends BaseComponent<Attributes> {
-    // If attributes not set in Studio, defaults are used
+	// If attributes not set in Studio, defaults are used
 }
 ```
 
@@ -139,19 +145,23 @@ export class MoverComponent extends BaseComponent<Attributes> {
 import { t } from "@rbxts/t";
 
 interface Attributes {
-    level: number; // Must be 1-100
-    rarity: string; // Must be specific values
+	level: number; // Must be 1-100
+	rarity: string; // Must be specific values
 }
 
 @Component({
-    tag: "Item",
-    attributes: {
-        level: t.numberConstrained(1, 100),
-        rarity: t.union(t.literal("common"), t.literal("rare"), t.literal("legendary"))
-    }
+	tag: "Item",
+	attributes: {
+		level: t.numberConstrained(1, 100),
+		rarity: t.union(
+			t.literal("common"),
+			t.literal("rare"),
+			t.literal("legendary"),
+		),
+	},
 })
 export class ItemComponent extends BaseComponent<Attributes> {
-    // Attributes validated on component creation
+	// Attributes validated on component creation
 }
 ```
 
@@ -161,11 +171,11 @@ Filter which instances should have components attached.
 
 ```typescript
 @Component({
-    tag: "UIElement",
-    predicate: (instance) => {
-        // Only create if inside PlayerGui
-        return instance.FindFirstAncestorOfClass("PlayerGui") !== undefined;
-    }
+	tag: "UIElement",
+	predicate: (instance) => {
+		// Only create if inside PlayerGui
+		return instance.FindFirstAncestorOfClass("PlayerGui") !== undefined;
+	},
 })
 export class UIComponent extends BaseComponent {}
 ```
@@ -178,24 +188,25 @@ Validate instance structure before component creation. Supports StreamingEnabled
 import { Flamework } from "@flamework/core";
 
 interface ModelStructure {
-    PrimaryPart: Part;
-    Handle: Part;
+	PrimaryPart: Part;
+	Handle: Part;
 }
 
 @Component({
-    tag: "Tool",
-    instanceGuard: Flamework.createGuard<Model & ModelStructure>()
+	tag: "Tool",
+	instanceGuard: Flamework.createGuard<Model & ModelStructure>(),
 })
 export class ToolComponent extends BaseComponent<{}, Model> implements OnStart {
-    onStart() {
-        // Instance guaranteed to have PrimaryPart and Handle
-        const primaryPart = this.instance.PrimaryPart!;
-        const handle = this.instance.FindFirstChild("Handle") as Part;
-    }
+	onStart() {
+		// Instance guaranteed to have PrimaryPart and Handle
+		const primaryPart = this.instance.PrimaryPart!;
+		const handle = this.instance.FindFirstChild("Handle") as Part;
+	}
 }
 ```
 
 **Behavior:**
+
 - **Server:** Error if guard fails
 - **Client (StreamingEnabled):** Waits for instance to fully load, then validates
 
@@ -205,15 +216,15 @@ Control whether attributes update after component creation.
 
 ```typescript
 interface Attributes {
-    value: number;
+	value: number;
 }
 
 @Component({
-    tag: "Counter",
-    refreshAttributes: false // Attributes won't update after creation
+	tag: "Counter",
+	refreshAttributes: false, // Attributes won't update after creation
 })
 export class CounterComponent extends BaseComponent<Attributes> {
-    // this.attributes.value frozen at creation time
+	// this.attributes.value frozen at creation time
 }
 ```
 
@@ -226,15 +237,15 @@ Control where components can be created based on ancestor services.
 ```typescript
 // Only create in Workspace
 @Component({
-    tag: "WorldObject",
-    ancestorWhitelist: [game.Workspace]
+	tag: "WorldObject",
+	ancestorWhitelist: [game.Workspace],
 })
 export class WorldObjectComponent extends BaseComponent {}
 
 // Create anywhere except storage services
 @Component({
-    tag: "Active",
-    ancestorBlacklist: [game.ServerStorage, game.ReplicatedStorage]
+	tag: "Active",
+	ancestorBlacklist: [game.ServerStorage, game.ReplicatedStorage],
 })
 export class ActiveComponent extends BaseComponent {}
 ```
@@ -247,15 +258,16 @@ export class ActiveComponent extends BaseComponent {}
 import { ComponentStreamingMode } from "@flamework/components";
 
 @Component({
-    tag: "StreamedObject",
-    streamingMode: ComponentStreamingMode.Watching // Actively watches for changes
-    // or ComponentStreamingMode.Disabled // No streaming support
-    // or ComponentStreamingMode.Contextual // Default - smart based on context
+	tag: "StreamedObject",
+	streamingMode: ComponentStreamingMode.Watching, // Actively watches for changes
+	// or ComponentStreamingMode.Disabled // No streaming support
+	// or ComponentStreamingMode.Contextual // Default - smart based on context
 })
 export class StreamedComponent extends BaseComponent {}
 ```
 
 **Modes:**
+
 - `Disabled` - No streaming support, instance guard runs once
 - `Watching` - Monitors instance tree, reruns guards on changes
 - `Contextual` (default) - Server: Disabled, Client: Watches unless Atomic model
@@ -264,9 +276,9 @@ export class StreamedComponent extends BaseComponent {}
 
 ```typescript
 @Component({
-    tag: "DelayedLoad",
-    warningTimeout: 30 // Warn after 30 seconds instead of default 5
-    // or warningTimeout: 0 to disable warning
+	tag: "DelayedLoad",
+	warningTimeout: 30, // Warn after 30 seconds instead of default 5
+	// or warningTimeout: 0 to disable warning
 })
 export class DelayedComponent extends BaseComponent {}
 ```
@@ -286,7 +298,7 @@ const components = Dependency<Components>();
 // Or via constructor injection
 @Service()
 export class MyService {
-    constructor(private components: Components) {}
+	constructor(private components: Components) {}
 }
 ```
 
@@ -296,12 +308,12 @@ export class MyService {
 // Get component on specific instance
 const coin = components.getComponent<CoinComponent>(part);
 if (coin) {
-    coin.collect();
+	coin.collect();
 }
 
 // Wait for component (returns Promise)
 components.waitForComponent<CoinComponent>(part).then((coin) => {
-    coin.collect();
+	coin.collect();
 });
 
 // Cancellable promise
@@ -326,28 +338,28 @@ components.removeComponent<CoinComponent>(part);
 ```typescript
 // Define interface for common behavior
 interface OnInteract {
-    interact(player: Player): void;
+	interact(player: Player): void;
 }
 
 // Multiple components can implement this
 @Component({ tag: "Button" })
 export class ButtonComponent extends BaseComponent implements OnInteract {
-    interact(player: Player) {
-        print("Button pressed!");
-    }
+	interact(player: Player) {
+		print("Button pressed!");
+	}
 }
 
 @Component({ tag: "Lever" })
 export class LeverComponent extends BaseComponent implements OnInteract {
-    interact(player: Player) {
-        print("Lever pulled!");
-    }
+	interact(player: Player) {
+		print("Lever pulled!");
+	}
 }
 
 // Get all components implementing OnInteract on an instance
 const interactables = components.getComponents<OnInteract>(part);
 for (const component of interactables) {
-    component.interact(player);
+	component.interact(player);
 }
 
 // Get ALL components implementing OnInteract in the game
@@ -361,11 +373,11 @@ Listen for when components are added or removed.
 ```typescript
 // Listen for specific component
 const connection = components.onComponentAdded<CoinComponent>((coin) => {
-    print("Coin added:", coin.instance);
+	print("Coin added:", coin.instance);
 });
 
 components.onComponentRemoved<CoinComponent>((coin) => {
-    print("Coin removed:", coin.instance);
+	print("Coin removed:", coin.instance);
 });
 
 // Disconnect listener
@@ -373,12 +385,12 @@ connection.Disconnect();
 
 // Listen for interface implementations
 interface OnInteract {
-    interact(player: Player): void;
+	interact(player: Player): void;
 }
 
 components.onComponentAdded<OnInteract>((component) => {
-    print("Interactable added!");
-    component.interact(somePlayer);
+	print("Interactable added!");
+	component.interact(somePlayer);
 });
 ```
 
@@ -391,21 +403,21 @@ import { Component, BaseComponent } from "@flamework/components";
 import { OnStart, OnTick, OnPhysics } from "@flamework/core";
 
 @Component({ tag: "Physics" })
-export class PhysicsComponent 
-    extends BaseComponent 
-    implements OnStart, OnTick, OnPhysics 
+export class PhysicsComponent
+	extends BaseComponent
+	implements OnStart, OnTick, OnPhysics
 {
-    onStart() {
-        print("Component started");
-    }
-    
-    onTick(dt: number) {
-        // Runs every frame after physics
-    }
-    
-    onPhysics(dt: number, time: number) {
-        // Runs every frame before physics
-    }
+	onStart() {
+		print("Component started");
+	}
+
+	onTick(dt: number) {
+		// Runs every frame after physics
+	}
+
+	onPhysics(dt: number, time: number) {
+		// Runs every frame before physics
+	}
 }
 ```
 
@@ -415,28 +427,31 @@ React to attribute changes at runtime.
 
 ```typescript
 interface Attributes {
-    health: number;
-    enabled: boolean;
+	health: number;
+	enabled: boolean;
 }
 
 @Component({ tag: "Entity" })
-export class EntityComponent extends BaseComponent<Attributes> implements OnStart {
-    onStart() {
-        // Called when health attribute changes
-        this.onAttributeChanged("health", (newValue, oldValue) => {
-            print(`Health changed from ${oldValue} to ${newValue}`);
-            this.updateHealthBar();
-        });
-        
-        // Called when enabled attribute changes
-        this.onAttributeChanged("enabled", (newValue) => {
-            if (newValue) {
-                this.activate();
-            } else {
-                this.deactivate();
-            }
-        });
-    }
+export class EntityComponent
+	extends BaseComponent<Attributes>
+	implements OnStart
+{
+	onStart() {
+		// Called when health attribute changes
+		this.onAttributeChanged("health", (newValue, oldValue) => {
+			print(`Health changed from ${oldValue} to ${newValue}`);
+			this.updateHealthBar();
+		});
+
+		// Called when enabled attribute changes
+		this.onAttributeChanged("enabled", (newValue) => {
+			if (newValue) {
+				this.activate();
+			} else {
+				this.deactivate();
+			}
+		});
+	}
 }
 ```
 
@@ -451,19 +466,19 @@ import { SoundService } from "../services/sound-service";
 
 @Component({ tag: "Collectible" })
 export class CollectibleComponent extends BaseComponent implements OnStart {
-    constructor(
-        private soundService: SoundService,
-        private components: Components
-    ) {
-        super();
-    }
-    
-    onStart() {
-        this.instance.Touched.Connect((hit) => {
-            this.soundService.playCollectSound();
-            this.destroy();
-        });
-    }
+	constructor(
+		private soundService: SoundService,
+		private components: Components,
+	) {
+		super();
+	}
+
+	onStart() {
+		this.instance.Touched.Connect((hit) => {
+			this.soundService.playCollectSound();
+			this.destroy();
+		});
+	}
 }
 ```
 
@@ -476,110 +491,111 @@ import { OnStart } from "@flamework/core";
 import { t } from "@rbxts/t";
 
 interface HealthAttributes {
-    health: number;
-    maxHealth: number;
-    regeneration: number;
+	health: number;
+	maxHealth: number;
+	regeneration: number;
 }
 
 @Component({
-    tag: "Health",
-    defaults: {
-        health: 100,
-        maxHealth: 100,
-        regeneration: 1
-    },
-    attributes: {
-        health: t.numberMin(0),
-        maxHealth: t.numberMin(1),
-        regeneration: t.numberMin(0)
-    },
-    instanceGuard: Flamework.createGuard<Model>(),
-    ancestorWhitelist: [game.Workspace]
+	tag: "Health",
+	defaults: {
+		health: 100,
+		maxHealth: 100,
+		regeneration: 1,
+	},
+	attributes: {
+		health: t.numberMin(0),
+		maxHealth: t.numberMin(1),
+		regeneration: t.numberMin(0),
+	},
+	instanceGuard: Flamework.createGuard<Model>(),
+	ancestorWhitelist: [game.Workspace],
 })
-export class HealthComponent extends BaseComponent<HealthAttributes, Model> 
-    implements OnStart 
+export class HealthComponent
+	extends BaseComponent<HealthAttributes, Model>
+	implements OnStart
 {
-    private regenerating = false;
-    
-    constructor(private components: Components) {
-        super();
-    }
-    
-    onStart() {
-        // Set health to max on start
-        this.attributes.health = this.attributes.maxHealth;
-        
-        // Listen for attribute changes
-        this.onAttributeChanged("health", (newHealth, oldHealth) => {
-            print(`Health: ${newHealth}/${this.attributes.maxHealth}`);
-            
-            if (newHealth <= 0) {
-                this.die();
-            } else if (newHealth < oldHealth && !this.regenerating) {
-                this.startRegeneration();
-            }
-        });
-        
-        // Setup humanoid listener if exists
-        const humanoid = this.instance.FindFirstChildOfClass("Humanoid");
-        if (humanoid) {
-            humanoid.Died.Connect(() => this.die());
-        }
-    }
-    
-    takeDamage(amount: number) {
-        this.attributes.health = math.max(0, this.attributes.health - amount);
-    }
-    
-    heal(amount: number) {
-        this.attributes.health = math.min(
-            this.attributes.maxHealth,
-            this.attributes.health + amount
-        );
-    }
-    
-    private startRegeneration() {
-        this.regenerating = true;
-        
-        const connection = game.GetService("RunService").Heartbeat.Connect(() => {
-            if (this.attributes.health >= this.attributes.maxHealth) {
-                this.regenerating = false;
-                connection.Disconnect();
-                return;
-            }
-            
-            this.attributes.health = math.min(
-                this.attributes.maxHealth,
-                this.attributes.health + this.attributes.regeneration
-            );
-        });
-    }
-    
-    private die() {
-        print(this.instance.Name, "died!");
-        this.instance.Destroy();
-        this.destroy();
-    }
+	private regenerating = false;
+
+	constructor(private components: Components) {
+		super();
+	}
+
+	onStart() {
+		// Set health to max on start
+		this.attributes.health = this.attributes.maxHealth;
+
+		// Listen for attribute changes
+		this.onAttributeChanged("health", (newHealth, oldHealth) => {
+			print(`Health: ${newHealth}/${this.attributes.maxHealth}`);
+
+			if (newHealth <= 0) {
+				this.die();
+			} else if (newHealth < oldHealth && !this.regenerating) {
+				this.startRegeneration();
+			}
+		});
+
+		// Setup humanoid listener if exists
+		const humanoid = this.instance.FindFirstChildOfClass("Humanoid");
+		if (humanoid) {
+			humanoid.Died.Connect(() => this.die());
+		}
+	}
+
+	takeDamage(amount: number) {
+		this.attributes.health = math.max(0, this.attributes.health - amount);
+	}
+
+	heal(amount: number) {
+		this.attributes.health = math.min(
+			this.attributes.maxHealth,
+			this.attributes.health + amount,
+		);
+	}
+
+	private startRegeneration() {
+		this.regenerating = true;
+
+		const connection = game.GetService("RunService").Heartbeat.Connect(() => {
+			if (this.attributes.health >= this.attributes.maxHealth) {
+				this.regenerating = false;
+				connection.Disconnect();
+				return;
+			}
+
+			this.attributes.health = math.min(
+				this.attributes.maxHealth,
+				this.attributes.health + this.attributes.regeneration,
+			);
+		});
+	}
+
+	private die() {
+		print(this.instance.Name, "died!");
+		this.instance.Destroy();
+		this.destroy();
+	}
 }
 
 // Usage in a service
 @Service()
 export class CombatService implements OnStart {
-    constructor(private components: Components) {}
-    
-    onStart() {
-        // Listen for all health components
-        this.components.onComponentAdded<HealthComponent>((health) => {
-            print("New entity with health:", health.instance);
-        });
-    }
-    
-    damageEntity(entity: Model, amount: number) {
-        const health = this.components.getComponent<HealthComponent>(entity);
-        if (health) {
-            health.takeDamage(amount);
-        }
-    }
+	constructor(private components: Components) {}
+
+	onStart() {
+		// Listen for all health components
+		this.components.onComponentAdded<HealthComponent>((health) => {
+			print("New entity with health:", health.instance);
+		});
+	}
+
+	damageEntity(entity: Model, amount: number) {
+		const health = this.components.getComponent<HealthComponent>(entity);
+		if (health) {
+			health.takeDamage(amount);
+		}
+	}
 }
 ```
 
@@ -597,6 +613,7 @@ export class CombatService implements OnStart {
 ## Troubleshooting
 
 **Component not creating:**
+
 - Check CollectionService tag matches decorator
 - Verify ancestorBlacklist/Whitelist
 - Check instanceGuard passes
@@ -604,16 +621,19 @@ export class CombatService implements OnStart {
 - Check warningTimeout hasn't been disabled
 
 **Attributes not updating:**
+
 - Check `refreshAttributes` is true (default)
 - Verify attribute names match interface
 - Ensure attributes are set on instance in Studio
 
 **StreamingEnabled issues:**
+
 - Use appropriate streamingMode
 - Ensure instanceGuard accounts for streaming
 - Test with Watching mode for complex structures
 
 **Component warnings:**
+
 - "Component could not be created for 5+ seconds" - instanceGuard failing or instance structure incomplete
 - Increase warningTimeout or fix instance structure
 - Use Watching mode for streaming scenarios

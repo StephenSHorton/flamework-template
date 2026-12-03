@@ -9,6 +9,7 @@ Roblox-TS supports most TypeScript features with some limitations due to Luau co
 ### Supported Features
 
 **Basic Types:**
+
 ```typescript
 let num: number = 42;
 let str: string = "hello";
@@ -18,95 +19,103 @@ let tuple: [string, number] = ["test", 42];
 ```
 
 **Interfaces and Types:**
+
 ```typescript
 interface Player {
-    name: string;
-    health: number;
+	name: string;
+	health: number;
 }
 
 type UserId = string | number;
 
 type PlayerData = {
-    userId: UserId;
-    inventory: string[];
+	userId: UserId;
+	inventory: string[];
 };
 ```
 
 **Classes:**
+
 ```typescript
 class Character {
-    constructor(
-        public name: string,
-        private health: number
-    ) {}
-    
-    takeDamage(amount: number) {
-        this.health -= amount;
-    }
-    
-    get isAlive() {
-        return this.health > 0;
-    }
+	constructor(
+		public name: string,
+		private health: number,
+	) {}
+
+	takeDamage(amount: number) {
+		this.health -= amount;
+	}
+
+	get isAlive() {
+		return this.health > 0;
+	}
 }
 ```
 
 **Enums:**
+
 ```typescript
 enum GameState {
-    Lobby,
-    Playing,
-    Ended
+	Lobby,
+	Playing,
+	Ended,
 }
 
 let state = GameState.Playing;
 ```
 
 **Generics:**
+
 ```typescript
 function getFirst<T>(array: T[]): T | undefined {
-    return array[0];
+	return array[0];
 }
 
 class Container<T> {
-    constructor(private value: T) {}
-    getValue(): T {
-        return this.value;
-    }
+	constructor(private value: T) {}
+	getValue(): T {
+		return this.value;
+	}
 }
 ```
 
 **Union and Intersection Types:**
+
 ```typescript
 type StringOrNumber = string | number;
 type Combined = { name: string } & { age: number };
 ```
 
 **Type Guards:**
+
 ```typescript
 function isString(value: unknown): value is string {
-    return typeOf(value) === "string";
+	return typeOf(value) === "string";
 }
 
 if (isString(value)) {
-    print(value.upper());
+	print(value.upper());
 }
 ```
 
 **Async/Await (Promise-based):**
+
 ```typescript
 async function fetchData(): Promise<string> {
-    return "data";
+	return "data";
 }
 
 async function main() {
-    const data = await fetchData();
-    print(data);
+	const data = await fetchData();
+	print(data);
 }
 ```
 
 ### Limitations
 
 **No Decorators:**
+
 ```typescript
 // ❌ Not supported (use Flamework for decorator support)
 @Service()
@@ -114,20 +123,23 @@ class MyService {}
 ```
 
 **No Namespace Merging:**
+
 ```typescript
 // ❌ Not supported
 namespace MyNamespace {
-    export const value = 10;
+	export const value = 10;
 }
 ```
 
 **Limited Reflection:**
+
 ```typescript
 // ❌ No Object.keys(), Object.entries(), etc. on classes
 // Use Map for dynamic key access
 ```
 
 **No Symbols:**
+
 ```typescript
 // ❌ Not supported
 const sym = Symbol("key");
@@ -147,9 +159,9 @@ numbers.shift();
 numbers.unshift(0);
 
 // Iteration
-numbers.forEach(n => print(n));
-const doubled = numbers.map(n => n * 2);
-const filtered = numbers.filter(n => n > 3);
+numbers.forEach((n) => print(n));
+const doubled = numbers.map((n) => n * 2);
+const filtered = numbers.filter((n) => n > 3);
 
 // Note: Arrays are 0-indexed in TypeScript
 print(numbers[0]); // First element
@@ -167,7 +179,7 @@ const score = playerScores.get(player);
 
 // Iteration
 for (const [player, score] of playerScores) {
-    print(`${player.Name}: ${score}`);
+	print(`${player.Name}: ${score}`);
 }
 
 // Methods
@@ -178,6 +190,7 @@ playerScores.size();
 ```
 
 **Why Maps over objects:**
+
 - Objects in TypeScript compile to tables with known keys
 - Maps compile to proper Luau dictionaries
 - Maps support any key type (objects, numbers, etc.)
@@ -205,12 +218,12 @@ uniqueIds.delete("id1");
 
 // Check
 if (uniqueIds.has("id2")) {
-    print("Found");
+	print("Found");
 }
 
 // Iteration
 for (const id of uniqueIds) {
-    print(id);
+	print(id);
 }
 
 // Size
@@ -226,9 +239,9 @@ Use for single-export modules:
 ```typescript
 // utils/math-utils.ts
 namespace MathUtils {
-    export function add(a: number, b: number) {
-        return a + b;
-    }
+	export function add(a: number, b: number) {
+		return a + b;
+	}
 }
 
 export = MathUtils;
@@ -245,11 +258,11 @@ Use for multiple exports:
 ```typescript
 // utils/string-utils.ts
 export function capitalize(str: string) {
-    return str.upper().sub(1, 1) + str.lower().sub(2);
+	return str.upper().sub(1, 1) + str.lower().sub(2);
 }
 
 export function reverse(str: string) {
-    return str.reverse();
+	return str.reverse();
 }
 
 // usage
@@ -272,25 +285,25 @@ export { default as MathUtils } from "./math-utils";
 ```typescript
 // typeof
 if (typeOf(value) === "string") {
-    print(value.upper());
+	print(value.upper());
 }
 
 // instanceof
 if (part instanceof Part) {
-    part.Anchored = true;
+	part.Anchored = true;
 }
 
 // classIs (Roblox-specific)
 const humanoid = character.FindFirstChild("Humanoid");
 if (humanoid && classIs(humanoid, "Humanoid")) {
-    humanoid.Health = 100;
+	humanoid.Health = 100;
 }
 
 // typeIs (roblox-ts specific)
 import { typeIs } from "@rbxts/t";
 
 if (typeIs("string")(value)) {
-    print(value.upper());
+	print(value.upper());
 }
 ```
 
@@ -298,17 +311,19 @@ if (typeIs("string")(value)) {
 
 ```typescript
 function isPlayer(obj: unknown): obj is Player {
-    return (obj as Player).Character !== undefined;
+	return (obj as Player).Character !== undefined;
 }
 
-function hasHumanoid(character: Model): character is Model & { Humanoid: Humanoid } {
-    const humanoid = character.FindFirstChild("Humanoid");
-    return humanoid !== undefined && classIs(humanoid, "Humanoid");
+function hasHumanoid(
+	character: Model,
+): character is Model & { Humanoid: Humanoid } {
+	const humanoid = character.FindFirstChild("Humanoid");
+	return humanoid !== undefined && classIs(humanoid, "Humanoid");
 }
 
 // Usage
 if (hasHumanoid(character)) {
-    character.Humanoid.Health = 100; // Type-safe
+	character.Humanoid.Health = 100; // Type-safe
 }
 ```
 
@@ -318,25 +333,25 @@ if (hasHumanoid(character)) {
 
 ```typescript
 function wait(seconds: number): Promise<void> {
-    return new Promise(resolve => {
-        task.wait(seconds);
-        resolve();
-    });
+	return new Promise((resolve) => {
+		task.wait(seconds);
+		resolve();
+	});
 }
 
 function fetchData(id: string): Promise<string> {
-    return new Promise((resolve, reject) => {
-        const success = pcall(() => {
-            // Fetch logic
-            return "data";
-        });
-        
-        if (success[0]) {
-            resolve(success[1] as string);
-        } else {
-            reject(success[1]);
-        }
-    });
+	return new Promise((resolve, reject) => {
+		const success = pcall(() => {
+			// Fetch logic
+			return "data";
+		});
+
+		if (success[0]) {
+			resolve(success[1] as string);
+		} else {
+			reject(success[1]);
+		}
+	});
 }
 ```
 
@@ -344,24 +359,24 @@ function fetchData(id: string): Promise<string> {
 
 ```typescript
 async function loadPlayer(userId: string) {
-    try {
-        const data = await fetchData(userId);
-        print("Loaded:", data);
-        return data;
-    } catch (error) {
-        warn("Failed to load:", error);
-        return undefined;
-    }
+	try {
+		const data = await fetchData(userId);
+		print("Loaded:", data);
+		return data;
+	} catch (error) {
+		warn("Failed to load:", error);
+		return undefined;
+	}
 }
 
 // Calling async functions
-loadPlayer("123").then(data => {
-    if (data) print("Success");
+loadPlayer("123").then((data) => {
+	if (data) print("Success");
 });
 
 // Or await in another async function
 async function main() {
-    const data = await loadPlayer("123");
+	const data = await loadPlayer("123");
 }
 ```
 
@@ -370,22 +385,19 @@ async function main() {
 ```typescript
 // Promise.all - wait for all promises
 const results = await Promise.all([
-    fetchData("1"),
-    fetchData("2"),
-    fetchData("3")
+	fetchData("1"),
+	fetchData("2"),
+	fetchData("3"),
 ]);
 
 // Promise.race - first to complete
 const first = await Promise.race([
-    fetchData("1"),
-    wait(5).then(() => "timeout")
+	fetchData("1"),
+	wait(5).then(() => "timeout"),
 ]);
 
 // Promise.allSettled - wait for all, get results and errors
-const outcomes = await Promise.allSettled([
-    fetchData("1"),
-    fetchData("2")
-]);
+const outcomes = await Promise.allSettled([fetchData("1"), fetchData("2")]);
 ```
 
 ## Destructuring
@@ -394,12 +406,13 @@ const outcomes = await Promise.allSettled([
 
 ```typescript
 const [first, second, ...rest] = [1, 2, 3, 4, 5];
-print(first);  // 1
+print(first); // 1
 print(second); // 2
-print(rest);   // [3, 4, 5]
+print(rest); // [3, 4, 5]
 
 // Swapping
-let a = 1, b = 2;
+let a = 1,
+	b = 2;
 [a, b] = [b, a];
 ```
 
@@ -420,7 +433,7 @@ const { Name, Health = 100 } = player;
 
 ```typescript
 function greet({ name, age }: { name: string; age: number }) {
-    print(`Hello ${name}, age ${age}`);
+	print(`Hello ${name}, age ${age}`);
 }
 
 greet({ name: "Bob", age: 25 });
@@ -445,7 +458,7 @@ const obj2 = { ...obj1, c: 3 }; // { a: 1, b: 2, c: 3 }
 
 ```typescript
 function sum(...numbers: number[]) {
-    return numbers.reduce((a, b) => a + b, 0);
+	return numbers.reduce((a, b) => a + b, 0);
 }
 
 sum(1, 2, 3, 4, 5); // 15
@@ -472,8 +485,8 @@ const result = callback?.();
 const health = player.Health ?? 100; // 100 if Health is undefined
 
 // Different from ||
-const value = 0 || 100;  // 100 (0 is falsy)
-const value = 0 ?? 100;  // 0 (0 is not nullish)
+const value = 0 || 100; // 100 (0 is falsy)
+const value = 0 ?? 100; // 0 (0 is not nullish)
 ```
 
 ## Template Literals
@@ -504,8 +517,8 @@ const part = workspace.FindFirstChild("MyPart")!;
 
 // Const assertion
 const config = {
-    maxPlayers: 10,
-    gameName: "MyGame"
+	maxPlayers: 10,
+	gameName: "MyGame",
 } as const; // Makes all properties readonly
 ```
 
@@ -514,8 +527,8 @@ const config = {
 ```typescript
 // Partial - makes all properties optional
 interface Player {
-    name: string;
-    health: number;
+	name: string;
+	health: number;
 }
 type PartialPlayer = Partial<Player>;
 
@@ -549,6 +562,7 @@ type PlayerScores = Record<string, number>;
 ## Common Pitfalls
 
 **Array indexing:**
+
 ```typescript
 // ❌ Wrong (Lua style)
 const first = array[1];
@@ -558,6 +572,7 @@ const first = array[0];
 ```
 
 **Dictionary iteration:**
+
 ```typescript
 // ❌ Don't use objects for dynamic keys
 const dict: { [key: string]: number } = {};
@@ -567,23 +582,27 @@ const dict = new Map<string, number>();
 ```
 
 **Self reference:**
+
 ```typescript
 // ❌ No self parameter
 function method(self: MyClass) {}
 
 // ✅ Use this
 class MyClass {
-    method() {
-        print(this);
-    }
+	method() {
+		print(this);
+	}
 }
 ```
 
 **Equality:**
+
 ```typescript
 // ✅ Use === not ==
-if (value === undefined) {}
+if (value === undefined) {
+}
 
 // ✅ Use !== not ~=
-if (value !== nil) {}
+if (value !== nil) {
+}
 ```

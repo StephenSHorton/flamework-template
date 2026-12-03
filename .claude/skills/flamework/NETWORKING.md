@@ -5,6 +5,7 @@ Complete guide to Flamework's networking module: RemoteEvents, RemoteFunctions, 
 ## Overview
 
 Flamework networking provides:
+
 - **Type-safe** remote communication
 - **Automatic type guard generation**
 - **Promise-based** RemoteFunctions
@@ -30,21 +31,21 @@ import { Networking } from "@flamework/networking";
 
 // Define event interfaces
 interface ClientToServerEvents {
-    // Client fires, server handles
-    playerJump(): void;
-    damageDealt(targetId: string, amount: number): void;
+	// Client fires, server handles
+	playerJump(): void;
+	damageDealt(targetId: string, amount: number): void;
 }
 
 interface ServerToClientEvents {
-    // Server fires, client handles
-    healthUpdate(newHealth: number): void;
-    notification(message: string, type: "info" | "warning"): void;
+	// Server fires, client handles
+	healthUpdate(newHealth: number): void;
+	notification(message: string, type: "info" | "warning"): void;
 }
 
 // Create the global events object
 export const GlobalEvents = Networking.createEvent<
-    ClientToServerEvents,
-    ServerToClientEvents
+	ClientToServerEvents,
+	ServerToClientEvents
 >();
 ```
 
@@ -57,8 +58,8 @@ export const GlobalEvents = Networking.createEvent<
 import { GlobalEvents } from "shared/networking";
 
 export const Events = GlobalEvents.createServer({
-    // Server-only configuration
-    // Guards are not exposed to client
+	// Server-only configuration
+	// Guards are not exposed to client
 });
 ```
 
@@ -67,7 +68,7 @@ export const Events = GlobalEvents.createServer({
 import { GlobalEvents } from "shared/networking";
 
 export const Events = GlobalEvents.createClient({
-    // Client-only configuration
+	// Client-only configuration
 });
 ```
 
@@ -119,12 +120,12 @@ Events.playerJump();
 ```typescript
 // Server (has player parameter)
 Events.damageDealt.connect((player, targetId, amount) => {
-    print(`${player.Name} dealt ${amount} damage to ${targetId}`);
+	print(`${player.Name} dealt ${amount} damage to ${targetId}`);
 });
 
 // Client (no player parameter)
 Events.healthUpdate.connect((newHealth) => {
-    print(`Health updated: ${newHealth}`);
+	print(`Health updated: ${newHealth}`);
 });
 
 // Disconnecting
@@ -138,11 +139,13 @@ For high-frequency, non-critical data (follows Roblox 900 byte limit).
 
 ```typescript
 interface ClientToServerEvents {
-    // Regular reliable event
-    playerAttack(targetId: string): void;
-    
-    // Unreliable event (good for position updates)
-    playerPosition: Networking.Unreliable<(x: number, y: number, z: number) => void>;
+	// Regular reliable event
+	playerAttack(targetId: string): void;
+
+	// Unreliable event (good for position updates)
+	playerPosition: Networking.Unreliable<
+		(x: number, y: number, z: number) => void
+	>;
 }
 
 // Usage is identical to reliable events
@@ -155,35 +158,35 @@ Organize events into logical groups.
 
 ```typescript
 interface ClientToServerEvents {
-    // Top-level events
-    login(username: string): void;
-    
-    // Combat namespace
-    combat: {
-        attack(targetId: string): void;
-        defend(): void;
-        useAbility(abilityId: string): void;
-    };
-    
-    // Social namespace
-    social: {
-        sendMessage(message: string): void;
-        addFriend(userId: string): void;
-    };
-    
-    // Nested namespaces supported
-    inventory: {
-        items: {
-            use(itemId: string): void;
-            drop(itemId: string): void;
-        };
-    };
+	// Top-level events
+	login(username: string): void;
+
+	// Combat namespace
+	combat: {
+		attack(targetId: string): void;
+		defend(): void;
+		useAbility(abilityId: string): void;
+	};
+
+	// Social namespace
+	social: {
+		sendMessage(message: string): void;
+		addFriend(userId: string): void;
+	};
+
+	// Nested namespaces supported
+	inventory: {
+		items: {
+			use(itemId: string): void;
+			drop(itemId: string): void;
+		};
+	};
 }
 
 // Access namespace events
 Events.combat.attack.fire(player, "enemy-123");
 Events.social.sendMessage.connect((player, message) => {
-    print(`${player.Name}: ${message}`);
+	print(`${player.Name}: ${message}`);
 });
 ```
 
@@ -198,19 +201,19 @@ Use when you need a response from the receiver. Built on promises with 10-second
 import { Networking } from "@flamework/networking";
 
 interface ClientToServerFunctions {
-    // Client invokes, server responds
-    getData(id: string): PlayerData;
-    purchaseItem(itemId: string): PurchaseResult;
+	// Client invokes, server responds
+	getData(id: string): PlayerData;
+	purchaseItem(itemId: string): PurchaseResult;
 }
 
 interface ServerToClientFunctions {
-    // Server invokes, client responds (rare)
-    confirmAction(message: string): boolean;
+	// Server invokes, client responds (rare)
+	confirmAction(message: string): boolean;
 }
 
 export const GlobalFunctions = Networking.createFunction<
-    ClientToServerFunctions,
-    ServerToClientFunctions
+	ClientToServerFunctions,
+	ServerToClientFunctions
 >();
 ```
 
@@ -252,14 +255,14 @@ Functions.getData.predict("player-123").then(...);
 ```typescript
 // Server handling client request
 Functions.getData.setCallback((player, id) => {
-    const data = getPlayerData(id);
-    return data; // Return the result
+	const data = getPlayerData(id);
+	return data; // Return the result
 });
 
 // Async handler
 Functions.purchaseItem.setCallback(async (player, itemId) => {
-    const result = await processPurchase(player, itemId);
-    return result;
+	const result = await processPurchase(player, itemId);
+	return result;
 });
 
 // Only one callback per function - calling setCallback again overrides and warns
@@ -272,26 +275,28 @@ Flamework provides typed errors via `NetworkingFunctionError` enum:
 ```typescript
 import { NetworkingFunctionError } from "@flamework/networking";
 
-Functions.getData.invoke("id")
-    .then((data) => {
-        // Success
-    })
-    .catch((error) => {
-        if (error === NetworkingFunctionError.Timeout) {
-            warn("Request timed out");
-        } else if (error === NetworkingFunctionError.BadRequest) {
-            warn("Invalid arguments sent");
-        } else if (error === NetworkingFunctionError.InvalidResult) {
-            warn("Server returned invalid data");
-        } else if (error === NetworkingFunctionError.Unprocessed) {
-            warn("No handler registered");
-        } else if (error === NetworkingFunctionError.Cancelled) {
-            warn("Request was cancelled");
-        }
-    });
+Functions.getData
+	.invoke("id")
+	.then((data) => {
+		// Success
+	})
+	.catch((error) => {
+		if (error === NetworkingFunctionError.Timeout) {
+			warn("Request timed out");
+		} else if (error === NetworkingFunctionError.BadRequest) {
+			warn("Invalid arguments sent");
+		} else if (error === NetworkingFunctionError.InvalidResult) {
+			warn("Server returned invalid data");
+		} else if (error === NetworkingFunctionError.Unprocessed) {
+			warn("No handler registered");
+		} else if (error === NetworkingFunctionError.Cancelled) {
+			warn("Request was cancelled");
+		}
+	});
 ```
 
 **Error Types:**
+
 - `Timeout` - Request exceeded timeout (default 10s)
 - `Cancelled` - Request cancelled by receiver
 - `BadRequest` - Invalid arguments rejected by guard
@@ -311,40 +316,40 @@ import { GlobalEvents } from "shared/networking";
 
 // Logging middleware
 const loggingMiddleware = (player: Player, args: unknown[]) => {
-    print(`Request from ${player.Name}:`, args);
-    return args; // Pass through unchanged
+	print(`Request from ${player.Name}:`, args);
+	return args; // Pass through unchanged
 };
 
 // Rate limiting middleware
 const rateLimitMiddleware = (player: Player, args: unknown[]) => {
-    if (isRateLimited(player)) {
-        return; // Drop request
-    }
-    return args;
+	if (isRateLimited(player)) {
+		return; // Drop request
+	}
+	return args;
 };
 
 // Permission check middleware
 const permissionMiddleware = (player: Player, args: unknown[]) => {
-    if (!hasPermission(player)) {
-        return; // Reject
-    }
-    return args;
+	if (!hasPermission(player)) {
+		return; // Reject
+	}
+	return args;
 };
 
 export const Events = GlobalEvents.createServer({
-    middleware: {
-        // Apply to all events
-        "*": [loggingMiddleware],
-        
-        // Apply to specific event
-        damageDealt: [permissionMiddleware, rateLimitMiddleware],
-        
-        // Apply to namespace
-        admin: {
-            "*": [permissionMiddleware],
-            kick: [loggingMiddleware],
-        }
-    }
+	middleware: {
+		// Apply to all events
+		"*": [loggingMiddleware],
+
+		// Apply to specific event
+		damageDealt: [permissionMiddleware, rateLimitMiddleware],
+
+		// Apply to namespace
+		admin: {
+			"*": [permissionMiddleware],
+			kick: [loggingMiddleware],
+		},
+	},
 });
 ```
 
@@ -354,19 +359,19 @@ Middleware runs in order. If any middleware returns `undefined`, the request is 
 
 ```typescript
 const middleware1 = (player: Player, args: unknown[]) => {
-    print("First");
-    return args;
+	print("First");
+	return args;
 };
 
 const middleware2 = (player: Player, args: unknown[]) => {
-    print("Second");
-    return args;
+	print("Second");
+	return args;
 };
 
 export const Events = GlobalEvents.createServer({
-    middleware: {
-        myEvent: [middleware1, middleware2] // Runs in order
-    }
+	middleware: {
+		myEvent: [middleware1, middleware2], // Runs in order
+	},
 });
 ```
 
@@ -378,11 +383,11 @@ Flamework automatically generates type guards for your networking interfaces to 
 
 ```typescript
 interface ClientToServerEvents {
-    // Guard automatically generated
-    updatePosition(x: number, y: number, z: number): void;
-    
-    // Complex types supported
-    setData(data: { name: string; level: number }): void;
+	// Guard automatically generated
+	updatePosition(x: number, y: number, z: number): void;
+
+	// Complex types supported
+	setData(data: { name: string; level: number }): void;
 }
 
 // Invalid arguments automatically rejected
@@ -395,17 +400,18 @@ interface ClientToServerEvents {
 ```typescript
 // Enable warnings for invalid requests (default: enabled in Studio only)
 export const Events = GlobalEvents.createServer({
-    warnOnInvalidGuards: true // Warns when guards reject requests
+	warnOnInvalidGuards: true, // Warns when guards reject requests
 });
 
 export const Functions = GlobalFunctions.createServer({
-    warnOnInvalidGuards: false // Silently reject
+	warnOnInvalidGuards: false, // Silently reject
 });
 ```
 
 ### Supported Types
 
 Type guards support most TypeScript types:
+
 - Primitives: `string`, `number`, `boolean`
 - Roblox types: `Vector3`, `CFrame`, `Instance`, `buffer`, etc.
 - Arrays: `string[]`, `number[][]`
@@ -422,15 +428,16 @@ Register handlers for networking events (errors, invalid requests).
 
 ```typescript
 GlobalEvents.registerHandler("onBadRequest", (player) => {
-    warn(`Bad request from ${player.Name}`);
+	warn(`Bad request from ${player.Name}`);
 });
 
 GlobalEvents.registerHandler("onBadResponse", (player) => {
-    warn(`Bad response to ${player.Name}`);
+	warn(`Bad response to ${player.Name}`);
 });
 ```
 
 Available handlers:
+
 - `onBadRequest` - Client sent invalid data
 - `onBadResponse` - Server sent invalid data
 
@@ -441,52 +448,52 @@ Available handlers:
 import { Networking } from "@flamework/networking";
 
 interface ClientToServerEvents {
-    playerMove(x: number, z: number): void;
-    chatMessage(message: string): void;
-    
-    combat: {
-        attack(targetId: string): void;
-        defend(): void;
-    };
+	playerMove(x: number, z: number): void;
+	chatMessage(message: string): void;
+
+	combat: {
+		attack(targetId: string): void;
+		defend(): void;
+	};
 }
 
 interface ServerToClientEvents {
-    healthUpdate(health: number, maxHealth: number): void;
-    enemySpawned(enemyId: string, position: Vector3): void;
+	healthUpdate(health: number, maxHealth: number): void;
+	enemySpawned(enemyId: string, position: Vector3): void;
 }
 
 interface ClientToServerFunctions {
-    getPlayerData(playerId: string): PlayerData;
-    purchaseItem(itemId: string, quantity: number): PurchaseResult;
+	getPlayerData(playerId: string): PlayerData;
+	purchaseItem(itemId: string, quantity: number): PurchaseResult;
 }
 
 interface ServerToClientFunctions {
-    // Rarely used
+	// Rarely used
 }
 
 export const GlobalEvents = Networking.createEvent<
-    ClientToServerEvents,
-    ServerToClientEvents
+	ClientToServerEvents,
+	ServerToClientEvents
 >();
 
 export const GlobalFunctions = Networking.createFunction<
-    ClientToServerFunctions,
-    ServerToClientFunctions
+	ClientToServerFunctions,
+	ServerToClientFunctions
 >();
 
 // server/networking.ts
 import { GlobalEvents, GlobalFunctions } from "shared/networking";
 
 const authMiddleware = (player: Player, args: unknown[]) => {
-    if (!isAuthenticated(player)) return;
-    return args;
+	if (!isAuthenticated(player)) return;
+	return args;
 };
 
 export const Events = GlobalEvents.createServer({
-    middleware: {
-        "*": [authMiddleware]
-    },
-    warnOnInvalidGuards: true
+	middleware: {
+		"*": [authMiddleware],
+	},
+	warnOnInvalidGuards: true,
 });
 
 export const Functions = GlobalFunctions.createServer();
@@ -494,15 +501,15 @@ export const Functions = GlobalFunctions.createServer();
 // In a service
 @Service()
 export class CombatService implements OnStart {
-    onStart() {
-        Events.combat.attack.connect((player, targetId) => {
-            this.handleAttack(player, targetId);
-        });
-        
-        Functions.getPlayerData.setCallback((player, playerId) => {
-            return this.getPlayerData(playerId);
-        });
-    }
+	onStart() {
+		Events.combat.attack.connect((player, targetId) => {
+			this.handleAttack(player, targetId);
+		});
+
+		Functions.getPlayerData.setCallback((player, playerId) => {
+			return this.getPlayerData(playerId);
+		});
+	}
 }
 
 // client/networking.ts
@@ -514,25 +521,25 @@ export const Functions = GlobalFunctions.createClient();
 // In a controller
 @Controller()
 export class CombatController implements OnStart {
-    onStart() {
-        Events.healthUpdate.connect((health, maxHealth) => {
-            this.updateHealthUI(health, maxHealth);
-        });
-    }
-    
-    async attack(targetId: string) {
-        Events.combat.attack.fire(targetId);
-        
-        // Or with confirmation
-        try {
-            const result = await Functions.purchaseItem("sword", 1);
-            if (result.success) {
-                Events.combat.attack.fire(targetId);
-            }
-        } catch (error) {
-            warn("Purchase failed:", error);
-        }
-    }
+	onStart() {
+		Events.healthUpdate.connect((health, maxHealth) => {
+			this.updateHealthUI(health, maxHealth);
+		});
+	}
+
+	async attack(targetId: string) {
+		Events.combat.attack.fire(targetId);
+
+		// Or with confirmation
+		try {
+			const result = await Functions.purchaseItem("sword", 1);
+			if (result.success) {
+				Events.combat.attack.fire(targetId);
+			}
+		} catch (error) {
+			warn("Purchase failed:", error);
+		}
+	}
 }
 ```
 
@@ -550,21 +557,25 @@ export class CombatController implements OnStart {
 ## Troubleshooting
 
 **"Bad request" warnings**
+
 - Client sending invalid data
 - Check type guard expectations
 - Verify argument types match interface
 
 **Functions timing out**
+
 - Increase timeout with `invokeWithTimeout`
 - Check if handler is registered
 - Verify no errors in handler
 
 **Middleware not running**
+
 - Check middleware returns args (or undefined to drop)
 - Verify middleware attached to correct event
 - Check middleware order
 
 **Events not firing**
+
 - Verify connection before firing
 - Check if event name matches interface
 - Ensure proper server/client separation

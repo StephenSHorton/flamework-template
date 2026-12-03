@@ -20,9 +20,9 @@ Flamework.addPaths("src/server/services/");
 
 // Multiple paths
 Flamework.addPaths(
-    "src/server/services/",
-    "src/server/components/",
-    "src/shared/utilities/"
+	"src/server/services/",
+	"src/server/components/",
+	"src/shared/utilities/",
 );
 ```
 
@@ -34,24 +34,25 @@ Flamework.addPaths("./services/");
 Flamework.addPaths("../shared/");
 
 // Cannot use .. without ./
-Flamework.addPaths("../services/");  // ❌ Error
+Flamework.addPaths("../services/"); // ❌ Error
 ```
 
 ### Glob Patterns
 
 ```typescript
 // Match directories (must end with /)
-Flamework.addPaths("src/*/services/");      // Matches src/server/services/, src/client/services/
-Flamework.addPaths("src/**/components/");   // Recursive match
+Flamework.addPaths("src/*/services/"); // Matches src/server/services/, src/client/services/
+Flamework.addPaths("src/**/components/"); // Recursive match
 
 // Wrong - matches files
-Flamework.addPaths("src/*/services");       // ❌
+Flamework.addPaths("src/*/services"); // ❌
 
 // Using addPathsGlob for files
 Flamework.addPathsGlob("src/**/*.service.ts");
 ```
 
 **Important:**
+
 - Globs only work with absolute paths (relative paths disabled)
 - Directory globs require trailing `/`
 - Use `addPathsGlob` for file patterns
@@ -59,6 +60,7 @@ Flamework.addPathsGlob("src/**/*.service.ts");
 ### When to Use
 
 Call before `Flamework.ignite()` to preload:
+
 - Services and Controllers
 - Components
 - Any code with Flamework decorators
@@ -73,12 +75,12 @@ import { MyService } from "./my-service";
 
 // Get ID for a class
 const serviceId = Flamework.id<MyService>();
-print(serviceId);  // "server/services/myService@MyService"
+print(serviceId); // "server/services/myService@MyService"
 
 // IDs are deterministic within compilation
 const id1 = Flamework.id<MyService>();
 const id2 = Flamework.id<MyService>();
-print(id1 === id2);  // true
+print(id1 === id2); // true
 ```
 
 ### ID Format
@@ -86,27 +88,31 @@ print(id1 === id2);  // true
 IDs vary based on `idGenerationMode` in tsconfig.json:
 
 **full** (default):
+
 ```typescript
-Flamework.id<MyService>()
+Flamework.id<MyService>();
 // Game: "server/services/myService@MyService"
 // Package: "@rbxts/my-package:server/services/myService@MyService"
 ```
 
 **obfuscated**:
+
 ```typescript
-Flamework.id<MyService>()
+Flamework.id<MyService>();
 // "aZx3k"
 ```
 
 **short**:
+
 ```typescript
-Flamework.id<MyService>()
+Flamework.id<MyService>();
 // "myService@MyService{aZx3k}"
 ```
 
 **tiny**:
+
 ```typescript
-Flamework.id<MyService>()
+Flamework.id<MyService>();
 // "MyService{aZx3k}"
 ```
 
@@ -125,14 +131,14 @@ Runtime type checking for interfaces.
 import { Flamework } from "@flamework/core";
 
 interface OnInteract {
-    interact(player: Player): void;
+	interact(player: Player): void;
 }
 
 function tryInteract(obj: unknown, player: Player) {
-    if (Flamework.implements<OnInteract>(obj)) {
-        // obj is now typed as OnInteract
-        obj.interact(player);
-    }
+	if (Flamework.implements<OnInteract>(obj)) {
+		// obj is now typed as OnInteract
+		obj.interact(player);
+	}
 }
 ```
 
@@ -141,15 +147,15 @@ function tryInteract(obj: unknown, player: Player) {
 ```typescript
 @Component({ tag: "Button" })
 export class ButtonComponent extends BaseComponent implements OnInteract {
-    interact(player: Player) {
-        print("Button pressed by", player.Name);
-    }
+	interact(player: Player) {
+		print("Button pressed by", player.Name);
+	}
 }
 
 // Check if component implements interface
 const component = components.getComponent(instance);
 if (Flamework.implements<OnInteract>(component)) {
-    component.interact(player);
+	component.interact(player);
 }
 ```
 
@@ -167,9 +173,9 @@ Generate runtime type guard for any TypeScript type.
 import { Flamework } from "@flamework/core";
 
 interface PlayerData {
-    name: string;
-    level: number;
-    inventory: string[];
+	name: string;
+	level: number;
+	inventory: string[];
 }
 
 // Create guard
@@ -177,15 +183,15 @@ const isPlayerData = Flamework.createGuard<PlayerData>();
 
 // Use guard
 function processData(data: unknown) {
-    if (isPlayerData(data)) {
-        // data is PlayerData
-        print(data.name, data.level);
-        for (const item of data.inventory) {
-            print(item);
-        }
-    } else {
-        warn("Invalid player data");
-    }
+	if (isPlayerData(data)) {
+		// data is PlayerData
+		print(data.name, data.level);
+		for (const item of data.inventory) {
+			print(item);
+		}
+	} else {
+		warn("Invalid player data");
+	}
 }
 ```
 
@@ -261,14 +267,14 @@ Guards are automatically generated for networking:
 import { Networking } from "@flamework/networking";
 
 interface Events {
-    sendData(data: { x: number; y: number }): void;
+	sendData(data: { x: number; y: number }): void;
 }
 
 // Guard automatically generated and applied
 const Events = Networking.createEvent<Events, {}>();
 
 // Invalid data rejected automatically
-Events.sendData({ x: "not a number", y: 0 });  // ❌ Rejected
+Events.sendData({ x: "not a number", y: 0 }); // ❌ Rejected
 ```
 
 ## Flamework.hash(str, context)
@@ -280,17 +286,17 @@ import { Flamework } from "@flamework/core";
 
 // Basic hash
 const hash1 = Flamework.hash("my-identifier");
-print(hash1);  // "x7Ka9p" (example)
+print(hash1); // "x7Ka9p" (example)
 
 // With context (separate hash spaces)
 const remoteHash = Flamework.hash("getData", "remotes");
 const eventHash = Flamework.hash("getData", "events");
-print(remoteHash === eventHash);  // false
+print(remoteHash === eventHash); // false
 
 // Same string + context = same hash
 const a = Flamework.hash("test", "ctx");
 const b = Flamework.hash("test", "ctx");
-print(a === b);  // true
+print(a === b); // true
 ```
 
 ### Hash Properties
@@ -320,8 +326,8 @@ const namespace = Flamework.hash("combat-system", "internal");
 
 ```typescript
 // Default context is "@"
-Flamework.hash("test");         // Same as Flamework.hash("test", "@")
-Flamework.hash("test", "@");    // Explicit default context
+Flamework.hash("test"); // Same as Flamework.hash("test", "@")
+Flamework.hash("test", "@"); // Explicit default context
 ```
 
 ## Dependency<T>()
@@ -353,7 +359,7 @@ const service = Dependency<MyService>();
 // ✅ Also correct - called after ignition in function
 Flamework.ignite();
 function setup() {
-    const service = Dependency<MyService>();
+	const service = Dependency<MyService>();
 }
 setup();
 ```
@@ -361,16 +367,18 @@ setup();
 ### When to Use
 
 **Prefer constructor injection:**
+
 ```typescript
 @Service()
 export class MyService {
-    constructor(private otherService: OtherService) {}
+	constructor(private otherService: OtherService) {}
 }
 ```
 
 **Use Dependency<T>() for:**
+
 - Utility functions
-- Roact/React components  
+- Roact/React components
 - External libraries
 - Cases where constructor DI not possible
 
@@ -402,7 +410,7 @@ import { Modding } from "@flamework/core";
 type MyMacro<T> = Modding.Generic<T, "id">;
 
 // Usage
-type ServiceId = MyMacro<MyService>;  // Resolves to string at compile time
+type ServiceId = MyMacro<MyService>; // Resolves to string at compile time
 ```
 
 ### Modding.Generic<T, Kind>
@@ -411,10 +419,10 @@ Generate metadata for type parameter.
 
 ```typescript
 // Get ID
-type Id = Modding.Generic<MyService, "id">;  // string
+type Id = Modding.Generic<MyService, "id">; // string
 
 // Get type guard
-type Guard = Modding.Generic<PlayerData, "guard">;  // t.check<PlayerData>
+type Guard = Modding.Generic<PlayerData, "guard">; // t.check<PlayerData>
 ```
 
 ### Modding.Caller
@@ -422,25 +430,25 @@ type Guard = Modding.Generic<PlayerData, "guard">;  // t.check<PlayerData>
 Get metadata about the calling location.
 
 ```typescript
-type CallerId = Modding.Caller<"id">;  // ID of calling class
+type CallerId = Modding.Caller<"id">; // ID of calling class
 
 // Use in decorator
 function LogCaller() {
-    const callerId = Modding.Caller<"id">();
-    print("Called from:", callerId);
+	const callerId = Modding.Caller<"id">();
+	print("Called from:", callerId);
 }
 ```
 
 ## Compile-Time vs Runtime
 
-| Macro | Compile-Time | Runtime |
-|-------|-------------|---------|
-| `Flamework.addPaths()` | ✅ Preloads modules | No direct runtime cost |
-| `Flamework.id<T>()` | ✅ Generates string | Returns string literal |
-| `Flamework.implements<T>()` | ✅ Generates check | Runtime metadata check |
-| `Flamework.createGuard<T>()` | ✅ Generates guard function | Returns guard function |
-| `Flamework.hash()` | ✅ Generates hash | Returns string literal |
-| `Dependency<T>()` | ✅ Generates resolution code | Runtime singleton lookup |
+| Macro                        | Compile-Time                 | Runtime                  |
+| ---------------------------- | ---------------------------- | ------------------------ |
+| `Flamework.addPaths()`       | ✅ Preloads modules          | No direct runtime cost   |
+| `Flamework.id<T>()`          | ✅ Generates string          | Returns string literal   |
+| `Flamework.implements<T>()`  | ✅ Generates check           | Runtime metadata check   |
+| `Flamework.createGuard<T>()` | ✅ Generates guard function  | Returns guard function   |
+| `Flamework.hash()`           | ✅ Generates hash            | Returns string literal   |
+| `Dependency<T>()`            | ✅ Generates resolution code | Runtime singleton lookup |
 
 ## Best Practices
 
@@ -454,12 +462,14 @@ function LogCaller() {
 ## Performance Considerations
 
 ### Compile-Time (No Runtime Cost)
+
 - `Flamework.addPaths()` - Resolved during compilation
 - `Flamework.id<T>()` - Inlined as string literal
 - `Flamework.hash()` - Inlined as string literal
 - Type resolution for guards - Generated once
 
 ### Runtime (Minimal Cost)
+
 - `Flamework.createGuard<T>()` - Guard function created once, cached
 - `Flamework.implements<T>()` - Metadata lookup (fast)
 - `Dependency<T>()` - Singleton resolution (fast, cached)
@@ -470,37 +480,41 @@ function LogCaller() {
 // ✅ Create guards once, reuse
 const isPlayerData = Flamework.createGuard<PlayerData>();
 for (const data of dataArray) {
-    if (isPlayerData(data)) {
-        // ...
-    }
+	if (isPlayerData(data)) {
+		// ...
+	}
 }
 
 // ❌ Don't recreate guards in loops
 for (const data of dataArray) {
-    const isPlayerData = Flamework.createGuard<PlayerData>();  // Wasteful
-    if (isPlayerData(data)) {
-        // ...
-    }
+	const isPlayerData = Flamework.createGuard<PlayerData>(); // Wasteful
+	if (isPlayerData(data)) {
+		// ...
+	}
 }
 ```
 
 ## Troubleshooting
 
 **"Macro not recognized"**
+
 - Ensure Flamework transformer is in tsconfig.json
 - Check import is from @flamework/core
 - Verify no TypeScript errors
 
 **"Called before ignition" warning**
+
 - Move `Dependency<T>()` call after `Flamework.ignite()`
 - Or use constructor injection instead
 
 **Type guard not working**
+
 - Check supported types (some advanced types may not work)
 - Verify type is fully resolved (no unresolved generics)
 - Test with simpler types first
 
 **addPaths not loading modules**
+
 - Check path is correct and ends with `/` for directories
 - Verify modules have Flamework decorators
 - Check for TypeScript compilation errors

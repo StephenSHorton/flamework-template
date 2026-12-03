@@ -19,27 +19,29 @@ npm i @flamework/core @flamework/networking @flamework/components
 ## Configuration
 
 ### tsconfig.json
+
 ```json
 {
-  "compilerOptions": {
-    "experimentalDecorators": true,
-    "plugins": [{ "transform": "rbxts-transformer-flamework" }],
-    "typeRoots": ["node_modules/@rbxts", "node_modules/@flamework"]
-  }
+	"compilerOptions": {
+		"experimentalDecorators": true,
+		"plugins": [{ "transform": "rbxts-transformer-flamework" }],
+		"typeRoots": ["node_modules/@rbxts", "node_modules/@flamework"]
+	}
 }
 ```
 
 ### default.project.json
+
 ```json
 {
-  "tree": {
-    "ReplicatedStorage": {
-      "node_modules": {
-        "@rbxts": { "$path": "node_modules/@rbxts" },
-        "@flamework": { "$path": "node_modules/@flamework" }
-      }
-    }
-  }
+	"tree": {
+		"ReplicatedStorage": {
+			"node_modules": {
+				"@rbxts": { "$path": "node_modules/@rbxts" },
+				"@flamework": { "$path": "node_modules/@flamework" }
+			}
+		}
+	}
 }
 ```
 
@@ -62,71 +64,76 @@ src/
 ## Your First Service
 
 **src/server/services/player-service.ts**
+
 ```typescript
 import { Service, OnStart } from "@flamework/core";
 
 @Service()
 export class PlayerService implements OnStart {
-    onStart() {
-        print("PlayerService started!");
-        
-        game.Players.PlayerAdded.Connect((player) => {
-            this.onPlayerJoin(player);
-        });
-    }
-    
-    private onPlayerJoin(player: Player) {
-        print(player.Name, "joined the game!");
-    }
+	onStart() {
+		print("PlayerService started!");
+
+		game.Players.PlayerAdded.Connect((player) => {
+			this.onPlayerJoin(player);
+		});
+	}
+
+	private onPlayerJoin(player: Player) {
+		print(player.Name, "joined the game!");
+	}
 }
 ```
 
 ## Your First Controller
 
 **src/client/controllers/ui-controller.ts**
+
 ```typescript
 import { Controller, OnStart } from "@flamework/core";
 
 @Controller()
 export class UIController implements OnStart {
-    onStart() {
-        print("UIController started!");
-        this.setupUI();
-    }
-    
-    private setupUI() {
-        // Setup your UI here
-    }
+	onStart() {
+		print("UIController started!");
+		this.setupUI();
+	}
+
+	private setupUI() {
+		// Setup your UI here
+	}
 }
 ```
 
 ## Networking Setup
 
 **src/shared/networking.ts**
+
 ```typescript
 import { Networking } from "@flamework/networking";
 
 interface ClientToServer {
-    requestData(id: string): void;
+	requestData(id: string): void;
 }
 
 interface ServerToClient {
-    updateHealth(health: number): void;
+	updateHealth(health: number): void;
 }
 
 export const GlobalEvents = Networking.createEvent<
-    ClientToServer,
-    ServerToClient
+	ClientToServer,
+	ServerToClient
 >();
 ```
 
 **src/server/networking.ts**
+
 ```typescript
 import { GlobalEvents } from "shared/networking";
 export const Events = GlobalEvents.createServer();
 ```
 
 **src/client/networking.ts**
+
 ```typescript
 import { GlobalEvents } from "shared/networking";
 export const Events = GlobalEvents.createClient();
@@ -135,70 +142,74 @@ export const Events = GlobalEvents.createClient();
 ## Using Networking
 
 **Server Side:**
+
 ```typescript
 import { Service, OnStart } from "@flamework/core";
 import { Events } from "./networking";
 
 @Service()
 export class GameService implements OnStart {
-    onStart() {
-        Events.requestData.connect((player, id) => {
-            print(player.Name, "requested data:", id);
-            Events.updateHealth.fire(player, 100);
-        });
-    }
+	onStart() {
+		Events.requestData.connect((player, id) => {
+			print(player.Name, "requested data:", id);
+			Events.updateHealth.fire(player, 100);
+		});
+	}
 }
 ```
 
 **Client Side:**
+
 ```typescript
 import { Controller, OnStart } from "@flamework/core";
 import { Events } from "./networking";
 
 @Controller()
 export class ClientController implements OnStart {
-    onStart() {
-        Events.updateHealth.connect((health) => {
-            print("Health updated:", health);
-        });
-        
-        // Request data from server
-        Events.requestData.fire("player-data");
-    }
+	onStart() {
+		Events.updateHealth.connect((health) => {
+			print("Health updated:", health);
+		});
+
+		// Request data from server
+		Events.requestData.fire("player-data");
+	}
 }
 ```
 
 ## Your First Component
 
 **src/server/components/coin-component.ts**
+
 ```typescript
 import { Component, BaseComponent } from "@flamework/components";
 import { OnStart } from "@flamework/core";
 
 interface Attributes {
-    value: number;
+	value: number;
 }
 
-@Component({ 
-    tag: "Coin",
-    defaults: { value: 10 }
+@Component({
+	tag: "Coin",
+	defaults: { value: 10 },
 })
-export class CoinComponent extends BaseComponent<Attributes, Part> 
-    implements OnStart 
+export class CoinComponent
+	extends BaseComponent<Attributes, Part>
+	implements OnStart
 {
-    onStart() {
-        print("Coin component on:", this.instance.Name);
-        
-        this.instance.Touched.Connect((hit) => {
-            this.collect(hit);
-        });
-    }
-    
-    private collect(hit: BasePart) {
-        print("Collected coin worth:", this.attributes.value);
-        this.instance.Destroy();
-        this.destroy();
-    }
+	onStart() {
+		print("Coin component on:", this.instance.Name);
+
+		this.instance.Touched.Connect((hit) => {
+			this.collect(hit);
+		});
+	}
+
+	private collect(hit: BasePart) {
+		print("Collected coin worth:", this.attributes.value);
+		this.instance.Destroy();
+		this.destroy();
+	}
 }
 ```
 
@@ -207,6 +218,7 @@ export class CoinComponent extends BaseComponent<Attributes, Part>
 ## Runtime Entry Points
 
 **src/server/runtime.server.ts**
+
 ```typescript
 import { Flamework } from "@flamework/core";
 
@@ -216,6 +228,7 @@ Flamework.ignite();
 ```
 
 **src/client/runtime.client.ts**
+
 ```typescript
 import { Flamework } from "@flamework/core";
 
@@ -232,7 +245,7 @@ npm run watch
 
 # Open in Roblox Studio
 # Files will compile to out/ directory
-# Sync with Rojo or manually
+# Sync with gate: gate serve, then gate push after each build
 ```
 
 ## Next Steps
@@ -246,14 +259,17 @@ npm run watch
 ## Common Issues
 
 **Decorators not working?**
+
 - Check `experimentalDecorators: true` in tsconfig.json
 - Verify transformer plugin is configured
 
 **Modules not loading?**
+
 - Ensure Flamework.addPaths() includes your directories
 - Check decorator is applied (@Service, @Controller, @Component)
 
 **TypeScript errors?**
+
 - Run `npm install` to ensure types are installed
 - Check typeRoots includes @flamework
 

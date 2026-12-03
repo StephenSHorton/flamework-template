@@ -1,4 +1,5 @@
 ---
+
 name: flamework-roblox-ts
 description: Build Roblox games with Flamework, a TypeScript framework. Use when creating services, controllers, components, networking (RemoteEvents/RemoteFunctions), dependency injection, lifecycle events, or working with Flamework decorators, macros, and configuration.
 version: 1.0.0
@@ -13,6 +14,7 @@ A comprehensive skill for working with Flamework, the TypeScript game framework 
 Flamework is an extensible TypeScript game framework for Roblox that provides singletons, dependency injection, networking, and a component system with minimal boilerplate.
 
 **What This Skill Covers:**
+
 - **Core Framework**: Services, controllers, dependency injection, lifecycle events
 - **Networking**: Type-safe RemoteEvents and RemoteFunctions with automatic guard generation
 - **Components**: Entity-component system with attributes and lifecycle support
@@ -31,9 +33,9 @@ import { Service, OnStart } from "@flamework/core";
 
 @Service()
 export class MyService implements OnStart {
-    onStart() {
-        print("Service started!");
-    }
+	onStart() {
+		print("Service started!");
+	}
 }
 ```
 
@@ -45,12 +47,12 @@ import { OtherService } from "./other-service";
 
 @Service()
 export class MyService {
-    // Dependencies injected via constructor
-    constructor(private otherService: OtherService) {}
-    
-    method() {
-        this.otherService.doSomething();
-    }
+	// Dependencies injected via constructor
+	constructor(private otherService: OtherService) {}
+
+	method() {
+		this.otherService.doSomething();
+	}
 }
 ```
 
@@ -71,12 +73,15 @@ Flamework.ignite();
 ## Core Concepts
 
 ### Singletons
+
 Services (@Service) run on server, Controllers (@Controller) run on client. Only one instance created per class. Load order determined automatically by dependencies or via `loadOrder` option.
 
 ### Lifecycle Events
+
 Implement interfaces to hook into lifecycle: `OnStart`, `OnInit`, `OnTick`, `OnPhysics`, `OnRender` (client only). Prefer `OnStart` over `OnInit` (OnInit blocks sequential execution).
 
 ### Dependency Resolution
+
 Use constructor DI (preferred) or `Dependency<T>()` macro. Framework automatically determines load order from constructor dependencies.
 
 ## When to Use This Skill
@@ -93,10 +98,12 @@ Use constructor DI (preferred) or `Dependency<T>()` macro. Framework automatical
 ## Detailed Documentation
 
 This skill uses progressive disclosure for efficient context usage:
+
 - **SKILL.md** (this file): Quick reference and common patterns (always loaded)
 - **Reference files**: Detailed documentation (loaded only when needed)
 
 **Available Reference Files:**
+
 - [QUICKSTART.md](QUICKSTART.md) - Complete setup guide for new projects
 - [CORE.md](CORE.md) - Services, controllers, dependency injection, lifecycle events
 - [NETWORKING.md](NETWORKING.md) - RemoteEvents, RemoteFunctions, middleware, type guards
@@ -108,6 +115,7 @@ This skill uses progressive disclosure for efficient context usage:
 ## Usage Tips
 
 **This skill activates when you mention Flamework-related concepts:**
+
 - "Create a Flamework service with dependency injection"
 - "Set up RemoteEvents for combat system"
 - "Make a health component with regeneration"
@@ -116,6 +124,7 @@ This skill uses progressive disclosure for efficient context usage:
 - "Create a custom decorator"
 
 **For best results:**
+
 1. Be specific about what you're building (service, component, networking, etc.)
 2. Mention Flamework explicitly to trigger the skill
 3. Ask for complete examples when learning new concepts
@@ -125,34 +134,39 @@ This skill uses progressive disclosure for efficient context usage:
 ## Common Patterns
 
 ### Service with Dependencies
+
 ```typescript
 @Service()
 export class PlayerService implements OnStart {
-    constructor(
-        private dataService: DataService,
-        private components: Components
-    ) {}
-    
-    onStart() {
-        // Initialize after dependencies ready
-    }
+	constructor(
+		private dataService: DataService,
+		private components: Components,
+	) {}
+
+	onStart() {
+		// Initialize after dependencies ready
+	}
 }
 ```
 
 ### RemoteEvent Communication
+
 ```typescript
 // shared/networking.ts
 import { Networking } from "@flamework/networking";
 
 interface ClientToServer {
-    requestData(id: string): void;
+	requestData(id: string): void;
 }
 
 interface ServerToClient {
-    updateData(id: string, data: unknown): void;
+	updateData(id: string, data: unknown): void;
 }
 
-export const GlobalEvents = Networking.createEvent<ClientToServer, ServerToClient>();
+export const GlobalEvents = Networking.createEvent<
+	ClientToServer,
+	ServerToClient
+>();
 
 // server/networking.ts
 export const Events = GlobalEvents.createServer();
@@ -162,19 +176,23 @@ export const Events = GlobalEvents.createClient();
 ```
 
 ### Component with Attributes
+
 ```typescript
 import { Component, BaseComponent } from "@flamework/components";
 
 interface Attributes {
-    health: number;
-    maxHealth: number;
+	health: number;
+	maxHealth: number;
 }
 
 @Component({ tag: "Health" })
-export class HealthComponent extends BaseComponent<Attributes> implements OnStart {
-    onStart() {
-        print(`Health: ${this.attributes.health}/${this.attributes.maxHealth}`);
-    }
+export class HealthComponent
+	extends BaseComponent<Attributes>
+	implements OnStart
+{
+	onStart() {
+		print(`Health: ${this.attributes.health}/${this.attributes.maxHealth}`);
+	}
 }
 ```
 
@@ -191,23 +209,25 @@ npm i @flamework/components
 ```
 
 **tsconfig.json** requirements:
+
 ```json
 {
-  "compilerOptions": {
-    "experimentalDecorators": true,
-    "plugins": [{ "transform": "rbxts-transformer-flamework" }],
-    "typeRoots": ["node_modules/@rbxts", "node_modules/@flamework"]
-  }
+	"compilerOptions": {
+		"experimentalDecorators": true,
+		"plugins": [{ "transform": "rbxts-transformer-flamework" }],
+		"typeRoots": ["node_modules/@rbxts", "node_modules/@flamework"]
+	}
 }
 ```
 
 **default.project.json** requirements:
+
 ```json
 {
-  "node_modules": {
-    "@rbxts": { "$path": "node_modules/@rbxts" },
-    "@flamework": { "$path": "node_modules/@flamework" }
-  }
+	"node_modules": {
+		"@rbxts": { "$path": "node_modules/@rbxts" },
+		"@flamework": { "$path": "node_modules/@flamework" }
+	}
 }
 ```
 
@@ -241,9 +261,10 @@ For detailed troubleshooting and advanced topics, see the reference documentatio
 ✅ Complete component system with attributes  
 ✅ Configuration and setup (tsconfig, flamework.json)  
 ✅ All utility macros (id, implements, createGuard, hash)  
-✅ Modding and extension API  
+✅ Modding and extension API
 
 **Best Practices Emphasized:**
+
 - Constructor DI over Dependency<T>() macro
 - OnStart over OnInit for initialization
 - Type safety with automatic guard generation

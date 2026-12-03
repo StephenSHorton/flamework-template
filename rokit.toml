@@ -1,5 +1,5 @@
 [tools]
-rojo = "StephenSHorton/rojo-push@7.7.0-push.4"
+gate = "StephenSHorton/gate@0.2.0"
 
 [trust]
 allow-list = ["StephenSHorton"]

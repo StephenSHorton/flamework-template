@@ -1,5 +1,6 @@
 {
 	"name": "flamework-template",
+	"servePlaceIds": [],
 	"globIgnorePaths": ["**/package.json", "**/tsconfig.json"],
 	"tree": {
 		"$className": "DataModel",

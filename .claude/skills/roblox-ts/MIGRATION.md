@@ -5,6 +5,7 @@ Guide for converting Lua code to TypeScript.
 ## Basic Syntax Changes
 
 ### Variables
+
 ```lua
 -- Lua
 local x = 10
@@ -15,6 +16,7 @@ const x = 10; // or let for mutable
 ```
 
 ### Functions
+
 ```lua
 -- Lua
 local function add(a, b)
@@ -24,11 +26,12 @@ end
 ```typescript
 // TypeScript
 function add(a: number, b: number): number {
-    return a + b;
+	return a + b;
 }
 ```
 
 ### Arrays
+
 ```lua
 -- Lua (1-indexed)
 local arr = {1, 2, 3}
@@ -41,6 +44,7 @@ print(arr[0]); // 1
 ```
 
 ### Dictionaries
+
 ```lua
 -- Lua
 local dict = {
@@ -56,12 +60,13 @@ dict.set("health", 100);
 
 // Or interface for known keys
 interface PlayerData {
-    name: string;
-    health: number;
+	name: string;
+	health: number;
 }
 ```
 
 ### Classes
+
 ```lua
 -- Lua
 local MyClass = {}
@@ -79,17 +84,18 @@ end
 ```typescript
 // TypeScript
 class MyClass {
-    constructor() {}
-    
-    method() {
-        // use this
-    }
+	constructor() {}
+
+	method() {
+		// use this
+	}
 }
 ```
 
 ## Common Patterns
 
 ### nil → undefined
+
 ```lua
 if value == nil then
 ```
@@ -98,6 +104,7 @@ if (value === undefined) {
 ```
 
 ### Equality
+
 ```lua
 if a == b then
 ```
@@ -106,6 +113,7 @@ if (a === b) {
 ```
 
 ### Not Equal
+
 ```lua
 if a ~= b then
 ```
@@ -114,6 +122,7 @@ if (a !== b) {
 ```
 
 ### String Concatenation
+
 ```lua
 local str = "Hello " .. name
 ```
@@ -122,6 +131,7 @@ const str = `Hello ${name}`;
 ```
 
 ### Iteration
+
 ```lua
 for i, v in ipairs(array) do
     print(i, v)
@@ -129,11 +139,12 @@ end
 ```
 ```typescript
 array.forEach((v, i) => {
-    print(i, v);
+	print(i, v);
 });
 ```
 
 ## Services
+
 ```lua
 local Players = game:GetService("Players")
 ```

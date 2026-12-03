@@ -115,40 +115,40 @@ npm i @flamework/components  # For component system
 
 ```json
 {
-  "name": "my-game",
-  "tree": {
-    "$className": "DataModel",
-    
-    "ReplicatedStorage": {
-      "$className": "ReplicatedStorage",
-      
-      "node_modules": {
-        "@rbxts": {
-          "$path": "node_modules/@rbxts"
-        },
-        "@flamework": {
-          "$path": "node_modules/@flamework"
-        }
-      }
-    },
-    
-    "ServerScriptService": {
-      "$className": "ServerScriptService",
-      "TS": {
-        "$path": "out/server"
-      }
-    },
-    
-    "StarterPlayer": {
-      "$className": "StarterPlayer",
-      "StarterPlayerScripts": {
-        "$className": "StarterPlayerScripts",
-        "TS": {
-          "$path": "out/client"
-        }
-      }
-    }
-  }
+	"name": "my-game",
+	"tree": {
+		"$className": "DataModel",
+
+		"ReplicatedStorage": {
+			"$className": "ReplicatedStorage",
+
+			"node_modules": {
+				"@rbxts": {
+					"$path": "node_modules/@rbxts"
+				},
+				"@flamework": {
+					"$path": "node_modules/@flamework"
+				}
+			}
+		},
+
+		"ServerScriptService": {
+			"$className": "ServerScriptService",
+			"TS": {
+				"$path": "out/server"
+			}
+		},
+
+		"StarterPlayer": {
+			"$className": "StarterPlayer",
+			"StarterPlayerScripts": {
+				"$className": "StarterPlayerScripts",
+				"TS": {
+					"$path": "out/client"
+				}
+			}
+		}
+	}
 }
 ```
 
@@ -189,6 +189,7 @@ Enable ID obfuscation for production builds.
 ```
 
 **When enabled:**
+
 - Shortens and randomizes internal IDs
 - Randomizes networking names
 - Production security measure
@@ -209,18 +210,19 @@ Control how Flamework generates internal identifiers.
 ```
 
 **Options:**
+
 - `full` (default without obfuscation) - Readable debug IDs
   - Game: `server/services/myService@MyService`
   - Package: `@rbxts/my-package:server/services/myService@MyService`
-  
+
 - `obfuscated` (default with obfuscation) - No debug info
   - Game: `aZx`
   - Package: `@rbxts/my-package:aZx`
-  
+
 - `short` - Partial debug info with uniqueness
   - Game: `myService@MyService{aZx}`
   - Package: `@rbxts/my-package:myService@MyService{aZx}`
-  
+
 - `tiny` - Minimal debug info
   - Game: `MyService{aZx}`
   - Package: `@rbxts/my-package:MyService{aZx}`
@@ -233,12 +235,12 @@ Override package name prefix for ID generation.
 
 ```json
 {
-  "plugins": [
-    {
-      "transform": "rbxts-transformer-flamework",
-      "hashPrefix": "my-custom-prefix"
-    }
-  ]
+	"plugins": [
+		{
+			"transform": "rbxts-transformer-flamework",
+			"hashPrefix": "my-custom-prefix"
+		}
+	]
 }
 ```
 
@@ -252,9 +254,9 @@ Optional runtime behavior configuration file in project root.
 
 ```json
 {
-  "profiling": true,
-  "logLevel": "verbose",
-  "disableDependencyWarnings": false
+	"profiling": true,
+	"logLevel": "verbose",
+	"disableDependencyWarnings": false
 }
 ```
 
@@ -269,6 +271,7 @@ Enable microprofiler tags and memory categories.
 ```
 
 **What it does:**
+
 - Adds microprofiler labels to lifecycle events
 - Creates memory categories for debugging
 - Helps identify performance bottlenecks
@@ -284,6 +287,7 @@ Control Flamework's logging verbosity.
 ```
 
 **Options:**
+
 - `none` (default) - No logging
 - `verbose` - Detailed logging
 
@@ -363,24 +367,24 @@ Flamework.ignite();
 
 ```json
 {
-  "name": "my-flamework-game",
-  "version": "1.0.0",
-  "scripts": {
-    "build": "rbxtsc",
-    "watch": "rbxtsc -w",
-    "dev": "rbxtsc -w --verbose"
-  },
-  "devDependencies": {
-    "@rbxts/compiler-types": "latest",
-    "@rbxts/types": "latest",
-    "roblox-ts": "latest",
-    "rbxts-transformer-flamework": "latest"
-  },
-  "dependencies": {
-    "@flamework/core": "latest",
-    "@flamework/networking": "latest",
-    "@flamework/components": "latest"
-  }
+	"name": "my-flamework-game",
+	"version": "1.0.0",
+	"scripts": {
+		"build": "rbxtsc",
+		"watch": "rbxtsc -w",
+		"dev": "rbxtsc -w --verbose"
+	},
+	"devDependencies": {
+		"@rbxts/compiler-types": "latest",
+		"@rbxts/types": "latest",
+		"roblox-ts": "latest",
+		"rbxts-transformer-flamework": "latest"
+	},
+	"dependencies": {
+		"@flamework/core": "latest",
+		"@flamework/networking": "latest",
+		"@flamework/components": "latest"
+	}
 }
 ```
 
@@ -409,11 +413,11 @@ npm run dev
 
 ```json
 {
-  "recommendations": [
-    "roblox-ts.vscode-roblox-ts",
-    "dbaeumer.vscode-eslint",
-    "esbenp.prettier-vscode"
-  ]
+	"recommendations": [
+		"roblox-ts.vscode-roblox-ts",
+		"dbaeumer.vscode-eslint",
+		"esbenp.prettier-vscode"
+	]
 }
 ```
 
@@ -421,12 +425,12 @@ npm run dev
 
 ```json
 {
-  "typescript.tsdk": "node_modules/typescript/lib",
-  "typescript.enablePromptUseWorkspaceTsdk": true,
-  "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.formatOnSave": true
-  }
+	"typescript.tsdk": "node_modules/typescript/lib",
+	"typescript.enablePromptUseWorkspaceTsdk": true,
+	"[typescript]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+		"editor.formatOnSave": true
+	}
 }
 ```
 
@@ -466,12 +470,14 @@ Flamework.addPathsGlob("src/**/*.service.ts");
 ## Development Workflow
 
 ### 1. Initial Setup
+
 ```bash
 npm install
 npm run build
 ```
 
 ### 2. Development
+
 ```bash
 # Start watch mode
 npm run watch
@@ -482,11 +488,13 @@ npm run watch
 ```
 
 ### 3. Testing in Studio
+
 - Watch mode compiles on save
 - Refresh place in Studio to see changes
 - Use `print()` and Studio output for debugging
 
 ### 4. Production Build
+
 ```bash
 # Enable obfuscation in tsconfig.json
 {
@@ -520,7 +528,7 @@ npm i @flamework/networking@latest @flamework/components@latest
 Flamework.addPaths({ glob: "directory" }, "path");
 
 // New (v1.0+)
-Flamework.addPathsGlob("path/");  // Note trailing slash for directories
+Flamework.addPathsGlob("path/"); // Note trailing slash for directories
 ```
 
 3. **Update networking:**
@@ -530,8 +538,12 @@ const Events = GlobalEvents.server;
 const Events = GlobalEvents.client;
 
 // New
-const Events = GlobalEvents.createServer({ /* config */ });
-const Events = GlobalEvents.createClient({ /* config */ });
+const Events = GlobalEvents.createServer({
+	/* config */
+});
+const Events = GlobalEvents.createClient({
+	/* config */
+});
 ```
 
 4. **Remove config from ignite:**
@@ -548,25 +560,30 @@ See [Migration Guide](https://flamework.fireboltofdeath.dev/docs/migration/) for
 ## Common Issues
 
 **"experimentalDecorators" not enabled**
+
 - Add to tsconfig.json compilerOptions
 - Restart VSCode/editor
 
 **"Cannot find module @flamework"**
+
 - Add to typeRoots in tsconfig.json
 - Add to default.project.json node_modules
 - Run `npm install`
 
 **Transform not running**
+
 - Verify plugin in tsconfig.json
 - Delete `out/` directory and rebuild
 - Restart watch mode
 
 **Singletons not loading**
+
 - Check Flamework.addPaths() includes directory
 - Ensure decorators applied correctly
 - Verify no TypeScript errors
 
 **Build performance issues**
+
 - Enable noSemanticDiagnostics (with caution)
 - Use incremental compilation
 - Exclude test files from build
