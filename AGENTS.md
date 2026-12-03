@@ -22,7 +22,19 @@ bun run watch
 bun run lint
 ```
 
-After building, use Rojo (`rojo serve --no-watch`, then `rojo push`) to sync changes to Roblox Studio.
+## Syncing to Studio (gate)
+
+[gate](https://github.com/StephenSHorton/gate) syncs `out/` into Studio. It reads `default.project.json` (Rojo format, which `rbxtsc` also needs).
+
+```bash
+gate plugin install   # once; restart Studio
+bun run serve         # gate serve, leave running
+bun run build && bun run push   # after each change
+```
+
+- `servePlaceIds` in `default.project.json` must list the place id, or `gate serve` refuses to start (a push never lands in the wrong place).
+- Studio edits to synced scripts are merged, not overwritten. Clashes are refused: `gate push` exits 2 and names them. Use `gate push --dry-run` to preview and `gate status` to check the connection; add `--json` for machine-readable output.
+- gate never deletes scripts it didn't write.
 
 ## Checks (run locally - no CI)
 
@@ -47,7 +59,7 @@ Break things into **small, named pieces** with maximum control:
 - Inside a model, keep **body, hardware, and interaction planes** as separate instances.
 - Prefer **ProceduralModel** generators (`OnGenerate`) so Size and attributes in Properties regenerate the object.
 - Prefer **EditableMesh** on `MeshPart`s for custom topology: recesses, arches, bevels, anything a box/wedge/cylinder can't do cleanly. Build vertices and triangles, then bake (`AssetService:CreateDataModelContentAsync` + `CreateMeshPartAsync`). Call `parameters.Pause()` before those yielding APIs.
-- Use primitive `Part`s only for simple collision, sensors, or hardware that already *is* a ball/cylinder.
+- Use primitive `Part`s only for simple collision, sensors, or hardware that already _is_ a ball/cylinder.
 - Never fill a volume with a solid slab and overlay decorations — they z-fight. Either cut the shape into the EditableMesh or abut non-overlapping pieces.
 - Never set `BasePart.Position` when assembling; always `CFrame` / `PivotTo` (Position depenetrates and refuses overlaps).
 - Play-mode instance edits do not persist — generate and author in Edit.
@@ -85,27 +97,30 @@ This project follows a **composable architecture** pattern. This is the guiding 
 ### The Pattern
 
 **Components are self-contained orchestrators:**
+
 - A component owns ALL logic for its feature (state management, rules, events, etc.)
 - Components reach out to generic services only for capabilities they don't own
 - Components should NOT delegate feature logic to feature-specific services
 
 **Services are generic, reusable capabilities:**
+
 - Services should be domain-agnostic (e.g., `TeleportService`, not `LobbyService`)
 - A service shouldn't know about specific features that use it
 - Services provide "verbs" that any system can use
 
 ### Two-Tier Module Design
 
-| Layer | Location | Purpose |
-|-------|----------|---------|
+| Layer    | Location           | Purpose                                                                                |
+| -------- | ------------------ | -------------------------------------------------------------------------------------- |
 | **Core** | `src/shared/core/` | Game-agnostic reusable modules (Health, Inventory, Damageable, ResourceProducer, etc.) |
-| **Game** | `src/shared/game/` | Project-specific modules that compose Core modules |
+| **Game** | `src/shared/game/` | Project-specific modules that compose Core modules                                     |
 
 Core modules should never reference Game modules. Game modules compose and extend Core modules for project-specific behavior.
 
 ### Example
 
 **❌ Wrong (tightly coupled):**
+
 ```
 LobbyComponent → LobbyService (lobby-specific)
 ShopComponent → ShopService (shop-specific)
@@ -113,6 +128,7 @@ QuestComponent → QuestService (quest-specific)
 ```
 
 **✅ Correct (composable):**
+
 ```
 LobbyComponent (self-contained)
 ├── Player tracking, countdown, rules
@@ -153,6 +169,7 @@ Modules expose public methods or raise signals. No module should reach into anot
 ### Networking Scope
 
 Each feature/component owns its networking:
+
 ```typescript
 // src/shared/network/lobby.ts - Lobby-specific events
 export const LobbyEvents = Networking.createEvent<
@@ -167,12 +184,12 @@ NOT a monolithic `network.ts` with all events mixed together.
 
 When designing a new system, ask:
 
-| Question | If Yes → |
-|----------|----------|
-| Is this logic specific to one feature? | Put it in the component |
-| Could multiple features use this? | Make it a generic service |
-| Does the service name include a feature name? | Rename to be generic |
-| Does the component delegate its core logic? | Refactor to be self-contained |
+| Question                                      | If Yes →                      |
+| --------------------------------------------- | ----------------------------- |
+| Is this logic specific to one feature?        | Put it in the component       |
+| Could multiple features use this?             | Make it a generic service     |
+| Does the service name include a feature name? | Rename to be generic          |
+| Does the component delegate its core logic?   | Refactor to be self-contained |
 
 ### Runtime Initialization
 
@@ -182,56 +199,25 @@ Both `runtime.client.ts` and `runtime.server.ts` use `Flamework.addPaths()` to r
 
 Network events and functions are defined in `src/shared/network.ts` using `Networking.createEvent<>()` and `Networking.createFunction<>()`. Client and server import from `src/client/network.ts` and `src/server/network.ts` respectively to get typed event handlers.
 
-## Local Library Development (Windows + Rojo)
+## Local Library Development
 
-When developing an `@rbxts/*` library locally alongside this project, the standard pattern is to create a directory junction from `node_modules/@rbxts/<lib>/` to the library's repo. Rojo's filesystem watcher is unreliable across junctions (and across cross-directory `$path` references generally), so this project uses the **[rojo-push](https://github.com/StephenSHorton/rojo-push)** fork, which replaces auto-watch with a manual push trigger.
+Link the library into `node_modules/@rbxts/<lib>/` (directory junction), then rebuild it and `bun run push` here. `gate push` re-reads the project from disk each time, so junctions and `$path`s outside the repo are fine.
 
-### Setup
-
-Rokit installs the fork automatically — `rokit.toml` pins `rojo = "StephenSHorton/rojo-push@7.7.0-push.4"`. The binary name is still `rojo`, so existing tooling (VS Code Rojo plugin, scripts that shell out to `rojo`) keeps working.
-
-### Workflow
-
-```bash
-# Terminal 1 — leave running:
-rojo serve --no-watch
-
-# After every library rebuild:
-cd ../<lib> && bun run build && cd - && rojo push
-# Or just `rojo push` if you're already in this project.
-```
-
-`rojo push` re-snapshots the project from disk, computes a diff, and sends it to the Studio plugin via the connection that's already open. No watchers, no restarts, no missed events.
-
-### Project file structure (optional but recommended)
-
-When a library lives outside `node_modules/` (e.g., a sibling repo), point `default.project.json` at the real on-disk path so the project file is explicit about where Rojo should look:
+To make the project file explicit, point `$path` at the library's real `out/`:
 
 ```json
-"ReplicatedStorage": {
-  "rbxts_include": {
-    "$path": "include",
-    "node_modules": {
-      "$className": "Folder",
-      "@rbxts": {
-        "$path": "node_modules/@rbxts",
-        "<lib>": {
-          "$className": "Folder",
-          "out": {
-            "$path": "../<lib>/out"
-          }
-        }
-      }
-    }
-  }
+"@rbxts": {
+	"$path": "node_modules/@rbxts",
+	"<lib>": {
+		"$className": "Folder",
+		"out": { "$path": "../<lib>/out" }
+	}
 }
 ```
 
-TypeScript still resolves through `node_modules/@rbxts/<lib>` for types; Rojo follows `$path` to the library's real `out/`. This is now an *organisational* choice — with rojo-push, the watcher's junction limitations no longer force you to do this.
-
 ## Code Style
 
-- Uses **Biome** for formatting (tabs, double quotes) plus `@rbxts/biome-plugin-roblox-ts` for roblox-ts Grit rules. Plugin paths are listed in `biome.json` (Biome 2.5.9 still resolves `extends` plugin paths relative to the project, not the package). Node helper scripts under `scripts/` have the linter disabled so those Grit rules do not rewrite `child_process.spawn`.
+- Uses **Biome** for formatting (tabs, double quotes) plus `@rbxts/biome-plugin-roblox-ts` for roblox-ts Grit rules. Plugin paths are listed in `biome.json` (as of Biome 2.5.9, `extends` plugin paths resolved relative to the project, not the package). Biome also formats Markdown, so run `bun run format` after editing docs. Node helper scripts under `scripts/` have the linter disabled so those Grit rules do not rewrite `child_process.spawn`.
 - Uses **ESLint** with `eslint-plugin-roblox-ts` for the type-aware rules Biome plugins cannot express. `tsconfig.json` sets `"types": ["compiler-types", "types"]` so `@rbxts/biome-plugin-roblox-ts` is not picked up as a type package.
 - Unused variables should be prefixed with `_`
 - JSX uses Roact syntax (`Roact.createElement`)

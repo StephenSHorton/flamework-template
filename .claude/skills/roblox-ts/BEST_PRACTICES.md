@@ -5,6 +5,7 @@ Project structure, performance, and debugging recommendations.
 ## Project Structure
 
 **Feature-based organization:**
+
 ```
 src/
 ├── server/
@@ -52,15 +53,17 @@ src/
 
 ```typescript
 // Always catch promise rejections
-fetchData().catch(err => warn("Error:", err));
+fetchData().catch((err) => warn("Error:", err));
 
 // Use pcall for Roblox API calls
 const [success, result] = pcall(() => {
-    return dataStore.GetAsync(key);
+	return dataStore.GetAsync(key);
 });
 
 // Type error results
-type Result<T> = { success: true; value: T } | { success: false; error: string };
+type Result<T> =
+	| { success: true; value: T }
+	| { success: false; error: string };
 ```
 
 ## Debugging
@@ -74,6 +77,7 @@ type Result<T> = { success: true; value: T } | { success: false; error: string }
 ## Common Pitfalls
 
 **Array indexing:**
+
 ```typescript
 // ❌ Lua style (1-indexed)
 const first = arr[1];
@@ -83,6 +87,7 @@ const first = arr[0];
 ```
 
 **Dictionaries:**
+
 ```typescript
 // ❌ Don't use objects for dynamic keys
 const scores: { [key: string]: number } = {};
@@ -92,6 +97,7 @@ const scores = new Map<string, number>();
 ```
 
 **Type assertions:**
+
 ```typescript
 // ❌ Unsafe casting
 const part = workspace.FindFirstChild("Part") as Part;
@@ -99,7 +105,7 @@ const part = workspace.FindFirstChild("Part") as Part;
 // ✅ Type guard
 const part = workspace.FindFirstChild("Part");
 if (part && classIs(part, "Part")) {
-    // Safe to use
+	// Safe to use
 }
 ```
 

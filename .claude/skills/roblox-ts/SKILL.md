@@ -1,4 +1,5 @@
 ---
+
 name: roblox-ts
 description: Write Roblox games in TypeScript. Use for roblox-ts setup, configuration, type-safe Roblox API usage, project structure, package management, compiling TypeScript to Luau, debugging, and working with roblox-ts packages and best practices.
 version: 1.0.0
@@ -13,14 +14,16 @@ A comprehensive skill for developing Roblox games with TypeScript using roblox-t
 Roblox-TS is a TypeScript-to-Luau compiler that allows you to write Roblox games using TypeScript's type safety, modern syntax, and tooling while compiling to performant Luau code.
 
 **What This Skill Covers:**
-- **Setup & Configuration**: Project initialization, tsconfig.json, Rojo integration
+
+- **Setup & Configuration**: Project initialization, tsconfig.json, project file and gate sync
 - **Type-Safe Roblox API**: Working with Roblox services, instances, and datatypes
 - **TypeScript Features**: Using modern TypeScript with Roblox limitations
 - **Package Management**: Installing and using @rbxts packages from npm
 - **Build & Deployment**: Compilation, optimization, and publishing workflow
 - **Best Practices**: Type safety, performance, project structure, and debugging
 
-**Documentation Sources:** 
+**Documentation Sources:**
+
 - Official roblox-ts docs (https://roblox-ts.com/)
 - TypeScript handbook (adapted for Roblox)
 - Roblox Creator documentation
@@ -47,24 +50,26 @@ npm install
 ### Basic Script Structure
 
 **Server Script (src/server/main.server.ts):**
+
 ```typescript
 import { Players, Workspace } from "@rbxts/services";
 
 Players.PlayerAdded.Connect((player) => {
-    print(`${player.Name} joined the game!`);
+	print(`${player.Name} joined the game!`);
 });
 ```
 
 **Client Script (src/client/main.client.ts):**
+
 ```typescript
 import { Players, UserInputService } from "@rbxts/services";
 
 const player = Players.LocalPlayer;
 
 UserInputService.InputBegan.Connect((input) => {
-    if (input.KeyCode === Enum.KeyCode.Space) {
-        print("Space pressed!");
-    }
+	if (input.KeyCode === Enum.KeyCode.Space) {
+		print("Space pressed!");
+	}
 });
 ```
 
@@ -93,27 +98,29 @@ import { Workspace, Players, ReplicatedStorage } from "@rbxts/services";
 // Type-safe instance access
 const part = Workspace.FindFirstChild("MyPart") as Part | undefined;
 if (part) {
-    part.BrickColor = BrickColor.Red();
-    part.Anchored = true;
+	part.BrickColor = BrickColor.Red();
+	part.Anchored = true;
 }
 
 // Service usage with intellisense
 Players.PlayerAdded.Connect((player) => {
-    const character = player.Character || player.CharacterAdded.Wait()[0];
-    const humanoid = character.FindFirstChildOfClass("Humanoid");
+	const character = player.Character || player.CharacterAdded.Wait()[0];
+	const humanoid = character.FindFirstChildOfClass("Humanoid");
 });
 ```
 
 ### TypeScript to Luau Mapping
 
 **Arrays:**
+
 ```typescript
 const array = [1, 2, 3, 4, 5];
 array.push(6);
-const filtered = array.filter(x => x > 3);
+const filtered = array.filter((x) => x > 3);
 ```
 
 **Maps (instead of objects for dictionaries):**
+
 ```typescript
 // Use Map for key-value pairs
 const playerData = new Map<Player, number>();
@@ -122,6 +129,7 @@ const health = playerData.get(player);
 ```
 
 **Sets:**
+
 ```typescript
 const uniqueIds = new Set<string>();
 uniqueIds.add("id1");
@@ -129,12 +137,13 @@ uniqueIds.add("id2");
 ```
 
 **Promises (for async operations):**
+
 ```typescript
 import { HttpService } from "@rbxts/services";
 
 async function fetchData(url: string) {
-    const response = await HttpService.GetAsync(url);
-    return response;
+	const response = await HttpService.GetAsync(url);
+	return response;
 }
 ```
 
@@ -162,7 +171,7 @@ function Button({ text, onClick }: Props) {
 ## When to Use This Skill
 
 - Setting up new roblox-ts projects
-- Configuring tsconfig.json or Rojo projects
+- Configuring tsconfig.json or the (Rojo-format) project file
 - Converting Lua code to TypeScript
 - Working with type-safe Roblox APIs
 - Installing and using @rbxts packages
@@ -174,10 +183,12 @@ function Button({ text, onClick }: Props) {
 ## Detailed Documentation
 
 This skill uses progressive disclosure for efficient context usage:
+
 - **SKILL.md** (this file): Quick reference and common patterns (always loaded)
 - **Reference files**: Detailed documentation (loaded only when needed)
 
 **Available Reference Files:**
+
 - [SETUP.md](SETUP.md) - Installation, project structure, configuration
 - [TYPESCRIPT.md](TYPESCRIPT.md) - TypeScript features, limitations, and idioms
 - [ROBLOX_API.md](ROBLOX_API.md) - Type-safe Roblox API usage and patterns
@@ -189,6 +200,7 @@ This skill uses progressive disclosure for efficient context usage:
 ## Usage Tips
 
 **This skill activates when you mention roblox-ts concepts:**
+
 - "Set up a new roblox-ts project"
 - "Convert this Lua code to TypeScript"
 - "Use RemoteEvents with type safety"
@@ -197,6 +209,7 @@ This skill uses progressive disclosure for efficient context usage:
 - "Structure my TypeScript Roblox project"
 
 **For best results:**
+
 1. Specify if you're working on server or client scripts
 2. Mention specific Roblox services or APIs you're using
 3. Share error messages for compilation issues
@@ -212,8 +225,8 @@ This skill uses progressive disclosure for efficient context usage:
 import { createRemotes, remote } from "@rbxts/remo";
 
 const remotes = createRemotes({
-    playerDamaged: remote<Server, [targetId: string, damage: number]>(),
-    updateHealth: remote<Client, [health: number]>(),
+	playerDamaged: remote<Server, [targetId: string, damage: number]>(),
+	updateHealth: remote<Client, [health: number]>(),
 });
 
 export = remotes;
@@ -222,8 +235,8 @@ export = remotes;
 import remotes from "shared/remotes";
 
 remotes.Server.playerDamaged.connect((player, targetId, damage) => {
-    // Type-safe parameters
-    print(`${player.Name} damaged ${targetId} for ${damage}`);
+	// Type-safe parameters
+	print(`${player.Name} damaged ${targetId} for ${damage}`);
 });
 
 // Fire to client
@@ -233,7 +246,7 @@ remotes.Server.updateHealth.fire(player, 75);
 import remotes from "shared/remotes";
 
 remotes.Client.updateHealth.connect((health) => {
-    print(`Health updated: ${health}`);
+	print(`Health updated: ${health}`);
 });
 
 // Fire to server
@@ -246,27 +259,27 @@ remotes.Client.playerDamaged.fire("enemy-123", 25);
 import { DataStoreService } from "@rbxts/services";
 
 interface PlayerData {
-    coins: number;
-    level: number;
-    inventory: string[];
+	coins: number;
+	level: number;
+	inventory: string[];
 }
 
 const dataStore = DataStoreService.GetDataStore("PlayerData");
 
 function savePlayerData(userId: string, data: PlayerData) {
-    const success = pcall(() => {
-        dataStore.SetAsync(userId, data);
-    })[0];
-    
-    return success;
+	const success = pcall(() => {
+		dataStore.SetAsync(userId, data);
+	})[0];
+
+	return success;
 }
 
 function loadPlayerData(userId: string): PlayerData | undefined {
-    const [success, data] = pcall(() => {
-        return dataStore.GetAsync(userId) as PlayerData | undefined;
-    });
-    
-    return success ? data : undefined;
+	const [success, data] = pcall(() => {
+		return dataStore.GetAsync(userId) as PlayerData | undefined;
+	});
+
+	return success ? data : undefined;
 }
 ```
 
@@ -276,21 +289,21 @@ function loadPlayerData(userId: string): PlayerData | undefined {
 import { Players } from "@rbxts/services";
 
 function setupCharacter(player: Player) {
-    const character = player.Character || player.CharacterAdded.Wait()[0];
-    const humanoid = character.WaitForChild("Humanoid") as Humanoid;
-    const rootPart = character.WaitForChild("HumanoidRootPart") as Part;
-    
-    humanoid.Died.Connect(() => {
-        print(`${player.Name} died`);
-    });
-    
-    return { character, humanoid, rootPart };
+	const character = player.Character || player.CharacterAdded.Wait()[0];
+	const humanoid = character.WaitForChild("Humanoid") as Humanoid;
+	const rootPart = character.WaitForChild("HumanoidRootPart") as Part;
+
+	humanoid.Died.Connect(() => {
+		print(`${player.Name} died`);
+	});
+
+	return { character, humanoid, rootPart };
 }
 
 Players.PlayerAdded.Connect((player) => {
-    player.CharacterAdded.Connect(() => {
-        setupCharacter(player);
-    });
+	player.CharacterAdded.Connect(() => {
+		setupCharacter(player);
+	});
 });
 ```
 
@@ -332,40 +345,42 @@ Roact.mount(<HealthBar />, playerGui);
 ## Configuration Quick Reference
 
 **tsconfig.json essentials:**
+
 ```json
 {
-  "compilerOptions": {
-    "outDir": "out",
-    "rootDir": "src",
-    "module": "commonjs",
-    "strict": true,
-    "noLib": true,
-    "downlevelIteration": true,
-    "moduleResolution": "Node",
-    "resolveJsonModule": true,
-    "types": ["@rbxts/types"]
-  }
+	"compilerOptions": {
+		"outDir": "out",
+		"rootDir": "src",
+		"module": "commonjs",
+		"strict": true,
+		"noLib": true,
+		"downlevelIteration": true,
+		"moduleResolution": "Node",
+		"resolveJsonModule": true,
+		"types": ["@rbxts/types"]
+	}
 }
 ```
 
-**default.project.json (Rojo):**
+**default.project.json (Rojo format, read by rbxtsc and gate):**
+
 ```json
 {
-  "name": "my-game",
-  "tree": {
-    "$className": "DataModel",
-    "ReplicatedStorage": {
-      "$className": "ReplicatedStorage",
-      "rbxts_include": {
-        "$path": "include",
-        "node_modules": { "$path": "node_modules/@rbxts" }
-      }
-    },
-    "ServerScriptService": {
-      "$className": "ServerScriptService",
-      "TS": { "$path": "out/server" }
-    }
-  }
+	"name": "my-game",
+	"tree": {
+		"$className": "DataModel",
+		"ReplicatedStorage": {
+			"$className": "ReplicatedStorage",
+			"rbxts_include": {
+				"$path": "include",
+				"node_modules": { "$path": "node_modules/@rbxts" }
+			}
+		},
+		"ServerScriptService": {
+			"$className": "ServerScriptService",
+			"TS": { "$path": "out/server" }
+		}
+	}
 }
 ```
 
@@ -383,6 +398,7 @@ Roact.mount(<HealthBar />, playerGui);
 ## TypeScript vs Lua Key Differences
 
 **Arrays start at 0 (not 1):**
+
 ```typescript
 const arr = [1, 2, 3];
 print(arr[0]); // 1 (TypeScript)
@@ -390,23 +406,27 @@ print(arr[0]); // 1 (TypeScript)
 ```
 
 **Use === for equality:**
+
 ```typescript
-if (value === undefined) { }  // TypeScript
+if (value === undefined) {
+} // TypeScript
 // Not: if value == nil then (Lua)
 ```
 
 **No `self` keyword:**
+
 ```typescript
 class MyClass {
-    value = 10;
-    
-    method() {
-        print(this.value);  // TypeScript uses 'this'
-    }
+	value = 10;
+
+	method() {
+		print(this.value); // TypeScript uses 'this'
+	}
 }
 ```
 
 **Destructuring:**
+
 ```typescript
 const { Name, Health } = player;
 const [first, second] = array;
@@ -438,9 +458,10 @@ For detailed troubleshooting, see BUILD.md and BEST_PRACTICES.md reference files
 ✅ Data storage patterns  
 ✅ Build and deployment workflow  
 ✅ Migration from Lua  
-✅ Performance optimization  
+✅ Performance optimization
 
 **Best Practices Emphasized:**
+
 - Strict type safety for reliability
 - Map/Set over objects for collections
 - Proper async handling with Promises

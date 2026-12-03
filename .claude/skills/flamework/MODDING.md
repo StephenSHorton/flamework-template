@@ -5,6 +5,7 @@ Complete guide to extending Flamework with custom decorators, metadata, and the 
 ## Overview
 
 Flamework's modding API allows you to:
+
 - Create custom decorators
 - Generate compile-time metadata
 - Hook into Flamework's lifecycle
@@ -33,8 +34,8 @@ export const Validate = Modding.createMetaDecorator<[string]>("Method");
 // Usage
 @Service()
 export class MyService {
-    @Validate("input")
-    processData(data: string) {}
+	@Validate("input")
+	processData(data: string) {}
 }
 
 // Create meta decorator for properties
@@ -43,8 +44,8 @@ export const Required = Modding.createMetaDecorator<[]>("Property");
 // Usage
 @Service()
 export class ConfigService {
-    @Required()
-    apiKey!: string;
+	@Required()
+	apiKey!: string;
 }
 ```
 
@@ -56,10 +57,13 @@ Regular decorators run code when applied.
 import { Modding } from "@flamework/core";
 
 // Class decorator
-export const LogCreation = Modding.createDecorator<[string]>("Class", (descriptor, [name]) => {
-    print("Created class:", descriptor.object);
-    print("With name:", name);
-});
+export const LogCreation = Modding.createDecorator<[string]>(
+	"Class",
+	(descriptor, [name]) => {
+		print("Created class:", descriptor.object);
+		print("With name:", name);
+	},
+);
 
 // Usage
 @LogCreation("MyService")
@@ -67,32 +71,40 @@ export const LogCreation = Modding.createDecorator<[string]>("Class", (descripto
 export class MyService {}
 
 // Method decorator
-export const Benchmark = Modding.createDecorator<[]>("Method", (descriptor, []) => {
-    const originalMethod = descriptor.object[descriptor.property];
-    
-    descriptor.object[descriptor.property] = (...args: unknown[]) => {
-        const start = os.clock();
-        const result = originalMethod(...args);
-        const elapsed = os.clock() - start;
-        print(`${tostring(descriptor.object)}.${descriptor.property}() took ${elapsed}s`);
-        return result;
-    };
-});
+export const Benchmark = Modding.createDecorator<[]>(
+	"Method",
+	(descriptor, []) => {
+		const originalMethod = descriptor.object[descriptor.property];
+
+		descriptor.object[descriptor.property] = (...args: unknown[]) => {
+			const start = os.clock();
+			const result = originalMethod(...args);
+			const elapsed = os.clock() - start;
+			print(
+				`${tostring(descriptor.object)}.${descriptor.property}() took ${elapsed}s`,
+			);
+			return result;
+		};
+	},
+);
 
 // Usage
 @Service()
 export class MyService {
-    @Benchmark()
-    expensiveOperation() {
-        // ...
-    }
+	@Benchmark()
+	expensiveOperation() {
+		// ...
+	}
 }
 
 // Property decorator
-export const ReadOnly = Modding.createDecorator<[]>("Property", (descriptor, []) => {
-    print("Making property read-only:", descriptor.property);
-    // Could add runtime protection here
-});
+export const ReadOnly = Modding.createDecorator<[]>(
+	"Property",
+	(descriptor, []) => {
+		print("Making property read-only:", descriptor.property);
+		// Could add runtime protection here
+	},
+);
 ```
 
 ### Decorator Parameters
@@ -104,16 +116,18 @@ Decorators can accept parameters:
 export const SetPriority = Modding.createMetaDecorator<[number]>("Class");
 
 // Multiple parameters
-export const Configure = Modding.createMetaDecorator<[string, boolean, number]>("Class");
+export const Configure =
+	Modding.createMetaDecorator<[string, boolean, number]>("Class");
 
 @Configure("mode", true, 100)
 export class MyService {}
 
 // Optional parameters (use union with undefined)
-export const OptionalConfig = Modding.createMetaDecorator<[string, number?]>("Class");
+export const OptionalConfig =
+	Modding.createMetaDecorator<[string, number?]>("Class");
 
-@OptionalConfig("mode")        // Second param omitted
-@OptionalConfig("mode", 100)   // Both params provided
+@OptionalConfig("mode") // Second param omitted
+@OptionalConfig("mode", 100) // Both params provided
 export class MyService {}
 ```
 
@@ -135,15 +149,15 @@ export class MyService {}
 // Reflect on decorators
 @Service()
 export class DecoratorService implements OnStart {
-    onStart() {
-        // Get all classes using Priority decorator
-        const decorated = Modding.getDecorators<typeof Priority>();
-        
-        for (const { object, arguments: args } of decorated) {
-            const [priority] = args;
-            print(object, "has priority:", priority);
-        }
-    }
+	onStart() {
+		// Get all classes using Priority decorator
+		const decorated = Modding.getDecorators<typeof Priority>();
+
+		for (const { object, arguments: args } of decorated) {
+			const [priority] = args;
+			print(object, "has priority:", priority);
+		}
+	}
 }
 ```
 
@@ -154,8 +168,8 @@ export class DecoratorService implements OnStart {
 const decorator = Modding.getDecorator<typeof Priority>(MyService);
 
 if (decorator) {
-    const [priority] = decorator.arguments;
-    print("Priority:", priority);
+	const [priority] = decorator.arguments;
+	print("Priority:", priority);
 }
 ```
 
@@ -167,25 +181,26 @@ export const Validate = Modding.createMetaDecorator<[string]>("Property");
 
 @Service()
 export class DataService {
-    @Validate("email")
-    email!: string;
-    
-    @Validate("url")
-    website!: string;
+	@Validate("email")
+	email!: string;
+
+	@Validate("url")
+	website!: string;
 }
 
 // Reflect on property decorators
 @Service()
 export class ValidationService implements OnStart {
-    onStart() {
-        // Get all properties with Validate decorator
-        const properties = Modding.getPropertyDecorators<typeof Validate>(DataService);
-        
-        for (const [propertyName, decorator] of properties) {
-            const [validationType] = decorator.arguments;
-            print(`Property ${propertyName} validates as:`, validationType);
-        }
-    }
+	onStart() {
+		// Get all properties with Validate decorator
+		const properties =
+			Modding.getPropertyDecorators<typeof Validate>(DataService);
+
+		for (const [propertyName, decorator] of properties) {
+			const [validationType] = decorator.arguments;
+			print(`Property ${propertyName} validates as:`, validationType);
+		}
+	}
 }
 ```
 
@@ -200,30 +215,30 @@ export const Register = Modding.createMetaDecorator<[string]>("Class");
 
 @Service()
 export class RegistryService implements OnStart {
-    private registered = new Map<string, object>();
-    
-    onStart() {
-        // Listen for new @Register decorators
-        Modding.onListenerAdded<typeof Register>((object) => {
-            const decorator = Modding.getDecorator<typeof Register>(object);
-            if (decorator) {
-                const [name] = decorator.arguments;
-                this.registered.set(name, object);
-                print("Registered:", name);
-            }
-        });
-        
-        // Process existing decorators
-        const existing = Modding.getDecorators<typeof Register>();
-        for (const { object, arguments: args } of existing) {
-            const [name] = args;
-            this.registered.set(name, object);
-        }
-    }
-    
-    get(name: string) {
-        return this.registered.get(name);
-    }
+	private registered = new Map<string, object>();
+
+	onStart() {
+		// Listen for new @Register decorators
+		Modding.onListenerAdded<typeof Register>((object) => {
+			const decorator = Modding.getDecorator<typeof Register>(object);
+			if (decorator) {
+				const [name] = decorator.arguments;
+				this.registered.set(name, object);
+				print("Registered:", name);
+			}
+		});
+
+		// Process existing decorators
+		const existing = Modding.getDecorators<typeof Register>();
+		for (const { object, arguments: args } of existing) {
+			const [name] = args;
+			this.registered.set(name, object);
+		}
+	}
+
+	get(name: string) {
+		return this.registered.get(name);
+	}
 }
 ```
 
@@ -239,7 +254,7 @@ Use `@metadata` JSDoc tag to request metadata generation.
  */
 @Service()
 export class MyService {
-    constructor(param1: string, param2: number) {}
+	constructor(param1: string, param2: number) {}
 }
 ```
 
@@ -316,7 +331,7 @@ type ConstructorConstraint = new () => defined;
  */
 @MyDecorator()
 export class MyService {
-    constructor() {}  // Must match constraint
+	constructor() {} // Must match constraint
 }
 ```
 
@@ -332,8 +347,8 @@ export const Injectable = Modding.createMetaDecorator<[]>("Class");
 // Classes using @Injectable will have parameters metadata generated
 @Injectable()
 export class MyService {
-    constructor(dependency: OtherService) {}
-    // parameters metadata automatically generated
+	constructor(dependency: OtherService) {}
+	// parameters metadata automatically generated
 }
 ```
 
@@ -345,13 +360,13 @@ export class MyService {
  * @metadata flamework:implements
  */
 interface OnStartup {
-    onStartup(): void;
+	onStartup(): void;
 }
 
 // Classes implementing OnStartup will have implements metadata
 @Service()
 export class MyService implements OnStartup {
-    onStartup() {}
+	onStartup() {}
 }
 ```
 
@@ -367,15 +382,15 @@ Generate metadata for type parameter.
 import { Modding } from "@flamework/core";
 
 // Get type ID
-type ServiceId = Modding.Generic<MyService, "id">;  // string
+type ServiceId = Modding.Generic<MyService, "id">; // string
 
 // Get type guard
-type DataGuard = Modding.Generic<PlayerData, "guard">;  // t.check<PlayerData>
+type DataGuard = Modding.Generic<PlayerData, "guard">; // t.check<PlayerData>
 
 // Use in function
 function validateData<T>(data: unknown): data is T {
-    const guard = Modding.Generic<T, "guard">();
-    return guard(data);
+	const guard = Modding.Generic<T, "guard">();
+	return guard(data);
 }
 ```
 
@@ -388,15 +403,15 @@ import { Modding } from "@flamework/core";
 
 // Get caller ID
 function logCaller() {
-    const callerId = Modding.Caller<"id">();
-    print("Called from:", callerId);
+	const callerId = Modding.Caller<"id">();
+	print("Called from:", callerId);
 }
 
 @Service()
 export class MyService implements OnStart {
-    onStart() {
-        logCaller();  // Prints: "Called from: server/services/myService@MyService"
-    }
+	onStart() {
+		logCaller(); // Prints: "Called from: server/services/myService@MyService"
+	}
 }
 ```
 
@@ -429,7 +444,7 @@ const serviceId = Flamework.id<MyService>();
 const service = Modding.getObjectFromId(serviceId);
 
 if (service) {
-    print("Found service:", service);
+	print("Found service:", service);
 }
 ```
 
@@ -442,16 +457,17 @@ Flamework supports native roblox-ts decorators with reflection.
  * @metadata reflect identifier flamework:parameters
  */
 const MyDecorator = (ctor: new () => defined) => {
-    print("Decorating:", ctor);
+	print("Decorating:", ctor);
 };
 
 @MyDecorator
 export class MyClass {
-    constructor(param: string) {}
+	constructor(param: string) {}
 }
 ```
 
 **Key differences:**
+
 - Must explicitly specify metadata (including `identifier`)
 - Cannot use Flamework modding APIs (listeners, getDecorator, etc.)
 - Full control and generics support
@@ -470,75 +486,75 @@ export const Timed = Modding.createMetaDecorator<[number]>("Class");
 
 // Define lifecycle interface
 interface OnInterval {
-    onInterval(): void;
+	onInterval(): void;
 }
 
 // Lifecycle manager service
 @Service()
 export class IntervalManager implements OnStart {
-    private intervals = new Map<object, () => void>();
-    
-    onStart() {
-        // Listen for new @Timed classes
-        Modding.onListenerAdded<typeof Timed>((object) => {
-            this.setupInterval(object);
-        });
-        
-        // Setup existing @Timed classes
-        const existing = Modding.getDecorators<typeof Timed>();
-        for (const { object } of existing) {
-            this.setupInterval(object);
-        }
-    }
-    
-    private setupInterval(object: object) {
-        // Get interval duration
-        const decorator = Modding.getDecorator<typeof Timed>(object);
-        if (!decorator) return;
-        const [interval] = decorator.arguments;
-        
-        // Check if implements OnInterval
-        if (!Flamework.implements<OnInterval>(object)) {
-            warn(object, "has @Timed but doesn't implement OnInterval");
-            return;
-        }
-        
-        // Setup interval
-        print(`Starting interval for ${object} (${interval}s)`);
-        
-        const disconnect = game.GetService("RunService").Heartbeat.Connect(() => {
-            // In real implementation, track timing
-            object.onInterval();
-        });
-        
-        this.intervals.set(object, () => disconnect.Disconnect());
-    }
-    
-    destroy() {
-        // Clean up all intervals
-        for (const cleanup of this.intervals.values()) {
-            cleanup();
-        }
-    }
+	private intervals = new Map<object, () => void>();
+
+	onStart() {
+		// Listen for new @Timed classes
+		Modding.onListenerAdded<typeof Timed>((object) => {
+			this.setupInterval(object);
+		});
+
+		// Setup existing @Timed classes
+		const existing = Modding.getDecorators<typeof Timed>();
+		for (const { object } of existing) {
+			this.setupInterval(object);
+		}
+	}
+
+	private setupInterval(object: object) {
+		// Get interval duration
+		const decorator = Modding.getDecorator<typeof Timed>(object);
+		if (!decorator) return;
+		const [interval] = decorator.arguments;
+
+		// Check if implements OnInterval
+		if (!Flamework.implements<OnInterval>(object)) {
+			warn(object, "has @Timed but doesn't implement OnInterval");
+			return;
+		}
+
+		// Setup interval
+		print(`Starting interval for ${object} (${interval}s)`);
+
+		const disconnect = game.GetService("RunService").Heartbeat.Connect(() => {
+			// In real implementation, track timing
+			object.onInterval();
+		});
+
+		this.intervals.set(object, () => disconnect.Disconnect());
+	}
+
+	destroy() {
+		// Clean up all intervals
+		for (const cleanup of this.intervals.values()) {
+			cleanup();
+		}
+	}
 }
 
 // Usage
-@Timed(5)  // Run every 5 seconds
+@Timed(5) // Run every 5 seconds
 @Service()
 export class AnalyticsService implements OnInterval {
-    onInterval() {
-        print("Sending analytics...");
-        // Send analytics
-    }
+	onInterval() {
+		print("Sending analytics...");
+		// Send analytics
+	}
 }
 
-@Timed(60)  // Run every minute
+@Timed(60) // Run every minute
 @Service()
 export class BackupService implements OnInterval {
-    onInterval() {
-        print("Creating backup...");
-        // Create backup
-    }
+	onInterval() {
+		print("Creating backup...");
+		// Create backup
+	}
 }
 ```
 
@@ -567,9 +583,9 @@ export const Repository = Modding.createMetaDecorator<[]>("Class");
 
 @Repository()
 export class UserRepository {
-    findById(id: string) {
-        // Implementation
-    }
+	findById(id: string) {
+		// Implementation
+	}
 }
 
 // Flamework will treat this as a singleton
@@ -578,20 +594,24 @@ export class UserRepository {
 ## Troubleshooting
 
 **Decorator not found**
+
 - Check decorator is exported
 - Verify decorator called before reflection
 - Ensure metadata requested if needed
 
 **Listener not firing**
+
 - Call `onListenerAdded` before decorators load
 - Or process existing decorators separately
 
 **Metadata not generated**
+
 - Add `@metadata` JSDoc tag
 - Check syntax is correct
 - Verify Flamework transformer is enabled
 
 **Type errors with user macros**
+
 - Ensure type parameters resolve to concrete types
 - Check Kind parameter is valid
 - Verify supported by guard generation
