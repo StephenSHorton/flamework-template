@@ -8,7 +8,7 @@ For further information on how to use Flamework in your project, please see [her
 
 ```bash
 bun install
-cargo install --git https://github.com/StephenSHorton/gate gate
+rokit install          # gate, pinned in rokit.toml
 gate plugin install   # once; restart Studio
 ```
 

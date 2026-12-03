@@ -1,3 +1,5 @@
-# gate (Studio sync, replaces Rojo) isn't on rokit yet:
-#   cargo install --git https://github.com/StephenSHorton/gate gate
 [tools]
+gate = "StephenSHorton/gate@0.2.0"
+
+[trust]
+allow-list = ["StephenSHorton"]
