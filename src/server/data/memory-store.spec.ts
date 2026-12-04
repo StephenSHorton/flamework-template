@@ -90,18 +90,28 @@ describe("MemoryDataStore", () => {
 
 describe("dataStoresAvailable", () => {
 	it("is false in an unpublished place", () => {
-		expect(dataStoresAvailable(0, () => true)).toBe(false);
+		expect(dataStoresAvailable(0, () => true, true)).toBe(false);
 	});
 
 	it("is false when GetDataStore throws", () => {
 		expect(
-			dataStoresAvailable(123, () =>
-				error("You must publish this place to the web to access DataStore."),
+			dataStoresAvailable(
+				123,
+				() =>
+					error("You must publish this place to the web to access DataStore."),
+				true,
 			),
 		).toBe(false);
 	});
 
 	it("is true when the probe works in a published place", () => {
-		expect(dataStoresAvailable(123, () => true)).toBe(true);
+		expect(dataStoresAvailable(123, () => true, true)).toBe(true);
+	});
+
+	it("is always true on a live server, even when GetDataStore throws", () => {
+		expect(dataStoresAvailable(123, () => error("throttled"), false)).toBe(
+			true,
+		);
+		expect(dataStoresAvailable(0, () => true, false)).toBe(true);
 	});
 });

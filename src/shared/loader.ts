@@ -20,11 +20,18 @@ export interface Source {
 	readonly get: () => Module;
 }
 
-/** Called when a system fails; the default warns. */
+/** Called when a system fails, with the error and its traceback; the default raises an error. */
 export type Report = (name: string, phase: string, err: unknown) => void;
 
-const warnReport: Report = (name, phase, err) =>
-	warn(`[loader] ${name} failed in ${phase}: ${tostring(err)}`);
+/**
+ * Raises the failure as an error in its own thread: red in the output and counted in the
+ * game's error reports (a warning isn't), while the loader carries on.
+ */
+const errorReport: Report = (name, phase, err) =>
+	task.spawn(error, `[loader] ${name} failed in ${phase}: ${tostring(err)}`, 0);
+
+/** The error with the stack where it was thrown (pcall alone keeps only the message). */
+const withTrace = (err: unknown): string => debug.traceback(tostring(err), 2);
 
 interface Loaded {
 	readonly name: string;
@@ -40,11 +47,11 @@ interface Loaded {
 export function loadSources(
 	sources: ReadonlyArray<Source>,
 	scheduler: Scheduler,
-	report: Report = warnReport,
+	report: Report = errorReport,
 ): Array<string> {
 	const loaded: Loaded[] = [];
 	for (const { name, get } of sources) {
-		const [ok, result] = pcall(get);
+		const [ok, result] = xpcall(get, withTrace);
 		if (!ok) {
 			report(name, "require", result);
 			continue;
@@ -58,7 +65,7 @@ export function loadSources(
 
 	const ready = loaded.filter(({ name, module }) => {
 		if (!module.init) return true;
-		const [ok, err] = pcall(module.init);
+		const [ok, err] = xpcall(module.init, withTrace);
 		if (!ok) report(name, "init", err);
 		return ok;
 	});
@@ -68,7 +75,7 @@ export function loadSources(
 		const start = module.start;
 		if (start)
 			task.spawn(() => {
-				const [ok, err] = pcall(start);
+				const [ok, err] = xpcall(start, withTrace);
 				if (!ok) report(name, "start", err);
 			});
 	}

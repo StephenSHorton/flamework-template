@@ -1,6 +1,6 @@
 /* eslint-disable roblox-ts/no-user-defined-lua-tuple -- DataStore methods return several values; Lapis reads them as a tuple */
 // biome-ignore-all lint/plugin: DataStore methods return several values; Lapis reads them as a tuple
-import { DataStoreService } from "@rbxts/services";
+import { DataStoreService, RunService } from "@rbxts/services";
 import { deepClone } from "shared/utils/copy";
 
 /** What `DataStoreKeyInfo` gives Lapis: times in Unix milliseconds, a version, user ids and metadata. */
@@ -124,13 +124,17 @@ export class MemoryDataStoreService {
 }
 
 /**
- * False in a place that can't reach DataStores: an unpublished copy (PlaceId 0), or a place where
- * `GetDataStore` throws (Studio without API access). Makes no requests.
+ * False in a Studio that can't reach DataStores: an unpublished copy (PlaceId 0), or a place where
+ * `GetDataStore` throws (no API access). Always true outside Studio, so a live server never falls
+ * back to memory (and silently stops saving); there a DataStore failure stays an error.
+ * Makes no requests.
  */
 export function dataStoresAvailable(
 	placeId = game.PlaceId,
 	probe: () => unknown = () => DataStoreService.GetDataStore("PlayerData"),
+	isStudio = RunService.IsStudio(),
 ): boolean {
+	if (!isStudio) return true;
 	if (placeId === 0) return false;
 	const [ok] = pcall(probe);
 	return ok;
