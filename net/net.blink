@@ -1,0 +1,20 @@
+-- All networking. `bun run net` (also run by build and watch) writes
+-- src/server/net.luau and src/client/net.luau, each with a .d.ts beside it.
+option Typescript = true
+option ServerOutput = "../src/server/net.luau"
+option ClientOutput = "../src/client/net.luau"
+option Casing = Pascal
+
+-- Charm state sync (@rbxts/charm-sync). Payloads are SyncPayload[]; `unknown`
+-- travels as a plain remote argument, the form charm-sync is built for.
+event Sync { From: Server, Type: Reliable, Call: ManyAsync, Data: unknown }
+event SyncReady { From: Client, Type: Reliable, Call: SingleAsync }
+
+-- jecs example: spinner entity state, a full snapshot at 10 Hz.
+struct SpinnerState {
+	Id: u16,
+	Position: vector,
+	Angle: f32,
+	Speed: f32,
+}
+event Spinners { From: Server, Type: Unreliable, Call: ManyAsync, Data: SpinnerState[] }

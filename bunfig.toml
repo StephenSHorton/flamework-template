@@ -1,0 +1,4 @@
+# Run every package.json script and its bins (rbxtsc, eslint, biome) on Bun,
+# even where Node is installed.
+[run]
+bun = true

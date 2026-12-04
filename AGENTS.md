@@ -1,25 +1,23 @@
 # AGENTS.md
 
-This file provides guidance to agents working in this repository.
+Guidance for agents working in this repository.
 
-## Project Overview
+## Project
 
-This is a Roblox game project using **roblox-ts** (TypeScript for Roblox) and **Flamework** (a TypeScript framework for Roblox game architecture).
+A Roblox game template in **roblox-ts** (TypeScript compiled to Luau). Stack: plain modules + a start-up loader, **jecs** for world entities, **Blink** for all networking, **Charm** atoms for state (synced with **charm-sync**), **Vide** for UI, **Lapis** for saving, **Janitor** for cleanup. No framework, no compiler plugin. It mirrors the Luau warehouse prototype's architecture.
 
 ## Commands
 
+Bun runs everything (`bunfig.toml` sets `[run] bun = true`, so rbxtsc, eslint and biome run on Bun even where Node is installed).
+
 ```bash
-# Install dependencies
 bun install
-
-# Build (compile TypeScript to Luau)
-bun run build
-
-# Watch mode (hot reload during development)
-bun run watch
-
-# Lint and format
-bun run lint
+rokit install         # gate, blink, jest-roblox (rokit.toml)
+bun run build         # build hash + Blink, then rbxtsc
+bun run watch         # Blink --watch and rbxtsc -w together; stop with Ctrl+C
+bun run net           # Blink only
+bun run test          # build, then the specs in a hidden Studio (see Tests)
+bun run lint          # eslint --fix, biome --write
 ```
 
 ## Syncing to Studio (gate)
@@ -38,13 +36,13 @@ bun run build && bun run push   # after each change
 
 ## Checks (run locally - no CI)
 
-There is no CI on PRs or pushes (saves GitHub Actions minutes). Before opening or merging a PR, or pushing to main, run these locally and make sure they all pass:
-
 ```bash
 bun install --frozen-lockfile
+bun run build
 bunx biome ci .
 bun eslint src/
-bun run build
+hearth run -- bun run test       # PC; see Tests
+gate push --dry-run --json       # with gate serve running: no .spec paths
 ```
 
 `bun run lint` auto-fixes; the commands above are the non-writing checks.
@@ -66,138 +64,86 @@ Break things into **small, named pieces** with maximum control:
 
 ## Architecture
 
-### Directory Structure
-
 ```
+net/net.blink            all networking (Blink IDL)
 src/
-├── client/           # Client-side code (StarterPlayerScripts)
-│   ├── components/   # Client Flamework components
-│   ├── controllers/  # Flamework controllers (singletons)
-│   └── runtime.client.ts
-├── server/           # Server-side code (ServerScriptService)
-│   ├── components/   # Server Flamework components
-│   ├── services/     # Flamework services (singletons)
-│   └── runtime.server.ts
-└── shared/           # Shared code (ReplicatedStorage)
-    ├── components/   # Shared Flamework components
-    └── network.ts    # Flamework networking definitions
+├── server/
+│   ├── main.server.ts   loads systems/, runs the scheduler on Heartbeat
+│   ├── net.luau/.d.ts   Blink server output (generated, gitignored)
+│   └── systems/         players, data (Lapis), sync (charm-sync), spinners (jecs)
+├── client/
+│   ├── main.client.ts   loads systems/, runs the scheduler on RenderStepped
+│   ├── net.luau/.d.ts   Blink client output (generated, gitignored)
+│   ├── state.ts         client atoms (playerData)
+│   ├── systems/         sync, spinners, ui
+│   └── ui/              Vide components
+└── shared/
+    ├── loader.ts        require a folder, init → start, register steps
+    ├── scheduler.ts     per-frame systems in fixed order
+    ├── ecs/             jecs components, world, shared systems (spin)
+    ├── data/            Data type (t), DEFAULT_DATA, dataAtom, DataManager
+    └── core/            Clock
 ```
 
-### Flamework Pattern
+### Loader and systems
 
-- **Services** (`@Service`) - Server-side singletons for **generic, reusable capabilities**
-- **Controllers** (`@Controller`) - Client-side singletons for input/UI
-- **Components** (`@Component`) - Tag-based behavior attached to instances, **self-contained orchestrators**
-- **Networking** - Type-safe RemoteEvents/Functions, **scoped per feature/component**
+A module in `server/systems` or `client/systems` is plain exports, all optional:
 
-## Composable Architecture (Core Principle)
-
-This project follows a **composable architecture** pattern. This is the guiding principle for all system design.
-
-### The Pattern
-
-**Components are self-contained orchestrators:**
-
-- A component owns ALL logic for its feature (state management, rules, events, etc.)
-- Components reach out to generic services only for capabilities they don't own
-- Components should NOT delegate feature logic to feature-specific services
-
-**Services are generic, reusable capabilities:**
-
-- Services should be domain-agnostic (e.g., `TeleportService`, not `LobbyService`)
-- A service shouldn't know about specific features that use it
-- Services provide "verbs" that any system can use
-
-### Two-Tier Module Design
-
-| Layer    | Location           | Purpose                                                                                |
-| -------- | ------------------ | -------------------------------------------------------------------------------------- |
-| **Core** | `src/shared/core/` | Game-agnostic reusable modules (Health, Inventory, Damageable, ResourceProducer, etc.) |
-| **Game** | `src/shared/game/` | Project-specific modules that compose Core modules                                     |
-
-Core modules should never reference Game modules. Game modules compose and extend Core modules for project-specific behavior.
-
-### Example
-
-**❌ Wrong (tightly coupled):**
-
-```
-LobbyComponent → LobbyService (lobby-specific)
-ShopComponent → ShopService (shop-specific)
-QuestComponent → QuestService (quest-specific)
+```ts
+export const order = 30; // lower first; ties by name
+export function init() {} // every init runs before any start
+export function start() {} // own thread, may yield
+export function step(dt: number) {} // per frame, in order
 ```
 
-**✅ Correct (composable):**
+`load()` requires every ModuleScript in the folder (skipping `.spec`), runs all `init`s, hands every `step` to the `Scheduler`, then spawns every `start`. Modules import each other directly; register hooks (e.g. `onPlayerAdded`) in `init`. Server order: players 0, data 10, sync 20, spinners 30.
 
-```
-LobbyComponent (self-contained)
-├── Player tracking, countdown, rules
-└── When ready → TeleportService.teleportGroup(players, destination)
+### jecs
 
-ShopComponent (self-contained)
-├── UI state, item display, purchase validation
-└── When purchasing → CurrencyService.deduct(player, amount)
+- Components are preregistered in `shared/ecs/components.ts` (`jecs.component()`), so any world made after that module loads has them, including test worlds.
+- `shared/ecs/world.ts` holds this side's world. Server and client each have their own.
+- Systems are functions of `(world, dt)` so specs can pass a fresh world. `spin` runs on both sides.
+- Example: the server owns three spinner entities and sends `Spinners` (a full snapshot, 10 Hz, unreliable) over Blink. The client mirrors them into its world, makes a Part per entity (`Model`, destroyed by an `OnRemove` hook) and draws them each frame.
 
-QuestComponent (self-contained)
-├── Progress tracking, completion checks
-└── When complete → RewardService.grant(player, rewards)
-```
+### Blink
 
-### Benefits
+- Edit `net/net.blink`; `bun run net` (also build and watch) writes `src/server/net.luau` and `src/client/net.luau`, each with a `.d.ts` (`option Typescript = true`). rbxtsc copies them into `out/`.
+- Import with `import * as Net from "../net"`. Server: `Net.X.Fire(player, v)` / `FireAll`; client: `Net.X.On(...)`.
+- Use typed structs for game data. Validate every client→server value on the server.
 
-1. **Components are drop-in** - Add the component, it works
-2. **Services are reusable** - `TeleportService` works for lobbies, parties, dungeons, etc.
-3. **Easier to test** - Mock generic services, test component logic in isolation
-4. **Clearer ownership** - "Lobby does lobby things, teleport service teleports"
+### Charm and charm-sync
 
-### Event-Based Communication
+- State lives in atoms. Update with a new value (`produce()` / `DataManager.updateData`); never mutate what you read. Studio turns on Charm's `frozen` and `strict` flags.
+- Don't yield inside `effect()`.
+- Sync (`server/systems/sync.ts`, `client/systems/sync.ts`): the client registers its atoms with `client.addSignals` and fires `SyncReady`; the server answers with `server.addSignalsToClient(player, { [dataSyncKey(id)]: selector })`. `server.connect` sends each player's `SyncPayload[]` through the Blink `Sync` event, typed `unknown`: Blink passes `unknown` as a plain remote argument, so charm-sync's default `fixArrays` handling applies. Removed values arrive as `None` (`isNone`).
+- Per-player keys must be unique per player (`data-<userId>`).
+- New synced state: add an atom, add it on both sides under the same key.
 
-Components communicate through events/signals, not direct method calls on each other:
+### Vide
 
-**1. Direct Callbacks (local, same context)**
-Use callback functions or signal instances when modules share a context or have a natural parent-child relationship.
+- `tsconfig.json` sets `jsx: "react"`, `jsxFactory: "Vide.jsx"`, `jsxFragmentFactory: "Vide.Fragment"`. Every `.tsx` imports `Vide` (with the biome-ignore comment).
+- Components run once. Reactive props are functions: ``Text={() => `${coins()} coins`}``.
+- Read a Charm atom with `useAtom(atom)` from `@rbxts/vide-charm`.
+- Clean up with `cleanup(() => janitor.Destroy())` inside the component.
 
-**2. Global Event Bus (cross-system, decoupled)**
-Use for communication across unrelated systems (e.g., "player died" → UI death screen, scoring system, respawn timer all react independently).
+### Saving
 
-**Rule of thumb:** If you'd need to hunt for a reference just to talk to something, use the event bus instead.
+`server/systems/data.ts`: Lapis collection, one document per player. An `effect` writes every `DataManager` change to the document; play time is stamped before close. In Studio a mock store is used (`USE_MOCK_DATA`). Migrations are append-only.
 
-### No Direct State Mutation
+### Janitor
 
-Modules expose public methods or raise signals. No module should reach into another module and set its fields directly. This keeps ownership clear and makes networked state easier to reason about.
+Use `@rbxts/janitor` for connections and instances. `players.ts` gives each player a Janitor that is destroyed when they leave: `onPlayerAdded((player, janitor) => janitor.Add(...))`.
 
-### Networking Scope
+## Tests
 
-Each feature/component owns its networking:
+Specs sit beside the code (`foo.spec.ts`, `.spec.tsx` for Vide) and import from `@rbxts/jest-globals`. They run inside Roblox with [jest-roblox-cli](https://github.com/christopher-buss/jest-roblox-cli) (`studio-cli` backend: a hidden Studio of its own, Run mode, a place built from `test.project.json`). It never touches an open Studio or Team Create.
 
-```typescript
-// src/shared/network/lobby.ts - Lobby-specific events
-export const LobbyEvents = Networking.createEvent<
-  { leave: () => void },
-  { playerJoined: (), playerLeft: (), countdown: (seconds: number) => void }
->();
-```
+- PC: `hearth run -- bun run test`. One run at a time per machine.
+- Mac (no Studio): `jest-roblox --backend open-cloud` against a scratch universe, never the real game.
+- Exit codes: 0 pass, 1 failed, 2 config/backend error, 3 Roblox failed. Output is kept in `.jest-roblox/last-run.log`.
+- Specs run on the server: no `LocalPlayer`. Pass players, atoms and sources in.
 
-NOT a monolithic `network.ts` with all events mixed together.
-
-### Decision Guide
-
-When designing a new system, ask:
-
-| Question                                      | If Yes →                      |
-| --------------------------------------------- | ----------------------------- |
-| Is this logic specific to one feature?        | Put it in the component       |
-| Could multiple features use this?             | Make it a generic service     |
-| Does the service name include a feature name? | Rename to be generic          |
-| Does the component delegate its core logic?   | Refactor to be self-contained |
-
-### Runtime Initialization
-
-Both `runtime.client.ts` and `runtime.server.ts` use `Flamework.addPaths()` to register components/services/controllers, then call `Flamework.ignite()` to start.
-
-### Networking Setup
-
-Network events and functions are defined in `src/shared/network.ts` using `Networking.createEvent<>()` and `Networking.createFunction<>()`. Client and server import from `src/client/network.ts` and `src/server/network.ts` respectively to get typed event handlers.
+Details: `.claude/skills/tests/SKILL.md`.
 
 ## Local Library Development
 
@@ -217,90 +163,7 @@ To make the project file explicit, point `$path` at the library's real `out/`:
 
 ## Code Style
 
-- Uses **Biome** for formatting (tabs, double quotes) plus `@rbxts/biome-plugin-roblox-ts` for roblox-ts Grit rules. Plugin paths are listed in `biome.json` (as of Biome 2.5.9, `extends` plugin paths resolved relative to the project, not the package). Biome also formats Markdown, so run `bun run format` after editing docs. Node helper scripts under `scripts/` have the linter disabled so those Grit rules do not rewrite `child_process.spawn`.
-- Uses **ESLint** with `eslint-plugin-roblox-ts` for the type-aware rules Biome plugins cannot express. `tsconfig.json` sets `"types": ["compiler-types", "types"]` so `@rbxts/biome-plugin-roblox-ts` is not picked up as a type package.
-- Unused variables should be prefixed with `_`
-- JSX uses Roact syntax (`Roact.createElement`)
-- **One module per file.** File name matches the primary export.
-- **Keep modules small.** If a module is doing two distinct things, split it.
-
-## Charm 0.11
-
-Studio enables `flags.frozen` and `flags.strict` automatically.
-
-- Never mutate a value you just read from an atom. Update through `produce()` / `DataManager.updateData` so the setter receives a new table.
-- Do not yield inside `effect()`. `doc.write` is an in-memory Lapis buffer write and must stay sync.
-- `peek()` was renamed to `untracked()`.
-
-## Cleanup with Maid
-
-Use `@rbxts/maid` for managing connection cleanup. Never manually track `RBXScriptConnection` objects.
-
-### Pattern for Components/Services
-
-```typescript
-import Maid from "@rbxts/maid";
-
-@Component({ tag: "Example" })
-export class ExampleComponent extends BaseComponent<Attrs, Model> {
-    private readonly maid = new Maid();
-
-    onStart() {
-        // Add connections to maid
-        this.maid.GiveTask(
-            someEvent.Connect(() => { ... })
-        );
-    }
-
-    destroy() {
-        this.maid.DoCleaning();
-        super.destroy();
-    }
-}
-```
-
-### Per-Entity Cleanup (e.g., per-player)
-
-When tracking connections for dynamic entities (players, NPCs, etc.), use a Map of Maids:
-
-```typescript
-private readonly maid = new Maid();              // Component lifetime
-private readonly playerMaids = new Map<Player, Maid>();  // Per-player
-
-private onPlayerJoin(player: Player) {
-    const playerMaid = new Maid();
-    this.playerMaids.set(player, playerMaid);
-
-    playerMaid.GiveTask(
-        player.CharacterRemoving.Connect(() => { ... })
-    );
-}
-
-private onPlayerLeave(player: Player) {
-    const playerMaid = this.playerMaids.get(player);
-    if (playerMaid) {
-        playerMaid.DoCleaning();
-        this.playerMaids.delete(player);
-    }
-}
-
-destroy() {
-    for (const [_, playerMaid] of this.playerMaids) {
-        playerMaid.DoCleaning();
-    }
-    this.maid.DoCleaning();
-    super.destroy();
-}
-```
-
-### In Roact Components
-
-```typescript
-useEffect(() => {
-    const maid = new Maid();
-
-    maid.GiveTask(Events.something.connect(() => { ... }));
-
-    return () => maid.DoCleaning();
-}, []);
-```
+- **Biome** formats (tabs, double quotes) and lints with `@rbxts/biome-plugin-roblox-ts` (plugin paths in `biome.json`). Biome also formats Markdown: run `bun run format` after editing docs. `scripts/` has the linter off.
+- **ESLint** with `eslint-plugin-roblox-ts` for type-aware rules. `tsconfig.json` sets `"types": ["compiler-types", "types"]`.
+- Prefix unused variables with `_`.
+- One module per file; file name matches what it does. Keep modules small.

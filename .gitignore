@@ -2,6 +2,12 @@
 /out
 /include
 *.tsbuildinfo
-flamework.build
 src/shared/constants/build.ts
+# Blink output, generated from net/net.blink by `bun run net`
+src/server/net.luau
+src/server/net.d.ts
+src/client/net.luau
+src/client/net.d.ts
+.jest-roblox/
+coverage/
 .claude/worktrees/
