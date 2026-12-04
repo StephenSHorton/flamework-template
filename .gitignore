@@ -11,3 +11,5 @@ src/client/net.d.ts
 .jest-roblox/
 coverage/
 .claude/worktrees/
+.gate/
+sourcemap.json
