@@ -6,7 +6,7 @@
 		"prebuild": "bun scripts/generate-build-hash.ts && bun run net",
 		"build": "rbxtsc",
 		"watch": "bun scripts/watch.ts",
-		"test": "bun run build && jest-roblox",
+		"test": "bun run build && bun scripts/test-runtime.ts && jest-roblox",
 		"serve": "gate serve",
 		"push": "gate push",
 		"format": "biome format --write .",

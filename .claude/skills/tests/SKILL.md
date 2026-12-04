@@ -34,3 +34,5 @@ Always import the globals. Specs run on the server: no `LocalPlayer`. Pass playe
 Specs and the jest packages never reach the live place: `default.project.json` `globIgnorePaths` drops them. Check with `gate push --dry-run --json` (no `.spec` paths).
 
 Upstream skill and references: `skills/jest-roblox-cli` in the jest-roblox-cli repo.
+
+- The test place uses a patched copy of the roblox-ts runtime (`scripts/test-runtime.ts`, roblox-ts#3011): without it every spec file after the first fails with "Invalid module access". The game's own runtime is untouched.

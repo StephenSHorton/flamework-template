@@ -3,6 +3,10 @@ import { describe, expect, it } from "@rbxts/jest-globals";
 import { type Data, DEFAULT_DATA, normalizeData } from "./data";
 
 // What the client does with a charm-sync patch, without the network.
+// charm-sync 0.4.1 declares `patch.applyImmutable`, but its Luau module exports it as `patch.apply`.
+const apply = (patch as unknown as { apply: typeof patch.applyImmutable })
+	.apply;
+
 describe("charm-sync patches", () => {
 	it("carry only what changed and apply back to the same data", () => {
 		const before = normalizeData(DEFAULT_DATA);
@@ -14,7 +18,7 @@ describe("charm-sync patches", () => {
 		const diff = patch.diff<Data>(before, after);
 		expect(diff.player).toBeUndefined();
 
-		const applied = patch.applyImmutable<Data>(before, diff);
+		const applied = apply<Data>(before, diff);
 		expect(applied.profile.coins).toBe(after.profile.coins);
 		expect(applied.player.lastLogin).toBe(before.player.lastLogin);
 	});
