@@ -96,7 +96,7 @@ export function start() {} // own thread, may yield
 export function step(dt: number) {} // per frame, in order
 ```
 
-`load()` requires every ModuleScript in the folder (skipping `.spec`), runs all `init`s, hands every `step` to the `Scheduler`, then spawns every `start`. A system that throws while being required or in `init` is warned about (`[loader] <name> failed in <phase>`) and dropped, with no step and no start; a throwing `start` is warned about too. The rest keep loading. Modules import each other directly; register hooks (e.g. `onPlayerAdded`) in `init`. Server order: players 0, data 10, sync 20, spinners 30.
+`load()` requires every ModuleScript in the folder (skipping `.spec`), runs all `init`s, hands every `step` to the `Scheduler`, then spawns every `start`. A system that throws while being required or in `init` is reported as an error with its traceback (`[loader] <name> failed in <phase>: ...`, raised in its own thread so it shows red and reaches the game's error reports) and dropped, with no step and no start; a throwing `start` is reported the same way. The rest keep loading. Modules import each other directly; register hooks (e.g. `onPlayerAdded`) in `init`. Server order: players 0, data 10, sync 20, spinners 30.
 
 ### jecs
 
@@ -128,7 +128,7 @@ export function step(dt: number) {} // per frame, in order
 
 ### Saving
 
-`server/systems/data.ts`: Lapis collection, one document per player. An `effect` writes every `DataManager` change to the document; play time is stamped before close. In Studio a mock store is used (`USE_MOCK_DATA`). Where DataStores are unavailable (an unpublished place copy, `game.PlaceId == 0`, or `GetDataStore` throws), Lapis gets an in-memory DataStoreService (`server/data/memory-store.ts`, via `setConfig({ dataStoreService })`) and the server warns that nothing is saved. Migrations are append-only.
+`server/systems/data.ts`: Lapis collection, one document per player. An `effect` writes every `DataManager` change to the document; play time is stamped before close. In Studio a mock store is used (`USE_MOCK_DATA`). In Studio, where DataStores are unavailable (an unpublished place copy, `game.PlaceId == 0`, or `GetDataStore` throws), Lapis gets an in-memory DataStoreService (`server/data/memory-store.ts`, via `setConfig({ dataStoreService })`) and the server warns that nothing is saved. A live server never uses it: there a DataStore failure stays an error rather than silently not saving. Migrations are append-only.
 
 ### Janitor
 
