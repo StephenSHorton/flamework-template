@@ -1,7 +1,7 @@
 ---
 
 name: tests
-description: Write and run Jest specs (@rbxts/jest) for this roblox-ts template with jest-roblox-cli. Use when adding, running or debugging *.spec.ts / *.spec.tsx tests.
+description: Write and run Jest specs (@rbxts/jest) for this roblox-ts template with gate test. Use when adding, running or debugging *.spec.ts / *.spec.tsx tests.
 ---
 
 # Tests
@@ -16,23 +16,23 @@ Always import the globals. Specs run on the server: no `LocalPlayer`. Pass playe
 
 ## Running
 
-[jest-roblox-cli](https://github.com/christopher-buss/jest-roblox-cli) 0.4.12, pinned in `rokit.toml`. Config: `jest.config.json`.
+`gate test` (the gate CLI, pinned in `rokit.toml`) runs the specs in a hidden Studio that the running `gate serve` starts and stops. Build first: `bun run test` does both. `gate serve` must be running.
 
-| Task            | Command                                                 |
-| --------------- | ------------------------------------------------------- |
-| All (PC)        | `hearth run -- bun run test`                            |
-| One file        | `jest-roblox src/shared/ecs/spin.spec.ts`               |
-| By name         | `jest-roblox -t "turns entities"`                       |
-| Changed only    | `jest-roblox --changed main`                            |
-| Mac / no Studio | `jest-roblox --backend open-cloud` (scratch place only) |
+| Task     | Command                                 |
+| -------- | --------------------------------------- |
+| All (PC) | `hearth run -- bun run test`            |
+| One file | `gate test src/shared/ecs/spin.spec.ts` |
+| A folder | `gate test src/shared/ecs`              |
+| By name  | `gate test -t "turns entities"`         |
+| As JSON  | `gate test --json`                      |
 
-- `studio-cli` boots a hidden Studio of its own on a separate desktop. It never touches an open Studio or Team Create. Never use `--backend studio`.
-- One run at a time per machine; each run is a full Studio. Queue them.
-- Build first (`bun run test` does). Read the exit code: 0 pass, 1 test failed, 2 config or backend error, 3 Roblox failed. Read `.jest-roblox/last-run.log` instead of re-running.
-- Open Cloud needs `ROBLOX_OPEN_CLOUD_API_KEY`, `ROBLOX_UNIVERSE_ID`, `ROBLOX_PLACE_ID` for a scratch universe, never the real game. It is rate limited account-wide: serialize.
+- Each run gets a fresh test place `gate-test-<n>` from gate's blank template (no world, no download). It never touches an open Studio, a copy or Team Create.
+- A test Studio takes one of serve's `maxStudios` slots, like a copy. No free slot: exit 1, or `--wait` (up to 10 minutes).
+- Exit codes: 0 every test passed, 2 a test failed or a spec file failed to load, 1 the tests couldn't run (no serve, no slot, Studio didn't start, the push failed, `--timeout`, no test ran).
+- `--json`: one object with `numPassed`, `numFailed`, `numTotal`, `tests` (`file`, `name`, `status`, `failureMessages`), `failures`, `suiteErrors`, `error`, `exitCode`. Read it instead of re-running.
+- gate patches the roblox-ts runtime in the test push only (roblox-ts#3011: without it every spec file after the first fails with "Invalid module access"). `include/` and the game's runtime are untouched.
+- No Studio on the machine (Mac): run the tests on the PC.
 
 Specs and the jest packages never reach the live place: `default.project.json` `globIgnorePaths` drops them. Check with `gate push --dry-run --json` (no `.spec` paths).
 
-Upstream skill and references: `skills/jest-roblox-cli` in the jest-roblox-cli repo.
-
-- The test place uses a patched copy of the roblox-ts runtime (`scripts/test-runtime.ts`, roblox-ts#3011): without it every spec file after the first fails with "Invalid module access". The game's own runtime is untouched.
+Details: `gate test -h` and "Testing" in gate's `docs/agents.md`.

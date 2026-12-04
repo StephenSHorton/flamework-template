@@ -6,7 +6,7 @@ A Roblox game template in roblox-ts: [jecs](https://github.com/Ukendio/jecs) ent
 
 ```bash
 bun install
-rokit install          # gate, blink, jest-roblox (rokit.toml)
+rokit install          # gate, blink (rokit.toml)
 gate plugin install    # once; restart Studio
 ```
 

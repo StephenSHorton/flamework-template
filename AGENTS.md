@@ -12,7 +12,7 @@ Bun runs everything (`bunfig.toml` sets `[run] bun = true`, so rbxtsc, eslint an
 
 ```bash
 bun install
-rokit install         # gate, blink, jest-roblox (rokit.toml)
+rokit install         # gate, blink (rokit.toml)
 bun run build         # build hash + Blink, then rbxtsc
 bun run watch         # Blink --watch and rbxtsc -w together; stop with Ctrl+C
 bun run net           # Blink only
@@ -136,11 +136,13 @@ Use `@rbxts/janitor` for connections and instances. `players.ts` gives each play
 
 ## Tests
 
-Specs sit beside the code (`foo.spec.ts`, `.spec.tsx` for Vide) and import from `@rbxts/jest-globals`. They run inside Roblox with [jest-roblox-cli](https://github.com/christopher-buss/jest-roblox-cli) (`studio-cli` backend: a hidden Studio of its own, Run mode, a place built from `test.project.json`). It never touches an open Studio or Team Create.
+Specs sit beside the code (`foo.spec.ts`, `.spec.tsx` for Vide) and import from `@rbxts/jest-globals`. They run inside Roblox with `gate test`: the running `gate serve` makes a fresh test place from gate's blank template, starts a hidden Studio on it, pushes `test.project.json` into it, runs Jest in Run mode and then kills the Studio and deletes the place. It never touches an open Studio, a copy or Team Create.
 
-- PC: `hearth run -- bun run test`. One run at a time per machine.
-- Mac (no Studio): `jest-roblox --backend open-cloud` against a scratch universe, never the real game.
-- Exit codes: 0 pass, 1 failed, 2 config/backend error, 3 Roblox failed. Output is kept in `.jest-roblox/last-run.log`.
+- `gate serve` must be running (`bun run serve`); without it `gate test` exits 1 "gate test needs a running gate serve".
+- PC: `hearth run -- bun run test` (build, then `gate test`). A test Studio takes one of serve's `maxStudios` slots; with none free `gate test` exits 1, or add `--wait`.
+- Exit codes: 0 every test passed, 2 a test failed or a spec file failed to load, 1 the tests couldn't run (no serve, no slot, Studio didn't start, timeout).
+- `gate test --json` prints one JSON object: `numPassed`, `numFailed`, `numTotal`, `tests`, `failures`, `suiteErrors`, `error`, `exitCode`.
+- gate applies the roblox-ts#3011 RuntimeLib patch to the test push only; `include/` and real places are untouched.
 - Specs run on the server: no `LocalPlayer`. Pass players, atoms and sources in.
 
 Details: `.claude/skills/tests/SKILL.md`.

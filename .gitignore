@@ -8,7 +8,6 @@ src/server/net.luau
 src/server/net.d.ts
 src/client/net.luau
 src/client/net.d.ts
-.jest-roblox/
 coverage/
 .claude/worktrees/
 .gate/
