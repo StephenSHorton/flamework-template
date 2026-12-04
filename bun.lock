@@ -5,31 +5,28 @@
     "": {
       "name": "flamework-templater",
       "dependencies": {
-        "@flamework/components": "^1.3.2",
-        "@flamework/core": "^1.3.2",
-        "@flamework/networking": "^1.3.2",
         "@rbxts/charm": "^0.11.1",
+        "@rbxts/charm-sync": "^0.4.1",
         "@rbxts/immut": "0.4.4-ts.0",
+        "@rbxts/janitor": "1.18.3-ts.0",
+        "@rbxts/jecs": "^1.0.15",
         "@rbxts/lapis": "^0.3.8",
-        "@rbxts/maid": "^1.1.0",
-        "@rbxts/object-utils": "^1.0.4",
-        "@rbxts/roact": "^3.0.1",
-        "@rbxts/roact-hooked": "^2.6.2",
         "@rbxts/services": "^1.6.0",
-        "@rbxts/signal": "^1.1.1",
-        "@rbxts/squash": "^3.0.0-ts.0",
         "@rbxts/t": "^3.2.1",
+        "@rbxts/vide": "^0.6.1",
+        "@rbxts/vide-charm": "^0.4.1",
       },
       "devDependencies": {
         "@biomejs/biome": "2.6.10",
         "@eslint/js": "^10.0.1",
         "@rbxts/biome-plugin-roblox-ts": "^1.0.1",
         "@rbxts/compiler-types": "^3.0.0-types.0",
+        "@rbxts/jest": "3.16.0-ts.2",
+        "@rbxts/jest-globals": "3.16.0-ts.2",
         "@rbxts/types": "^1.0.964",
         "bun-types": "^1.4.5",
         "eslint": "^10.16.0",
         "eslint-plugin-roblox-ts": "^1.5.0",
-        "rbxts-transformer-flamework": "^1.3.2",
         "roblox-ts": "3.0.0",
         "typescript": "5.5.3",
         "typescript-eslint": "^8.74.0",
@@ -79,12 +76,6 @@
 
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.7.3", "", { "dependencies": { "@eslint/core": "^1.2.1", "levn": "^0.4.1" } }, "sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q=="],
 
-    "@flamework/components": ["@flamework/components@1.3.2", "", { "dependencies": { "@rbxts/maid": "^1.0.0-ts.1", "@rbxts/services": "^1.1.5", "@rbxts/signal": "^1.0.3", "@rbxts/t": "^2.1.4" }, "peerDependencies": { "@flamework/core": "*" } }, "sha512-u9a8vwrCiXpG2LXihogsEb5DzDOSTJwxBON6XdQyQmobm0lPOQzRjtwvWRB83wMLtJPjzIs6T2L1Ce00yXw+WA=="],
-
-    "@flamework/core": ["@flamework/core@1.3.2", "", { "dependencies": { "@rbxts/maid": "^1.0.0-ts.1", "@rbxts/object-utils": "^1.0.4", "@rbxts/services": "^1.1.4", "@rbxts/signal": "^1.0.3", "@rbxts/t": "^3.2.1" } }, "sha512-4/tY5plivbvr4vvwRtxzuym7Nl5eDHM3RAR2nZHuuNz31h2S2CIrCoGHjkod0I6qPpfs4eUw2TiIrvVN8iC8JQ=="],
-
-    "@flamework/networking": ["@flamework/networking@1.3.2", "", { "dependencies": { "@rbxts/object-utils": "^1.0.4", "@rbxts/services": "^1.1.5", "@rbxts/signal": "^1.0.3", "@rbxts/t": "^3.1.0" }, "peerDependencies": { "@flamework/core": "*" } }, "sha512-ImIOe3PDiUjYZBElZOWCDtPmDXwxG0z8syerKRYWHkTWHc9cchRdh6213xoguRDRhmZZ0MVJsIVZ/pCiNq5IYg=="],
-
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 
     "@humanfs/node": ["@humanfs/node@0.16.8", "", { "dependencies": { "@humanfs/core": "^0.19.2", "@humanfs/types": "^0.15.0", "@humanwhocodes/retry": "^0.4.0" } }, "sha512-gE1eQNZ3R++kTzFUpdGlpmy8kDZD/MLyHqDwqjkVQI0JMdI1D51sy1H958PNXYkM2rAac7e5/CnIKZrHtPh3BQ=="],
@@ -101,33 +92,145 @@
 
     "@keyv/serialize": ["@keyv/serialize@1.1.1", "", {}, "sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA=="],
 
+    "@rbxts-js/boolean": ["@rbxts-js/boolean@1.2.3-ts.1", "", { "dependencies": { "@rbxts-js/collections": "^1.2.3-ts.1" } }, "sha512-IlYFG9uatXQKXOLR1mdptVeEcxudwBCierO+Vu6VZRRaI+/+JDxUClm+QFZyce/kitwnDTmtNvhqVAUtFvCU0Q=="],
+
+    "@rbxts-js/chalk-lua": ["@rbxts-js/chalk-lua@0.2.2-ts.2", "", {}, "sha512-UCMkX/ufijrQyEt20SJ/Qxe4vLMEwimVYty2l3kkly0InTC0SRFPRUIarZWwyff8z6LoHB479UUX6wfACm/CXA=="],
+
+    "@rbxts-js/collections": ["@rbxts-js/collections@1.2.3-ts.1", "", { "dependencies": { "@rbxts-js/es7-types": "^1.2.3-ts.1", "@rbxts-js/instance-of": "^1.2.3-ts.1" } }, "sha512-RYT73QyEdsV+DCQMtyzT2bZ1P12j2b+JSHVdb1x6xrDq/KdVEkk/QAzW+o22vPrLXbHa6/jA5bmVlgVcOOrIjA=="],
+
+    "@rbxts-js/console": ["@rbxts-js/console@1.2.3-ts.1", "", { "dependencies": { "@rbxts-js/collections": "^1.2.3-ts.1" } }, "sha512-qacyJE7bYf4n9448F7mn9e8Y5qljZb7QkSmsmnbQT2HA9Mecvg3gqc9RwCIdVkBV6o1AGVAHbatNQ3a39zPjaw=="],
+
+    "@rbxts-js/diff-sequences": ["@rbxts-js/diff-sequences@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/luau-polyfill": "1.2.3-ts.1" } }, "sha512-HodCPVo5ENGQZl1xfWCs6v1KKeq1mP7Cusbif8prssXNxmLbybZ+uzFOI1kCg3LRTtXuhadgErCHbUeS/eo63Q=="],
+
+    "@rbxts-js/emittery": ["@rbxts-js/emittery@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/roblox-lua-promise": "3.5.0-ts.2" } }, "sha512-drNizxly/OennxikLBL6kUH9lHNHEqpXc3F/3JVOS9CRuQALeesyrIBCuCVreYzVo1d4jybYmgfiUI8ShyJDtw=="],
+
+    "@rbxts-js/es7-types": ["@rbxts-js/es7-types@1.2.3-ts.1", "", {}, "sha512-Z7NitBQp6tyzsr5eKlSX54rmopKXpzGu33lYikjF37llrnGFBpnRcZgCJwHKYciloRmjUtnR/UohUNwbWyG9Zg=="],
+
+    "@rbxts-js/expect": ["@rbxts-js/expect@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/jest-get-type": "^3.16.0-ts.1", "@rbxts-js/jest-matcher-utils": "^3.16.0-ts.1", "@rbxts-js/jest-message-util": "3.16.0-ts.1", "@rbxts-js/jest-snapshot": "^3.16.0-ts.1", "@rbxts-js/jest-util": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/luau-regexp": "0.2.2-ts.1", "@rbxts-js/roblox-lua-promise": "3.5.0-ts.2", "@rbxts-js/roblox-shared": "^3.16.0-ts.1" } }, "sha512-U8QMpkGb9Q/F/u0aApMdyOwgj7BsSXxte94bpSDvzR4uoP0giZgFIZxb7r2SkpsfamcgY+QxSGFsWpSWfzIZsg=="],
+
+    "@rbxts-js/instance-of": ["@rbxts-js/instance-of@1.2.3-ts.1", "", {}, "sha512-3fKvDPvxHuEZALNBP2XdbXfzjEfbgsXAheCm1Jf5kC2r+HgszW+yqg4zY6TjW0pcsJM2JjH+fM52oomSNu3LLQ=="],
+
+    "@rbxts-js/jest": ["@rbxts-js/jest@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/jest-core": "3.16.0-ts.1" } }, "sha512-ftfL2gW1j6lHqvapaGGBGunEiXUg/eHHMdYcmLq/l4qrsdqPa1rr/HJdmvj83fDXn6D1cYYvNyX9hCnyzW6s9A=="],
+
+    "@rbxts-js/jest-circus": ["@rbxts-js/jest-circus@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/chalk-lua": "0.2.2-ts.2", "@rbxts-js/expect": "^3.16.0-ts.1", "@rbxts-js/jest-each": "^3.16.0-ts.1", "@rbxts-js/jest-environment": "^3.16.0-ts.1", "@rbxts-js/jest-matcher-utils": "^3.16.0-ts.1", "@rbxts-js/jest-message-util": "^3.16.0-ts.1", "@rbxts-js/jest-runtime": "^3.16.0-ts.1", "@rbxts-js/jest-snapshot": "^3.16.0-ts.1", "@rbxts-js/jest-test-result": "^3.16.0-ts.1", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/jest-util": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/luau-regexp": "0.2.2-ts.1", "@rbxts-js/pretty-format": "^3.16.0-ts.1", "@rbxts-js/roblox-lua-promise": "3.5.0-ts.2", "@rbxts-js/roblox-shared": "^3.16.0-ts.1", "@rbxts-js/throat": "^3.16.0-ts.1" } }, "sha512-R7JGfJEyRmUToBQHAgcNK0xNopE1NYTJGPLcjdOZ58ezS9sxW2G5hQ1quux8Tc9unlZW39xqYLDDfO4EVIY3Dg=="],
+
+    "@rbxts-js/jest-config": ["@rbxts-js/jest-config@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/chalk-lua": "0.2.2-ts.2", "@rbxts-js/jest-environment-luau": "^3.16.0-ts.1", "@rbxts-js/jest-get-type": "^3.16.0-ts.1", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/jest-util": "^3.16.0-ts.1", "@rbxts-js/jest-validate": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/luau-regexp": "0.2.2-ts.1", "@rbxts-js/roblox-lua-promise": "3.5.0-ts.2", "@rbxts-js/roblox-shared": "^3.16.0-ts.1" } }, "sha512-UN2h7lrPjNr3tMRkAhSyXRRWmSObouLIvcSRG6qJWtJZD0Rzbd1tJljzn5V2OfZVtJ2MD3zH/tQKv0ot1gKPYg=="],
+
+    "@rbxts-js/jest-console": ["@rbxts-js/jest-console@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/chalk-lua": "0.2.2-ts.2", "@rbxts-js/jest-each": "^3.16.0-ts.1", "@rbxts-js/jest-message-util": "^3.16.0-ts.1", "@rbxts-js/jest-mock": "^3.16.0-ts.1", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/jest-util": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/roblox-shared": "^3.16.0-ts.1" } }, "sha512-dbsizFXLfFYZrOh14uZdb69FX7eX9u51q2T2zWwJET4SFt1+kW8qSIYVVxs0eKhIspWX1VAVSKh9Khyl/4dTqQ=="],
+
+    "@rbxts-js/jest-core": ["@rbxts-js/jest-core@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/chalk-lua": "0.2.2-ts.2", "@rbxts-js/emittery": "^3.16.0-ts.1", "@rbxts-js/jest-config": "^3.16.0-ts.1", "@rbxts-js/jest-console": "^3.16.0-ts.1", "@rbxts-js/jest-message-util": "^3.16.0-ts.1", "@rbxts-js/jest-reporters": "^3.16.0-ts.1", "@rbxts-js/jest-runner": "^3.16.0-ts.1", "@rbxts-js/jest-runtime": "^3.16.0-ts.1", "@rbxts-js/jest-snapshot": "^3.16.0-ts.1", "@rbxts-js/jest-test-result": "^3.16.0-ts.1", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/jest-util": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/luau-regexp": "0.2.2-ts.1", "@rbxts-js/pretty-format": "^3.16.0-ts.1", "@rbxts-js/roblox-lua-promise": "3.5.0-ts.2", "@rbxts-js/roblox-shared": "^3.16.0-ts.1" } }, "sha512-TJOS9booXAaShSFMKtG3ZajJeZ6+XwHGm86XrmwFqyke8hb+IK5ub1tN486aPYSaar5bosJUTovGihYLl4oOpg=="],
+
+    "@rbxts-js/jest-diff": ["@rbxts-js/jest-diff@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/chalk-lua": "0.2.2-ts.2", "@rbxts-js/diff-sequences": "^3.16.0-ts.1", "@rbxts-js/jest-get-type": "^3.16.0-ts.1", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/pretty-format": "^3.16.0-ts.1" } }, "sha512-DmK5cPRu60nNtCTKo9Q3M2eGlnG3rok1lVpu9KR8Hf7x00TzbZ4BRPvFQv5oQozTflVvH8WNxu6O+buVuVWLIA=="],
+
+    "@rbxts-js/jest-each": ["@rbxts-js/jest-each@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/chalk-lua": "0.2.2-ts.2", "@rbxts-js/jest-get-type": "^3.16.0-ts.1", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/jest-util": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/luau-regexp": "0.2.2-ts.1", "@rbxts-js/pretty-format": "^3.16.0-ts.1" } }, "sha512-b9Bj7Y8Ao6OywCRI34ik5dKMkBLQllkbmcKgQDXyFLlG5LR0GncgKOiFrG6X6qLwasWnolYf1X6+akzGNeJUIw=="],
+
+    "@rbxts-js/jest-environment": ["@rbxts-js/jest-environment@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/jest-fake-timers": "^3.16.0-ts.1", "@rbxts-js/jest-mock": "^3.16.0-ts.1", "@rbxts-js/jest-mock-genv": "^3.16.0-ts.1", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1" } }, "sha512-mLPDDookGFeG7YCjzStDTXXIhvw8/PKzs0iOFUuseYFmzNlHc4DICVoU+Pqd20TmNjMf0XRcjIFHAS9BYgb+0g=="],
+
+    "@rbxts-js/jest-environment-luau": ["@rbxts-js/jest-environment-luau@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/jest-environment": "^3.16.0-ts.1", "@rbxts-js/jest-fake-timers": "^3.16.0-ts.1", "@rbxts-js/jest-mock": "^3.16.0-ts.1", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/roblox-lua-promise": "3.5.0-ts.2" } }, "sha512-EGCFAEEzyJ4Fu4qSD7d+OQLkeW2FdXXC2rq8UL+EAauMxoVvmxb36rC1CjohDHWh3eiio/GxMpg8o0u6OwFNng=="],
+
+    "@rbxts-js/jest-fake-timers": ["@rbxts-js/jest-fake-timers@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/jest-get-type": "^3.16.0-ts.1", "@rbxts-js/jest-mock": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1" } }, "sha512-nLhrl6JiK6K6sxZ7mwbnGWxlhF2OpLNrHDcxnbgJ6HR7LGzf0nSV/22nP7ciiKLDYQZuNl85KYhaHxTw6ljnFw=="],
+
+    "@rbxts-js/jest-get-type": ["@rbxts-js/jest-get-type@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/luau-regexp": "0.2.2-ts.1" } }, "sha512-QSKyrlelo+ni6pIheZw9bWcivxy5t3RM3eRIx/CQorPkkpX+qO1VbFDQW7Lq2m5KpWjEfdSK/bFQFJasV5A/dQ=="],
+
+    "@rbxts-js/jest-globals": ["@rbxts-js/jest-globals@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/expect": "^3.16.0-ts.1", "@rbxts-js/jest-environment": "^3.16.0-ts.1", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1" } }, "sha512-E2sW4JN4DY/lPfySxse7T6RhcPzSqDVqxTap671qy+gKUJlxj4m2xK+aNG/e4f6uecbSDwg9XSt0mdZKRO8+Vg=="],
+
+    "@rbxts-js/jest-matcher-utils": ["@rbxts-js/jest-matcher-utils@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/chalk-lua": "0.2.2-ts.2", "@rbxts-js/jest-diff": "^3.16.0-ts.1", "@rbxts-js/jest-get-type": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/luau-regexp": "0.2.2-ts.1", "@rbxts-js/pretty-format": "^3.16.0-ts.1" } }, "sha512-QmdxzGITlIP9FiCVkBPo8FXRf85POfmo7aKQ0lob9fzXlkbgpRSLLfQJeeqLrnlxe9nJSy90lwwamLi8drko0A=="],
+
+    "@rbxts-js/jest-message-util": ["@rbxts-js/jest-message-util@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/chalk-lua": "0.2.2-ts.2", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/luau-regexp": "0.2.2-ts.1", "@rbxts-js/pretty-format": "^3.16.0-ts.1", "@rbxts-js/roblox-shared": "^3.16.0-ts.1" } }, "sha512-cDznh0sVhPh68Q9DUpbBzsQte3fbuvL1BBGIEA/tpsM8UJmVKqNb5CNRC+bip9nBAsj+S5pBpGxOxsW/PpgjlQ=="],
+
+    "@rbxts-js/jest-mock": ["@rbxts-js/jest-mock@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/jest-mock-genv": "^3.16.0-ts.1", "@rbxts-js/jest-mock-rbx": "^3.16.0-ts.1", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1" } }, "sha512-k40+FLW94dg7Ag70qgp0T/MKCR67uciNrJA7LjfGBgkBhrKbOSSmrzFTPwdg2l454EitbVCdc4es4Z30u1n1kg=="],
+
+    "@rbxts-js/jest-mock-genv": ["@rbxts-js/jest-mock-genv@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/luau-polyfill": "1.2.3-ts.1" } }, "sha512-Butn5hZT4Lgb/NZQ8Oe4rvpNgaV7TTQM4qHmrlrIj58TUyN1TNRG9w3Zds+uPLwJ5flQuKJguZ3w1+OSgfPwrg=="],
+
+    "@rbxts-js/jest-mock-rbx": ["@rbxts-js/jest-mock-rbx@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1" } }, "sha512-d7m2y3t0EJQIIGHtEpS7moZs/i0xfd7tLKrpFHYCGZ1GECD94BZ/2J9E/7kJERmNrVJe5J/xDK425kqb5o4sCw=="],
+
+    "@rbxts-js/jest-reporters": ["@rbxts-js/jest-reporters@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/chalk-lua": "0.2.2-ts.2", "@rbxts-js/jest-console": "^3.16.0-ts.1", "@rbxts-js/jest-message-util": "^3.16.0-ts.1", "@rbxts-js/jest-mock": "^3.16.0-ts.1", "@rbxts-js/jest-test-result": "^3.16.0-ts.1", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/jest-util": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/luau-regexp": "0.2.2-ts.1", "@rbxts-js/path": "^3.16.0-ts.1", "@rbxts-js/roblox-shared": "^3.16.0-ts.1", "@rbxts-js/test-utils": "^3.16.0-ts.1" } }, "sha512-EhHeSxOzphv7t7FhRzaxbd78HWipT8DZKH+JbvHOpRhRY0G4NXstbxgpMusJhYou57whU3wsLAL2FZ7zHwd/lQ=="],
+
+    "@rbxts-js/jest-runner": ["@rbxts-js/jest-runner@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/chalk-lua": "0.2.2-ts.2", "@rbxts-js/emittery": "^3.16.0-ts.1", "@rbxts-js/jest-circus": "^3.16.0-ts.1", "@rbxts-js/jest-console": "^3.16.0-ts.1", "@rbxts-js/jest-environment": "^3.16.0-ts.1", "@rbxts-js/jest-message-util": "^3.16.0-ts.1", "@rbxts-js/jest-runtime": "^3.16.0-ts.1", "@rbxts-js/jest-test-result": "^3.16.0-ts.1", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/jest-util": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/roblox-lua-promise": "3.5.0-ts.2", "@rbxts-js/roblox-shared": "^3.16.0-ts.1", "@rbxts-js/throat": "^3.16.0-ts.1" } }, "sha512-wHr4DO/3d0d+ozsDFr68Ivf10flWt/WbO1lCyy0Xsr0LLp4kwBB3RyOHABhBRKN32IY9kdXeFHak5VXZerswtQ=="],
+
+    "@rbxts-js/jest-runtime": ["@rbxts-js/jest-runtime@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/expect": "^3.16.0-ts.1", "@rbxts-js/jest-fake-timers": "^3.16.0-ts.1", "@rbxts-js/jest-mock": "^3.16.0-ts.1", "@rbxts-js/jest-mock-genv": "^3.16.0-ts.1", "@rbxts-js/jest-snapshot": "^3.16.0-ts.1", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/roblox-lua-promise": "3.5.0-ts.2" } }, "sha512-DTuRnL+0JB34UD7rBeIL9D5t1Dqzmmx7odujfYaP0ovgUCncuhJTMX181W8dSh9K/jsBK1/iffNc+WQJqD16Iw=="],
+
+    "@rbxts-js/jest-snapshot": ["@rbxts-js/jest-snapshot@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/chalk-lua": "0.2.2-ts.2", "@rbxts-js/jest-diff": "^3.16.0-ts.1", "@rbxts-js/jest-get-type": "^3.16.0-ts.1", "@rbxts-js/jest-matcher-utils": "^3.16.0-ts.1", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/pretty-format": "^3.16.0-ts.1", "@rbxts-js/roblox-lua-promise": "3.5.0-ts.2", "@rbxts-js/roblox-shared": "^3.16.0-ts.1" } }, "sha512-tuDouunTbdAopL19uoQC2HZt3/bYe3L63LxwN4a4CHDImeK8gr7/j3jsWyYjxuXEs6VSD1/U9pDk780HmLAPyw=="],
+
+    "@rbxts-js/jest-test-result": ["@rbxts-js/jest-test-result@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1" } }, "sha512-4g6Cs82BISCODMrSQ2vgzzP5gsKM3hh5wTouJVzwZWdufYD94pqImG3xT0luMBWu/bAFMQb7ltvo6wrzN1xh7w=="],
+
+    "@rbxts-js/jest-types": ["@rbxts-js/jest-types@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/luau-regexp": "0.2.2-ts.1" } }, "sha512-WS+yUhGMDiiWC/VvYw5NV/Q/z7rTZiwXb0VAY6e20CzkRQHcs4HP1jSEn/gGkKRjUrrj0/iisjrpRIEgxCTFqQ=="],
+
+    "@rbxts-js/jest-util": ["@rbxts-js/jest-util@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/chalk-lua": "0.2.2-ts.2", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/luau-regexp": "0.2.2-ts.1", "@rbxts-js/picomatch-lua": "0.4.0-ts.1", "@rbxts-js/roblox-lua-promise": "3.5.0-ts.2", "@rbxts-js/roblox-shared": "^3.16.0-ts.1" } }, "sha512-mW84qmP0GGW1IeYhvRYvGSKC31lB36Yw3SBgknptYGNpjwcw4Hhdpi3iQEpkp/Mf8goKvw6Hx76hDSAXhHVS5Q=="],
+
+    "@rbxts-js/jest-validate": ["@rbxts-js/jest-validate@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/chalk-lua": "0.2.2-ts.2", "@rbxts-js/luau-polyfill": "1.2.3-ts.1" } }, "sha512-EuZ2sPhuuU6Rr8PjdfFB8bdRqZ/26myaSAzJ/kfEiKQhMDeJYSiMcerFCAZDb2+R5U/gR/yuutHvu0dhBcraGw=="],
+
+    "@rbxts-js/luau-polyfill": ["@rbxts-js/luau-polyfill@1.2.3-ts.1", "", { "dependencies": { "@rbxts-js/boolean": "^1.2.3-ts.1", "@rbxts-js/collections": "^1.2.3-ts.1", "@rbxts-js/console": "^1.2.3-ts.1", "@rbxts-js/es7-types": "^1.2.3-ts.1", "@rbxts-js/instance-of": "^1.2.3-ts.1", "@rbxts-js/math": "^1.2.3-ts.1", "@rbxts-js/number": "^1.2.3-ts.1", "@rbxts-js/string": "^1.2.3-ts.1", "@rbxts-js/symbol-luau": "^1.0.0-ts.1", "@rbxts-js/timers": "^1.2.3-ts.1" } }, "sha512-2asgvWrOhf311rNgEM/fxMO3+xOVI63Cz1K1PobyZVtDdd87ZJ6RGiZSFl1EAeU77SZc8280toJDVs9YSwxWnA=="],
+
+    "@rbxts-js/luau-regexp": ["@rbxts-js/luau-regexp@0.2.2-ts.1", "", {}, "sha512-tsgz3LS0l5GE2vOb+A+bJj2mIwAQTKr43d2Ua7k142R4WKwG9WocOLHzwLKosqwoqLjKcmrya2TFGSFzmDZz5A=="],
+
+    "@rbxts-js/math": ["@rbxts-js/math@1.2.3-ts.1", "", {}, "sha512-mF7IMJJyxYE02cRNWJ1wsq4pPaAEXKX+CbGlmI0G3QBgWVHj+Oi02IR6pssyUyE6Y2BKvgvP3dcJuTO51OX25A=="],
+
+    "@rbxts-js/number": ["@rbxts-js/number@1.2.3-ts.1", "", {}, "sha512-tPdt2s7fEBSxImVFBUvuSMtBKIvaZUCtlOjBl58Y0+GKB15VPXFIRW/5biVruXPnv9d4sDE3mh986ZxxN4UQ5w=="],
+
+    "@rbxts-js/path": ["@rbxts-js/path@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/luau-polyfill": "1.2.3-ts.1" } }, "sha512-pV80Q1GSmyYoC0YjIC5B1W2axZoZ9bvxJUkuqV/wMZtJ0V2im+QxhOP7EwvDn4DSKZ01LrAuPjSwJdNP6E4yVQ=="],
+
+    "@rbxts-js/picomatch-lua": ["@rbxts-js/picomatch-lua@0.4.0-ts.1", "", { "dependencies": { "@rbxts-js/luau-polyfill": "^1.2.3-ts.1", "@rbxts-js/luau-regexp": "^0.2.2-ts.1", "@rbxts-js/roblox-lua-promise": "^3.5.0-ts.2" } }, "sha512-QqALRJ5FPxQTiJgkpElHtxnQOKgtAXlTLxM4vSt3m6Zw7mGQaHyOUSXfLX+A2TZ6jTPFQVmxH+Gax2cRjBZgAw=="],
+
+    "@rbxts-js/pretty-format": ["@rbxts-js/pretty-format@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/chalk-lua": "0.2.2-ts.2", "@rbxts-js/jest-get-type": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/luau-regexp": "0.2.2-ts.1", "@rbxts-js/react-is": "17.3.7-ts.1", "@rbxts-js/roblox-shared": "^3.16.0-ts.1" } }, "sha512-/V3PUKzJissbq3A3vZZkdFEMYbtf0cZtPCgL3g23Jhb5GauSbqLK2TylIbi597X5qxjMkhIPKBa/Ih4aV6qEXw=="],
+
+    "@rbxts-js/react-globals": ["@rbxts-js/react-globals@17.3.7-ts.1", "", { "dependencies": { "@rbxts-js/safe-flags": "^17.3.7-ts.1" } }, "sha512-vwMHsc3Oy2MDAw2M212nQJ8A7nEG5O/lyXDyMGzYJp4832awhrf34YCkU4dxBE4sdMDcoWykhmuPjmzwrcS9Eg=="],
+
+    "@rbxts-js/react-is": ["@rbxts-js/react-is@17.3.7-ts.1", "", { "dependencies": { "@rbxts-js/react-globals": "^17.3.7-ts.1", "@rbxts-js/safe-flags": "^17.3.7-ts.1", "@rbxts-js/shared": "^17.3.7-ts.1" } }, "sha512-jTGn3lJWCrFhQ2kMogQXb430+JMSZhsD0VgM1HDYDGwmQpNQhnal5/ERa4Fa0B40HrZFvUbDvZsDX2tB6mqO+w=="],
+
+    "@rbxts-js/roblox-lua-promise": ["@rbxts-js/roblox-lua-promise@3.5.0-ts.2", "", {}, "sha512-H8fxKVJkRnM60yTZ/riO4X43GZD/MViFm+ftCzzAALkAhE4vSaBDNv9E7IUjZZoWi21bG6vZ8mGIiYfavaljvw=="],
+
+    "@rbxts-js/roblox-shared": ["@rbxts-js/roblox-shared@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/jest-get-type": "^3.16.0-ts.1", "@rbxts-js/jest-mock": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1" } }, "sha512-5Z8LngD6hXIWUrGO1xxAdvAlRvHT65lnfYMAfflnOirosXJ7/2RmIa5FHbRYXF7jEvDmU3q+pj3NbgPV/CPmAg=="],
+
+    "@rbxts-js/safe-flags": ["@rbxts-js/safe-flags@17.3.7-ts.1", "", {}, "sha512-aQ/5aQ/wQO5npifAbTEpR3jQRMeyGsVc91AQEyhBW461lPv6ZEg+Ad2HJFSzg4eeK2mb8Z9WyIMBrb01Jt+GnQ=="],
+
+    "@rbxts-js/shared": ["@rbxts-js/shared@17.3.7-ts.1", "", { "dependencies": { "@rbxts-js/luau-polyfill": "^1.2.3-ts.1", "@rbxts-js/react-globals": "^17.3.7-ts.1", "@rbxts-js/safe-flags": "^17.3.7-ts.1" } }, "sha512-B/OCkRmbR6ho1yuf0M0hQIb78coDY//2XdmNBaX2XCN5pKa7dquiX6ufk4dizJ/OMBoy9br/cnxqcI0PLvla3w=="],
+
+    "@rbxts-js/string": ["@rbxts-js/string@1.2.3-ts.1", "", { "dependencies": { "@rbxts-js/es7-types": "^1.2.3-ts.1", "@rbxts-js/number": "^1.2.3-ts.1" } }, "sha512-Je/WKgZbXF/sAHEsQPuns5n4rWzux327zjr0KRf9Gy62ieUzl2FRZZHjVYce3xdMtHif2JstIf/J3p513TUtRg=="],
+
+    "@rbxts-js/symbol-luau": ["@rbxts-js/symbol-luau@1.0.0-ts.1", "", {}, "sha512-TQS/ImDCK5KPGvbmyScH5EZS0ELSCDvZEFR3W+ItPlsLl+bDRSI/0uaKtJ7rbwXgdGwBDKM1QXFPjqe+KOphIA=="],
+
+    "@rbxts-js/test-utils": ["@rbxts-js/test-utils@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/chalk-lua": "0.2.2-ts.2", "@rbxts-js/jest-environment-luau": "^3.16.0-ts.1", "@rbxts-js/jest-types": "^3.16.0-ts.1", "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/pretty-format": "^3.16.0-ts.1" } }, "sha512-5mzJLkLwRH4CA+SS5jZy36vRvceiukJO3/IxluFIkS5P5WyYwyN0Eb6JDV9Pqb4uTVsztkHBY4KKKf76PMYwHg=="],
+
+    "@rbxts-js/throat": ["@rbxts-js/throat@3.16.0-ts.1", "", { "dependencies": { "@rbxts-js/luau-polyfill": "1.2.3-ts.1", "@rbxts-js/roblox-lua-promise": "3.5.0-ts.2" } }, "sha512-mw0wpt5vw2T1rv9Rou+3BX8dHDzjD2IsQK8CD3mgPN6d5XaTTDIgbvrv8xCBtuh5eReyJil/2o3cp1OvJlXv9A=="],
+
+    "@rbxts-js/timers": ["@rbxts-js/timers@1.2.3-ts.1", "", { "dependencies": { "@rbxts-js/collections": "^1.2.3-ts.1" } }, "sha512-HKP4ymFX3QLWbR/2Gy4LXwvkhjC9OzbwZ5bNunxu+M8Ocbi1cjRduiZK/y5ogLr9cNIfSoxs6e1DQ3soc8/hwA=="],
+
     "@rbxts/biome-plugin-roblox-ts": ["@rbxts/biome-plugin-roblox-ts@1.0.1", "", { "peerDependencies": { "@biomejs/biome": ">=2.5.8" } }, "sha512-r8RtXP1qEZrAB7SuYBHo7DPjaF2pqMEVwixWxLKlYy4KYWYBRe/oD1jrPAimS09vXNjKIUeOFh6ey5rv0BLUBA=="],
 
     "@rbxts/charm": ["@rbxts/charm@0.11.1", "", {}, "sha512-+o37xMtGYk3LJ9DYo5Y6kpzGWpZ6R5e1bIWWm/zsu/vY6njJHeMvHZGx/RJa94CrkdHRrhDSkKqlGN+b9KuPuA=="],
 
+    "@rbxts/charm-sync": ["@rbxts/charm-sync@0.4.1", "", { "dependencies": { "@rbxts/charm": "^0.11.1" } }, "sha512-n2K250s2AQSSH113hHv1owuPE3dWN5OPZOnzko6/PllxOCTRAw1Z+tUQlvbHHKxeXDtzayAKe2pw391Oy2VUBg=="],
+
     "@rbxts/compiler-types": ["@rbxts/compiler-types@3.0.0-types.0", "", {}, "sha512-VGOHJPoL7+56NTatMGqQj3K7xWuzEV+aP4QD5vZiHu+bcff3kiTmtoadaF6NkJrmwfFAvbsd4Dg764ZjWNceag=="],
+
+    "@rbxts/emittery": ["@rbxts/emittery@3.16.0-ts.2", "", { "dependencies": { "@rbxts-js/emittery": "3.16.0-ts.1" } }, "sha512-toyHM4HrAPPqsOJaa8ffF69HMAQnbGRcKSXzyqJfucqmViiNa9tQLTADMWBpoZ9c0mOg2Trzlff6T6NLDt+9NA=="],
 
     "@rbxts/immut": ["@rbxts/immut@0.4.4-ts.0", "", {}, "sha512-NwEBp3GmBfcEHTLx1U4dQtNjstoYlWs86n4BeEKY23x5rSjfxOQtoKwEsoTkcxZuodQG2rFQz5IGT/OKqWAgOg=="],
 
+    "@rbxts/janitor": ["@rbxts/janitor@1.18.3-ts.0", "", {}, "sha512-xr6DBJfQ+k0hbkx1pOYteYOBfinYO/otd+NnpiDaVaR78n89cusxBzKrdImNFzBs+GDVG9qnEZb6HbRZyMkz5g=="],
+
+    "@rbxts/jecs": ["@rbxts/jecs@1.0.15", "", {}, "sha512-Ta9eR9GpBRtVDjIbVNMpJv6ipPpBTh38h9tpIU61BVJkQNKQNXoEJ1de42JJtah60CZTNdnF32fwpap+fy4qIw=="],
+
+    "@rbxts/jest": ["@rbxts/jest@3.16.0-ts.2", "", { "dependencies": { "@rbxts-js/jest": "3.16.0-ts.1", "@rbxts/emittery": "3.16.0-ts.2", "@rbxts/jest-globals": "3.16.0-ts.2", "@rbxts/pretty-format": "3.16.0-ts.2" } }, "sha512-aafN1l1syRg306gjSJQrkmJGefz6FXZMSW+q/6+Ndw4v0+hxyB4FuEG18POTZN4PcnVKA3s0RsiP8rHgEPjdEw=="],
+
+    "@rbxts/jest-globals": ["@rbxts/jest-globals@3.16.0-ts.2", "", { "dependencies": { "@rbxts-js/jest-globals": "3.16.0-ts.1", "@rbxts/jest-matcher-utils": "3.16.0-ts.2", "@rbxts/pretty-format": "3.16.0-ts.2" } }, "sha512-xNArx8ZCIi2hswKiuOvQXo3IMC1TpWw1EQo3iq2dT6gnMfH6s2tdgguC1xjoGzNendsoTpiB3iP67Z8yMjkI5Q=="],
+
+    "@rbxts/jest-matcher-utils": ["@rbxts/jest-matcher-utils@3.16.0-ts.2", "", { "dependencies": { "@rbxts-js/jest-matcher-utils": "3.16.0-ts.1", "@rbxts/pretty-format": "3.16.0-ts.2" } }, "sha512-2Yq9gwyrWPkk3hkvAR3XronuORSzFwgbTednQuY3WlhnWbU1IO//SunsY9kGzSbqtldetg2U9ibSvLaMz1phRA=="],
+
     "@rbxts/lapis": ["@rbxts/lapis@0.3.8", "", { "peerDependencies": { "@rbxts/t": "*" } }, "sha512-SQTVdSp47Rh7nzuI/ArUsGssz2+KmciPlue4Qlj3i9iO2p3Xgf1ZsgfhvMemPih/kFdjSH47E8wHGA4dY/Y+AA=="],
 
-    "@rbxts/maid": ["@rbxts/maid@1.1.0", "", {}, "sha512-bVWXZ0p2M3OJzPzvN5fY0T4s37ezUMY7EX31Xspp7Ds4C/K9yE4MHMRXjtlNvsYVPmoc5tdhAbpZY02Veix5lg=="],
-
-    "@rbxts/object-utils": ["@rbxts/object-utils@1.0.4", "", {}, "sha512-dLLhf022ipV+9i910sOE7kl9losKHoon0WgeerHqVMQA5EYsLUsVT2AxhJuhk8MiDn5oJ2GiFofE/LadY9TpJQ=="],
-
-    "@rbxts/roact": ["@rbxts/roact@3.0.1", "", {}, "sha512-1RVGy8PL078pXdrrYboiKftMKqB4YgYd4Sh/M3aWkhY2TKBBL+hlT1Om35cmCn8sKzdzQwzf2CbmcU49lHoNuw=="],
-
-    "@rbxts/roact-hooked": ["@rbxts/roact-hooked@2.6.2", "", { "peerDependencies": { "@rbxts/roact": "*" } }, "sha512-2J/wxYOuzs7rCq5i7B+AoCSwdeQHc0jnr/HuD3wz92NVK5h2zjeEC/91Auee438/QXJKDbBGmB9cZV/p1ZVvmg=="],
+    "@rbxts/pretty-format": ["@rbxts/pretty-format@3.16.0-ts.2", "", { "dependencies": { "@rbxts-js/pretty-format": "3.16.0-ts.1" } }, "sha512-EDyn1hQOCIE0JVC6iI0NGUemRzvRQdgN174kNzaFMdqq7h/sYs0BmUKJUPg0k2+CCb8QztXa3gozG0qfqOyp1g=="],
 
     "@rbxts/services": ["@rbxts/services@1.6.0", "", {}, "sha512-YH02E1/tGHeMXB0Mam8qPdAZa2fjQWdylEscSL4Zn0RIaQeByYImA2qUsXM3nBdhcyKHDwltzSznDKyCGfFEWA=="],
-
-    "@rbxts/signal": ["@rbxts/signal@1.1.1", "", {}, "sha512-WX+ONE+ld4pG9PvRkR8OgDld9NpaV1RfXyUIw+Q2oXP/5rehkYzvt20NWtrLAP3NhMc5inYInLd+hnufey6nFw=="],
-
-    "@rbxts/squash": ["@rbxts/squash@3.0.0-ts.0", "", {}, "sha512-Y6kkPvR3KRM9VhgkAo0BqG78rjwx+5bwNtjrNi8ftZJrBSW8UcBANS0rtkx33q+SQgUe9WyG05kTYyoGlmh6/g=="],
 
     "@rbxts/t": ["@rbxts/t@3.2.1", "", {}, "sha512-/fnf2QSx+TI3HSJ6QW2ikvGQk0mlx/63UXo60pLAKGqbxXiAuTJh88bpKpHw6aCzfFLJAwrVIcgCUOokLMPcag=="],
 
     "@rbxts/types": ["@rbxts/types@1.0.964", "", {}, "sha512-fBR6JPFbt2sErXGUlJJyjt8NCR6G4P3a71b4yrBVhT54eOwrwFpJJCqedKqUgS/mbk3NmNdrcULgLnV6Z/5K4w=="],
+
+    "@rbxts/vide": ["@rbxts/vide@0.6.1", "", {}, "sha512-syFqx+HYXy0TauDCGLhc68K2cAlfgYookIJSRtJZ01W7mUI+EKyj80x2L91dQxos3BwAAGJqBD/ovWU4M//+Lg=="],
+
+    "@rbxts/vide-charm": ["@rbxts/vide-charm@0.4.1", "", { "dependencies": { "@rbxts/charm": "^0.11.1" }, "peerDependencies": { "@rbxts/vide": "*" } }, "sha512-mSqf915Swn1FqIIcNIRKTVdtwnHYRHY1Y3wGFRi0Zp0RnwGIty18KA2xAsGfuCaOuRvE+qyXgpt75WbeAyM8cQ=="],
 
     "@roblox-ts/luau-ast": ["@roblox-ts/luau-ast@2.0.1", "", {}, "sha512-jej2mzRGwhR9wu4woAtgTwqsKADlegZYlQ+M5qVHRojvjoyJVFkLrSbhBKRr8HR+fVW5nCz0qX7kNa0tSpAY+A=="],
 
@@ -187,8 +290,6 @@
 
     "cacheable": ["cacheable@2.5.0", "", { "dependencies": { "@cacheable/memory": "^2.2.0", "@cacheable/utils": "^2.5.0", "hookified": "^1.15.0", "keyv": "^5.6.0", "qified": "^0.10.1" } }, "sha512-60cyAOytib/OzBw1JNSoSV/boK1AtHryDIjvVBk7XbN4ugfkM3+Sry7fEjNgPMGgOjuaZPAp8ruZ0Cxafwyq9g=="],
 
-    "chalk": ["chalk@4.1.2", "", { "dependencies": { "ansi-styles": "^4.1.0", "supports-color": "^7.1.0" } }, "sha512-oKnbhFyRIXpUuez8iBMmyEa4nbj4IOQyuhc/wy9kY7/WVPcwIO9VA668Pu8RkO7+0G76SLROeyw9CpQ061i4mA=="],
-
     "chokidar": ["chokidar@3.6.0", "", { "dependencies": { "anymatch": "~3.1.2", "braces": "~3.0.2", "glob-parent": "~5.1.2", "is-binary-path": "~2.1.0", "is-glob": "~4.0.1", "normalize-path": "~3.0.0", "readdirp": "~3.6.0" }, "optionalDependencies": { "fsevents": "~2.3.2" } }, "sha512-7VT13fmjotKpGipCW9JEQAusEPE+Ei8nl6/g4FBAmIm0GOOLMua9NDDo/DWp0ZAxCr3cPq5ZpBqmPAQgDda2Pw=="],
 
     "cliui": ["cliui@8.0.1", "", { "dependencies": { "string-width": "^4.2.0", "strip-ansi": "^6.0.1", "wrap-ansi": "^7.0.0" } }, "sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ=="],
@@ -247,9 +348,7 @@
 
     "flatted": ["flatted@3.5.1", "", {}, "sha512-qzp88St5qssOkS6hnWEvsFqE6SGoQtamMc6ghNo2s2idGn3rvHl/mdmLKQr5egZeVcqHfVCXtPoY+DP0flzPTg=="],
 
-    "fs-extra": ["fs-extra@10.1.0", "", { "dependencies": { "graceful-fs": "^4.2.0", "jsonfile": "^6.0.1", "universalify": "^2.0.0" } }, "sha512-oRXApq54ETRj4eMiFzGnHWGy+zo5raudjuxN0b8H7s/RU2oW0Wvsx9O0ACRN/kRq9E8Vu/ReskGB5o3ji+FzHQ=="],
-
-    "fs.realpath": ["fs.realpath@1.0.0", "", {}, "sha512-OO0pH2lK6a0hZnAdau5ItzHPI6pUlvI7jMVnxUQRtw4owF2wk8lOSabtGDCTP4Ggrg2MbGnWO9X8K1t4+fGMDw=="],
+    "fs-extra": ["fs-extra@11.3.3", "", { "dependencies": { "graceful-fs": "^4.2.0", "jsonfile": "^6.0.1", "universalify": "^2.0.0" } }, "sha512-VWSRii4t0AFm6ixFFmLLx1t7wS1gh+ckoa84aOeapGum0h+EZd1EhEumSB+ZdDLnEPuucsVB9oB7cxJHap6Afg=="],
 
     "fsevents": ["fsevents@2.3.3", "", { "os": "darwin" }, "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw=="],
 
@@ -257,23 +356,15 @@
 
     "get-caller-file": ["get-caller-file@2.0.5", "", {}, "sha512-DyFP3BM/3YHTQOCUL/w0OZHR0lpKeGrxotcHWcqNEdnltqFwXVfhEBQ94eIo34AfQpo0rGki4cyIiftY06h2Fg=="],
 
-    "glob": ["glob@9.3.5", "", { "dependencies": { "fs.realpath": "^1.0.0", "minimatch": "^8.0.2", "minipass": "^4.2.4", "path-scurry": "^1.6.1" } }, "sha512-e1LleDykUz2Iu+MTYdkSsuWX8lvAjAcs0Xef0lNIu0S2wOAzuTxCJtcd9S3cijlwYF18EsU3rzb8jPVobxDh9Q=="],
-
     "glob-parent": ["glob-parent@6.0.2", "", { "dependencies": { "is-glob": "^4.0.3" } }, "sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A=="],
 
     "graceful-fs": ["graceful-fs@4.2.11", "", {}, "sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ=="],
 
-    "has-flag": ["has-flag@4.0.0", "", {}, "sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ=="],
-
     "hashery": ["hashery@1.5.1", "", { "dependencies": { "hookified": "^1.15.0" } }, "sha512-iZyKG96/JwPz1N55vj2Ie2vXbhu440zfUfJvSwEqEbeLluk7NnapfGqa7LH0mOsnDxTF85Mx8/dyR6HfqcbmbQ=="],
-
-    "hashids": ["hashids@2.3.0", "", {}, "sha512-ljM73TE/avEhNnazxaj0Dw3BbEUuLC5yYCQ9RSkSUcT4ZSU6ZebdKCIBJ+xT/DnSYW36E9k82GH1Q6MydSIosQ=="],
 
     "hasown": ["hasown@2.0.2", "", { "dependencies": { "function-bind": "^1.1.2" } }, "sha512-0hJU9SCPvmMzIBdZFqNPXWa6dqh7WdH0cII9y+CyS8rG3nL48Bclra9HmKhVVUHyPWNH5Y7xDwAB7bfgSjkUMQ=="],
 
     "hookified": ["hookified@1.15.1", "", {}, "sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg=="],
-
-    "hosted-git-info": ["hosted-git-info@4.1.0", "", { "dependencies": { "lru-cache": "^6.0.0" } }, "sha512-kyCuEOWjJqZuDbRHzL8V93NzQhwIB71oFWSyzVo+KPZI+pnQPPxucdkrOZvkLRnrf5URsQM+IJ09Dw29cRALIA=="],
 
     "ignore": ["ignore@5.3.2", "", {}, "sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g=="],
 
@@ -307,17 +398,11 @@
 
     "locate-path": ["locate-path@6.0.0", "", { "dependencies": { "p-locate": "^5.0.0" } }, "sha512-iPZK6eYjbxRu3uB4/WZ3EsEIMJFMqAoopl3R+zuq0UjcAm/MO6KCweDgPfP3elTztoKP3KtnVHxTn2NHBSDVUw=="],
 
-    "lru-cache": ["lru-cache@10.4.3", "", {}, "sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ=="],
-
     "minimatch": ["minimatch@11.0.10", "", { "dependencies": { "@isaacs/nonrecursive-glob-match": "^1.1.0", "brace-expansion": "^5.0.12" } }, "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw=="],
-
-    "minipass": ["minipass@4.2.8", "", {}, "sha512-fNzuVyifolSLFL4NzpF+wEF4qrgqaaKX0haXPQEdQ7NKAN+WecoKMHV09YcuL/DHxrUsYQOK3MiuDf7Ip2OXfQ=="],
 
     "ms": ["ms@2.1.3", "", {}, "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA=="],
 
     "natural-compare": ["natural-compare@1.4.0", "", {}, "sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw=="],
-
-    "normalize-package-data": ["normalize-package-data@3.0.3", "", { "dependencies": { "hosted-git-info": "^4.0.1", "is-core-module": "^2.5.0", "semver": "^7.3.4", "validate-npm-package-license": "^3.0.1" } }, "sha512-p2W1sgqij3zMMyRC067Dg16bfzVH+w7hyegmpIvZ4JNjqtGOVAIvLmjBx3yP7YTe9vKJgkoNOPjwQGogDoMXFA=="],
 
     "normalize-path": ["normalize-path@3.0.0", "", {}, "sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA=="],
 
@@ -333,8 +418,6 @@
 
     "path-parse": ["path-parse@1.0.7", "", {}, "sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw=="],
 
-    "path-scurry": ["path-scurry@1.11.1", "", { "dependencies": { "lru-cache": "^10.2.0", "minipass": "^5.0.0 || ^6.0.2 || ^7.0.0" } }, "sha512-Xa4Nw17FS9ApQFJ9umLiJS4orGjm7ZzwUrwamcGQuHSzDyth9boKDaycYdDcZDuqYATXw4HFXgaqWTctW/v1HA=="],
-
     "picomatch": ["picomatch@2.3.1", "", {}, "sha512-JU3teHTNjmE2VCGFzuY8EXzCDVwEqB2a8fsIvwaStHhAWJEeVd1o1QD80CU6+ZdEXXSLbSsuLwJjkCBWqRQUVA=="],
 
     "prelude-ls": ["prelude-ls@1.2.1", "", {}, "sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g=="],
@@ -342,8 +425,6 @@
     "punycode": ["punycode@2.3.1", "", {}, "sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg=="],
 
     "qified": ["qified@0.10.1", "", { "dependencies": { "hookified": "^2.1.1" } }, "sha512-+Owyggi9IxT1ePKGafcI87ubSmxol6smwJ+RAHDQlx9+9cPwFWDiKFFCPuWhr9ignlGpZ9vDQLw67N4dcTVFEA=="],
-
-    "rbxts-transformer-flamework": ["rbxts-transformer-flamework@1.3.2", "", { "dependencies": { "@roblox-ts/rojo-resolver": "^1.0.2", "ajv": "^8.6.3", "chalk": "^4.1.2", "fs-extra": "^10.0.0", "glob": "9.3", "hashids": "^2.2.8", "normalize-package-data": "^3.0.3", "uuid": "^8.3.2" }, "peerDependencies": { "typescript": "*" } }, "sha512-FKAT7+jAmoa2/MZNqZnjZfpSKypNO1+IzRGdHQAjGsKzH8J58Zcbb0fCA/Dydwb4LiPVVYlfgoItrxOCWRh3rg=="],
 
     "readdirp": ["readdirp@3.6.0", "", { "dependencies": { "picomatch": "^2.2.1" } }, "sha512-hOS089on8RduqdbhvQ5Z37A0ESjsqz6qnRcffsMU3495FuTdqSm+7bhJ29JvIOsBDEEnan5DPu9t3To9VRlMzA=="],
 
@@ -361,19 +442,9 @@
 
     "shebang-regex": ["shebang-regex@3.0.0", "", {}, "sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A=="],
 
-    "spdx-correct": ["spdx-correct@3.2.0", "", { "dependencies": { "spdx-expression-parse": "^3.0.0", "spdx-license-ids": "^3.0.0" } }, "sha512-kN9dJbvnySHULIluDHy32WHRUu3Og7B9sbY7tsFLctQkIqnMh3hErYgdMjTYuqmcXX+lK5T1lnUt3G7zNswmZA=="],
-
-    "spdx-exceptions": ["spdx-exceptions@2.5.0", "", {}, "sha512-PiU42r+xO4UbUS1buo3LPJkjlO7430Xn5SVAhdpzzsPHsjbYVflnnFdATgabnLude+Cqu25p6N+g2lw/PFsa4w=="],
-
-    "spdx-expression-parse": ["spdx-expression-parse@3.0.1", "", { "dependencies": { "spdx-exceptions": "^2.1.0", "spdx-license-ids": "^3.0.0" } }, "sha512-cbqHunsQWnJNE6KhVSMsMeH5H/L9EpymbzqTQ3uLwNCLZ1Q481oWaofqH7nO6V07xlXwY6PhQdQ2IedWx/ZK4Q=="],
-
-    "spdx-license-ids": ["spdx-license-ids@3.0.22", "", {}, "sha512-4PRT4nh1EImPbt2jASOKHX7PB7I+e4IWNLvkKFDxNhJlfjbYlleYQh285Z/3mPTHSAK/AvdMmw5BNNuYH8ShgQ=="],
-
     "string-width": ["string-width@4.2.3", "", { "dependencies": { "emoji-regex": "^8.0.0", "is-fullwidth-code-point": "^3.0.0", "strip-ansi": "^6.0.1" } }, "sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g=="],
 
     "strip-ansi": ["strip-ansi@6.0.1", "", { "dependencies": { "ansi-regex": "^5.0.1" } }, "sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A=="],
-
-    "supports-color": ["supports-color@7.2.0", "", { "dependencies": { "has-flag": "^4.0.0" } }, "sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw=="],
 
     "supports-preserve-symlinks-flag": ["supports-preserve-symlinks-flag@1.0.0", "", {}, "sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w=="],
 
@@ -395,10 +466,6 @@
 
     "uri-js": ["uri-js@4.4.1", "", { "dependencies": { "punycode": "^2.1.0" } }, "sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg=="],
 
-    "uuid": ["uuid@8.3.2", "", { "bin": { "uuid": "dist/bin/uuid" } }, "sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg=="],
-
-    "validate-npm-package-license": ["validate-npm-package-license@3.0.4", "", { "dependencies": { "spdx-correct": "^3.0.0", "spdx-expression-parse": "^3.0.0" } }, "sha512-DpKm2Ui/xN7/HQKCtpZxoRWBhZ9Z0kqtygG8XCgNQ8ZlDnxuQmWhj566j8fN4Cu3/JmbhsDo7fcAJq4s9h27Ew=="],
-
     "which": ["which@2.0.2", "", { "dependencies": { "isexe": "^2.0.0" }, "bin": { "node-which": "./bin/node-which" } }, "sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA=="],
 
     "word-wrap": ["word-wrap@1.2.5", "", {}, "sha512-BN22B5eaMMI9UMtjrGd5g5eCYPpCPDUy0FJXbYsaT5zYxjFOckS53SQDE3pWkVoWpHXVb3BrYcEN4Twa55B5cA=="],
@@ -406,8 +473,6 @@
     "wrap-ansi": ["wrap-ansi@7.0.0", "", { "dependencies": { "ansi-styles": "^4.0.0", "string-width": "^4.1.0", "strip-ansi": "^6.0.0" } }, "sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q=="],
 
     "y18n": ["y18n@5.0.8", "", {}, "sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA=="],
-
-    "yallist": ["yallist@4.0.0", "", {}, "sha512-3wdGidZyq5PB084XLES5TpOSRA3wjXAlIWMhum2kRcv/41Sn2emQ0dycQW4uZXLejwKvg6EsvbdlVL+FYEct7A=="],
 
     "yargs": ["yargs@17.7.2", "", { "dependencies": { "cliui": "^8.0.1", "escalade": "^3.1.1", "get-caller-file": "^2.0.5", "require-directory": "^2.1.1", "string-width": "^4.2.3", "y18n": "^5.0.5", "yargs-parser": "^21.1.1" } }, "sha512-7dSzzRQ++CKnNI/krKnYRV7JKKPUXMEh61soaHKg9mrWEhzFWhFnxPxGl+69cD1Ou63C13NUPCnmIcrvqCuM6w=="],
 
@@ -417,15 +482,9 @@
 
     "@eslint-community/eslint-utils/eslint-visitor-keys": ["eslint-visitor-keys@3.4.3", "", {}, "sha512-wpc+LXeiyiisxPlEkUzU6svyS1frIO3Mgxj1fdy7Pm8Ygzguax2N3Fa/D/ag1WqbOprdI+uY6wMUl8/a2G+iag=="],
 
-    "@flamework/components/@rbxts/t": ["@rbxts/t@2.2.1", "", {}, "sha512-MoFLHRQdm1tpAviAVxgkQj/ktxtnGBund2HXQj5xRqgYUWuC3kYuLkctuxXiJHUd1o1JzfU/HvVHtZfpqp61tg=="],
-
     "@roblox-ts/path-translator/ajv": ["ajv@8.17.1", "", { "dependencies": { "fast-deep-equal": "^3.1.3", "fast-uri": "^3.0.1", "json-schema-traverse": "^1.0.0", "require-from-string": "^2.0.2" } }, "sha512-B/gBuNg5SiMTrPkC+A2+cW0RszwxYmn6VYxB/inlBStS5nx6xHIt/ehKRhIMhqusl7a8LjQoZnjCs5vhwxOQ1g=="],
 
-    "@roblox-ts/path-translator/fs-extra": ["fs-extra@11.3.3", "", { "dependencies": { "graceful-fs": "^4.2.0", "jsonfile": "^6.0.1", "universalify": "^2.0.0" } }, "sha512-VWSRii4t0AFm6ixFFmLLx1t7wS1gh+ckoa84aOeapGum0h+EZd1EhEumSB+ZdDLnEPuucsVB9oB7cxJHap6Afg=="],
-
     "@roblox-ts/rojo-resolver/ajv": ["ajv@8.17.1", "", { "dependencies": { "fast-deep-equal": "^3.1.3", "fast-uri": "^3.0.1", "json-schema-traverse": "^1.0.0", "require-from-string": "^2.0.2" } }, "sha512-B/gBuNg5SiMTrPkC+A2+cW0RszwxYmn6VYxB/inlBStS5nx6xHIt/ehKRhIMhqusl7a8LjQoZnjCs5vhwxOQ1g=="],
-
-    "@roblox-ts/rojo-resolver/fs-extra": ["fs-extra@11.3.3", "", { "dependencies": { "graceful-fs": "^4.2.0", "jsonfile": "^6.0.1", "universalify": "^2.0.0" } }, "sha512-VWSRii4t0AFm6ixFFmLLx1t7wS1gh+ckoa84aOeapGum0h+EZd1EhEumSB+ZdDLnEPuucsVB9oB7cxJHap6Afg=="],
 
     "@typescript-eslint/eslint-plugin/@typescript-eslint/scope-manager": ["@typescript-eslint/scope-manager@8.74.0", "", { "dependencies": { "@typescript-eslint/types": "8.74.0", "@typescript-eslint/visitor-keys": "8.74.0" } }, "sha512-kpOdpu4CpWN5U38ox3f727DwWRBtUAVhyUJtqTBYe5gf2wYoxac7PgKP14txrxN7ICVtcjlLdzjqfRgpSnDKvQ=="],
 
@@ -453,19 +512,9 @@
 
     "chokidar/glob-parent": ["glob-parent@5.1.2", "", { "dependencies": { "is-glob": "^4.0.1" } }, "sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow=="],
 
-    "glob/minimatch": ["minimatch@8.0.4", "", { "dependencies": { "brace-expansion": "^2.0.1" } }, "sha512-W0Wvr9HyFXZRGIDgCicunpQ299OKXs9RgZfaukz4qAW/pJhcpUfupc9c+OObPOFueNy8VSrZgEmDtk6Kh4WzDA=="],
-
-    "hosted-git-info/lru-cache": ["lru-cache@6.0.0", "", { "dependencies": { "yallist": "^4.0.0" } }, "sha512-Jo6dJ04CmSjuznwJSS3pUeWmd/H0ffTlkXXgwZi+eq1UCmqQwCh+eLsYOYCwY991i2Fah4h1BEMCx4qThGbsiA=="],
-
-    "path-scurry/minipass": ["minipass@7.1.2", "", {}, "sha512-qOOzS1cBTWYF4BH8fVePDBOO9iptMnGUEZwNc/cMWnTV2nVLZ7VoNWEPHkYczZA0pdoA7dl6e7FL659nX9S2aw=="],
-
     "qified/hookified": ["hookified@2.2.0", "", {}, "sha512-p/LgFzRN5FeoD3DLS6bkUapeye6E4SI6yJs6KetENd18S+FBthqYq2amJUWpt5z0EQwwHemidjY5OqJGEKm5uA=="],
 
-    "rbxts-transformer-flamework/ajv": ["ajv@8.17.1", "", { "dependencies": { "fast-deep-equal": "^3.1.3", "fast-uri": "^3.0.1", "json-schema-traverse": "^1.0.0", "require-from-string": "^2.0.2" } }, "sha512-B/gBuNg5SiMTrPkC+A2+cW0RszwxYmn6VYxB/inlBStS5nx6xHIt/ehKRhIMhqusl7a8LjQoZnjCs5vhwxOQ1g=="],
-
     "roblox-ts/@roblox-ts/luau-ast": ["@roblox-ts/luau-ast@2.0.0", "", {}, "sha512-cmMi093IdwBOLVxwuordhM8AmtbyTIyRpsTbB0D/JauidW4SXsQRQowSwWjHo4QP0DRJBXvOIlxtqEQi50uNzQ=="],
-
-    "roblox-ts/fs-extra": ["fs-extra@11.3.3", "", { "dependencies": { "graceful-fs": "^4.2.0", "jsonfile": "^6.0.1", "universalify": "^2.0.0" } }, "sha512-VWSRii4t0AFm6ixFFmLLx1t7wS1gh+ckoa84aOeapGum0h+EZd1EhEumSB+ZdDLnEPuucsVB9oB7cxJHap6Afg=="],
 
     "tinyglobby/picomatch": ["picomatch@4.0.3", "", {}, "sha512-5gTmgEY/sqK6gFXLIsQNH19lWb4ebPDLA4SdLP7dsWkIXHWlG66oPuVvXSGFPppYZz8ZDZq0dYYrbHfBCVUb1Q=="],
 
@@ -497,10 +546,6 @@
 
     "@typescript-eslint/utils/@typescript-eslint/typescript-estree/minimatch": ["minimatch@9.0.5", "", { "dependencies": { "brace-expansion": "^2.0.1" } }, "sha512-G6T0ZX48xgozx7587koeX9Ys2NYy6Gmv//P89sEte9V9whIapMNF4idKxnW2QtCcLiTWlb/wfCabAtAFWhhBow=="],
 
-    "glob/minimatch/brace-expansion": ["brace-expansion@2.0.2", "", { "dependencies": { "balanced-match": "^1.0.0" } }, "sha512-Jt0vHyM+jmUBqojB7E1NIYadt0vI0Qxjxd2TErW94wDz+E2LAm5vKMXXwg6ZZBTHPuUlDgQHKXvjGBdfcF1ZDQ=="],
-
-    "rbxts-transformer-flamework/ajv/json-schema-traverse": ["json-schema-traverse@1.0.0", "", {}, "sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug=="],
-
     "typescript-eslint/@typescript-eslint/utils/@typescript-eslint/scope-manager": ["@typescript-eslint/scope-manager@8.74.0", "", { "dependencies": { "@typescript-eslint/types": "8.74.0", "@typescript-eslint/visitor-keys": "8.74.0" } }, "sha512-kpOdpu4CpWN5U38ox3f727DwWRBtUAVhyUJtqTBYe5gf2wYoxac7PgKP14txrxN7ICVtcjlLdzjqfRgpSnDKvQ=="],
 
     "typescript-eslint/@typescript-eslint/utils/@typescript-eslint/types": ["@typescript-eslint/types@8.74.0", "", {}, "sha512-MpnMrJCVNpP1iVL8NiHkQZgQqIMBH5ewDGUPBh1pqQXwFtMFjsl1M03QcYPXmv6stCKEiF0PN7CGbU1ZbXFzEA=="],
@@ -516,8 +561,6 @@
     "@typescript-eslint/utils/@typescript-eslint/typescript-estree/@typescript-eslint/project-service/@typescript-eslint/types": ["@typescript-eslint/types@8.57.2", "", {}, "sha512-/iZM6FnM4tnx9csuTxspMW4BOSegshwX5oBDznJ7S4WggL7Vczz5d2W11ecc4vRrQMQHXRSxzrCsyG5EsPPTbA=="],
 
     "@typescript-eslint/utils/@typescript-eslint/typescript-estree/minimatch/brace-expansion": ["brace-expansion@2.0.2", "", { "dependencies": { "balanced-match": "^1.0.0" } }, "sha512-Jt0vHyM+jmUBqojB7E1NIYadt0vI0Qxjxd2TErW94wDz+E2LAm5vKMXXwg6ZZBTHPuUlDgQHKXvjGBdfcF1ZDQ=="],
-
-    "glob/minimatch/brace-expansion/balanced-match": ["balanced-match@1.0.2", "", {}, "sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw=="],
 
     "@typescript-eslint/type-utils/@typescript-eslint/typescript-estree/minimatch/brace-expansion/balanced-match": ["balanced-match@1.0.2", "", {}, "sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw=="],
 

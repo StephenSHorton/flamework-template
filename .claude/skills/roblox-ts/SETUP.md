@@ -112,8 +112,8 @@ Complete configuration with comments:
     // Language features
     "downlevelIteration": true,
     "jsx": "react",
-    "jsxFactory": "Roact.createElement",
-    "jsxFragmentFactory": "Roact.Fragment",
+    "jsxFactory": "Vide.jsx",
+    "jsxFragmentFactory": "Vide.Fragment",
     
     // Types
     "types": [
@@ -165,7 +165,7 @@ Complete configuration with comments:
 **jsx:**
 
 - `jsx: "react"`: Enable JSX syntax
-- `jsxFactory`: Function to transform JSX (Roact)
+- `jsxFactory`: Function to transform JSX (`Vide.jsx`)
 - `jsxFragmentFactory`: Function for fragments
 
 **types / typeRoots:**
@@ -308,19 +308,13 @@ npm install @rbxts/services
 ### Recommended Packages
 
 ```bash
-# UI framework
-npm install @rbxts/roact @rbxts/roact-hooked
+# UI
+npm install @rbxts/vide @rbxts/vide-charm
 
 # Type validation
 npm install @rbxts/t
 
-# Remote events
-npm install @rbxts/remo
-# or
-npm install @rbxts/net
-
 # Utilities
-npm install @rbxts/object-utils
 npm install @rbxts/string-utils
 ```
 

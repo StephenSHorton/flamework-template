@@ -117,7 +117,7 @@ async function main() {
 **No Decorators:**
 
 ```typescript
-// ❌ Not supported (use Flamework for decorator support)
+// ❌ Not supported
 @Service()
 class MyService {}
 ```

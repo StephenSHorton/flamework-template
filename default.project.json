@@ -1,7 +1,21 @@
 {
-	"name": "flamework-template",
+	"name": "roblox-ts-template",
 	"servePlaceIds": [],
-	"globIgnorePaths": ["**/package.json", "**/tsconfig.json"],
+	"globIgnorePaths": [
+		"**/package.json",
+		"**/tsconfig.json",
+		"out/**/*.spec.luau",
+		"node_modules/@rbxts/jest",
+		"node_modules/@rbxts/jest/**",
+		"node_modules/@rbxts/jest-globals",
+		"node_modules/@rbxts/jest-globals/**",
+		"node_modules/@rbxts/jest-matcher-utils",
+		"node_modules/@rbxts/jest-matcher-utils/**",
+		"node_modules/@rbxts/pretty-format",
+		"node_modules/@rbxts/pretty-format/**",
+		"node_modules/@rbxts/emittery",
+		"node_modules/@rbxts/emittery/**"
+	],
 	"tree": {
 		"$className": "DataModel",
 		"ServerScriptService": {
@@ -18,9 +32,6 @@
 					"$className": "Folder",
 					"@rbxts": {
 						"$path": "node_modules/@rbxts"
-					},
-					"@flamework": {
-						"$path": "node_modules/@flamework"
 					}
 				}
 			},

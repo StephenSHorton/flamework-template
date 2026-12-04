@@ -1,63 +1,19 @@
-# Popular @rbxts Packages Reference
+# Packages in this template
 
-Essential packages for roblox-ts development.
+| Need              | Package                              | Notes                                                       |
+| ----------------- | ------------------------------------ | ----------------------------------------------------------- |
+| Entities          | `@rbxts/jecs`                        | ECS. Components in `src/shared/ecs/components.ts`.          |
+| Networking        | Blink (tool, not npm)                | `net/net.blink` → `src/{server,client}/net.luau` + `.d.ts`. |
+| State             | `@rbxts/charm`                       | Atoms for data, UI and player state.                        |
+| State sync        | `@rbxts/charm-sync`                  | Server → client patches over the Blink `Sync` event.        |
+| UI                | `@rbxts/vide`, `@rbxts/vide-charm`   | JSX via `Vide.jsx`; `useAtom` reads a Charm atom in UI.     |
+| Saving            | `@rbxts/lapis`                       | Session-locked DataStore documents.                         |
+| Immutable updates | `@rbxts/immut`                       | `produce()` for atom updates.                               |
+| Cleanup           | `@rbxts/janitor`                     | Connections, instances, per-player cleanup.                 |
+| Validation        | `@rbxts/t`                           | Saved-data shape. Never for network data (Blink checks it). |
+| Services          | `@rbxts/services`                    |                                                             |
+| Tests             | `@rbxts/jest`, `@rbxts/jest-globals` | Dev only; kept out of the place by `globIgnorePaths`.       |
 
-## Type Validation
+Not used here: Flamework, Roact, Maid, remo/net, Reflex/Rodux, Squash.
 
-**@rbxts/t** - Runtime type checking
-
-```bash
-npm install @rbxts/t
-```
-
-```typescript
-import { t } from "@rbxts/t";
-
-const isPlayer = t.interface({
-	name: t.string,
-	health: t.number,
-});
-
-if (isPlayer(data)) {
-	print(data.name, data.health);
-}
-```
-
-## Networking
-
-**@rbxts/remo** - Type-safe remotes
-
-```bash
-npm install @rbxts/remo
-```
-
-**@rbxts/net** - Alternative networking
-
-```bash
-npm install @rbxts/net
-```
-
-## UI Frameworks
-
-**@rbxts/roact** - React for Roblox
-
-```bash
-npm install @rbxts/roact
-```
-
-**@rbxts/roact-hooked** - React Hooks
-
-```bash
-npm install @rbxts/roact-hooked
-```
-
-## Utilities
-
-**@rbxts/object-utils** - Object manipulation
-**@rbxts/string-utils** - String helpers
-**@rbxts/services** - Roblox services (essential)
-
-## State Management
-
-**@rbxts/reflex** - Redux-like state management
-**@rbxts/rodux** - State containers
+Install with `bun add <pkg>`. A package that ships Luau with a `.d.ts` works as is.
