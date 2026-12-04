@@ -1,5 +1,5 @@
 [tools]
-gate = "StephenSHorton/gate@0.2.1"
+gate = "StephenSHorton/gate@0.2.2"
 blink = "1Axen/blink@0.18.9"
 jest-roblox = "christopher-buss/jest-roblox-cli@0.4.12"
 
