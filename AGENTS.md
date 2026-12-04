@@ -49,6 +49,11 @@ gate push --dry-run --json       # with gate serve running: no .spec paths
 
 ## World geometry
 
+**Edit mode first.** Everything that can exist before runtime exists as real instances in the Edit DataModel, built at its fullest, so it can be seen and judged in Studio without pressing Play. Building world, models or UI at server start (visible only in Play) needs an obvious reason, such as an object spawned during a round. Collaborators can only see and review what exists in Edit. Something that must stay hidden until it's needed still exists in Edit, and the game hides it at startup: hide at startup, never build at startup.
+
+- Generated content comes from deterministic builder code in git (same input, same instances; no random ids or timestamps). Run the builder in your copy's Edit DataModel, check it, then keep the result as gate world units (`gate world add`/`gate world pull`, one unit per piece, never a unit for a shared parent folder) and commit it with the code.
+- Never hand-place world in the shared place; units reach it through gate.
+
 Tangible world objects are **edit-time**, not spawned from services on Play.
 
 Break things into **small, named pieces** with maximum control:
