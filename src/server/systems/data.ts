@@ -1,5 +1,10 @@
 import { effect } from "@rbxts/charm";
-import { createCollection, type Document } from "@rbxts/lapis";
+import {
+	createCollection,
+	type Document,
+	type LapisConfig,
+	setConfig,
+} from "@rbxts/lapis";
 import { RunService } from "@rbxts/services";
 import {
 	type Data,
@@ -8,6 +13,10 @@ import {
 	IS_DATA,
 	normalizeData,
 } from "shared/data";
+import {
+	dataStoresAvailable,
+	MemoryDataStoreService,
+} from "../data/memory-store";
 import { onPlayerAdded, onPlayerRemoving } from "./players";
 
 export const order = 10;
@@ -20,6 +29,18 @@ const DOCUMENT_PREFIX = USE_MOCK_DATA ? "Mock:" : "Player:";
 
 const docs = new Map<number, Document<Data>>();
 const sessionStarts = new Map<number, number>();
+
+// A place copy (PlaceId 0) has no DataStores, and createCollection would throw.
+// Give Lapis a store in memory there instead; published places are unchanged.
+if (!dataStoresAvailable()) {
+	setConfig({
+		dataStoreService:
+			new MemoryDataStoreService() as unknown as LapisConfig["dataStoreService"],
+	});
+	warn(
+		"[data] player data is in memory (no DataStores in this place); nothing is saved",
+	);
+}
 
 const collection = createCollection(COLLECTION_NAME, {
 	defaultData: DEFAULT_DATA,
